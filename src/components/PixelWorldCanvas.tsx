@@ -265,7 +265,7 @@ export function PixelWorldCanvas({
     const handleResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = w < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       rows = w < 768 ? 88 : 92;
