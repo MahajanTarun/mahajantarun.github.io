@@ -1,24 +1,19 @@
-import { useEffect, useRef, useState } from "react";
-import { Segmented, Tag } from "antd";
-import { Sparkles } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { useEffect, useRef } from "react";
 
 export type PixelBotState = "idle" | "listening" | "thinking" | "speaking";
 export type PixelScene = "skyline" | "mountains" | "studio";
 export type PixelPersona = "tarun" | "pybot";
 
-interface PixelStageProps {
+interface PixelWorldCanvasProps {
   state: PixelBotState;
-  greetTrigger?: number;
+  scene: PixelScene;
+  persona: PixelPersona;
   darkMode: boolean;
+  greetTrigger?: number;
   activeTopic?: string;
 }
 
-const COLS = 96;
-const ROWS = 64;
 const FRAME_MS = 50; // 20 fps max, 100% client-side
-const CX = 45;
-const FLOOR = 59;
 
 const HEAD = [
   "kkkkkkkk",
@@ -60,14 +55,6 @@ const LEGS = [
   "kbbbbbbk..kbbbbbbk",
   "kkkkkkkk..kkkkkkkk",
 ];
-
-const HEAD_TOP = FLOOR + 1 - LEGS.length - BODY.length - HEAD.length;
-const BODY_TOP = HEAD_TOP + HEAD.length;
-const LEGS_TOP = BODY_TOP + BODY.length;
-const HEAD_LEFT = CX - 11;
-const BODY_LEFT = CX - 13;
-const SHOULDER: [number, number] = [CX + 10, BODY_TOP + 3];
-const mirror = (x: number) => 2 * CX - 1 - x;
 
 type ArmPoseName = "rest" | "open" | "explain" | "lift" | "clasp" | "chin" | "wave";
 const POSES: Record<ArmPoseName, [[number, number], [number, number]]> = {
@@ -117,16 +104,9 @@ const STATE_WORDS: Record<PixelBotState, string> = {
   speaking: "SPEAKING",
 };
 
-const STATE_DESCRIPTIONS: Record<PixelBotState, string> = {
-  idle: "Ready for your questions",
-  listening: "Reading your message...",
-  thinking: "Matching KB rules...",
-  speaking: "Answering from KB",
-};
-
 const PROPS = {
   laptop: {
-    busy: ["thinking", "speaking"],
+    busy: ["thinking", "speaking", "idle"],
     frames: [0, 1, 2, 3].map((lines) => [
       "kkkkkkkkkkkk",
       ...[0, 1, 2]
@@ -201,27 +181,44 @@ const PROPS = {
       ],
     ],
   },
+  gear: {
+    busy: ["thinking", "speaking", "idle"],
+    frames: [
+      [
+        "...aaa...",
+        ".a.aaa.a.",
+        ".aaaaaaa.",
+        "aaa...aaa",
+        "aaa...aaa",
+        "aaa...aaa",
+        ".aaaaaaa.",
+        ".a.aaa.a.",
+        "...aaa...",
+      ],
+      [
+        "..a...a..",
+        ".aaa.aaa.",
+        "aaaaaaaaa",
+        ".aa...aa.",
+        "..a...a..",
+        ".aa...aa.",
+        "aaaaaaaaa",
+        ".aaa.aaa.",
+        "..a...a..",
+      ],
+    ],
+  },
 };
 
-const SCENE_BACKDROPS: Record<PixelScene, { dark: string; light: string }> = {
-  skyline: {
-    dark: "from-slate-950 via-indigo-950/70 to-slate-900",
-    light: "from-sky-50 via-indigo-50/70 to-slate-100",
-  },
-  mountains: {
-    dark: "from-slate-950 via-amber-950/30 to-slate-900",
-    light: "from-amber-50 via-orange-50/60 to-sky-100",
-  },
-  studio: {
-    dark: "from-slate-950 via-cyan-950/40 to-slate-900",
-    light: "from-cyan-50 via-slate-50 to-indigo-50",
-  },
-};
-
-export function PixelStage({ state, greetTrigger = 0, darkMode, activeTopic }: PixelStageProps) {
+export function PixelWorldCanvas({
+  state,
+  scene,
+  persona,
+  darkMode,
+  greetTrigger = 0,
+  activeTopic,
+}: PixelWorldCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [scene, setScene] = useState<PixelScene>("skyline");
-  const [persona, setPersona] = useState<PixelPersona>("tarun");
 
   const stateRef = useRef<PixelBotState>(state);
   const darkRef = useRef<boolean>(darkMode);
@@ -268,6 +265,26 @@ export function PixelStage({ state, greetTrigger = 0, darkMode, activeTopic }: P
     let lastDraw = 0;
     let lastPicture = "";
 
+    let cols = 160;
+    let rows = 96;
+    let cell = 8;
+
+    const handleResize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      // Target ~96 rows vertically on desktop, ~84 on mobile so full character fits comfortably
+      rows = w < 768 ? 88 : 92;
+      cell = canvas.height / rows;
+      cols = Math.max(80, Math.ceil(canvas.width / cell));
+      lastPicture = "";
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
     const arms = {
       left: POSES.rest.map(([x, y]) => [x, y]) as [[number, number], [number, number]],
       right: POSES.rest.map(([x, y]) => [x, y]) as [[number, number], [number, number]],
@@ -284,14 +301,6 @@ export function PixelStage({ state, greetTrigger = 0, darkMode, activeTopic }: P
       mouth: "closed" as "closed" | "small" | "round" | "wide" | "open",
       nextMouth: 0,
       updated: performance.now(),
-    };
-
-    const drawDot = (x: number, y: number, color: string, cell: number) => {
-      ctx.fillStyle = color;
-      const r = cell * 0.43;
-      ctx.beginPath();
-      ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, r, 0, Math.PI * 2);
-      ctx.fill();
     };
 
     const render = (now: number) => {
@@ -369,6 +378,18 @@ export function PixelStage({ state, greetTrigger = 0, darkMode, activeTopic }: P
         }
       }
 
+      // Position character on the left-center stage on desktop, or left-ish on mobile
+      const isNarrow = cols < 110;
+      const CX = isNarrow ? Math.floor(cols * 0.28) : Math.floor(cols * 0.22);
+      const FLOOR = rows - 12;
+      const HEAD_TOP = FLOOR + 1 - LEGS.length - BODY.length - HEAD.length;
+      const BODY_TOP = HEAD_TOP + HEAD.length;
+      const LEGS_TOP = BODY_TOP + BODY.length;
+      const HEAD_LEFT = CX - 11;
+      const BODY_LEFT = CX - 13;
+      const SHOULDER: [number, number] = [CX + 10, BODY_TOP + 3];
+      const mirror = (x: number) => 2 * CX - 1 - x;
+
       const ink = dark ? "#e4e4e7" : "#18181b";
       const clothes = isRobot ? "#4f46e5" : "#2563eb";
       const accent =
@@ -401,86 +422,106 @@ export function PixelStage({ state, greetTrigger = 0, darkMode, activeTopic }: P
 
       const lit = new Map<string, string>();
       const put = (x: number, y: number, letter: string) => {
-        if (x < 0 || x >= COLS || y < 0 || y >= ROWS || letter === ".") return;
+        if (x < 0 || x >= cols || y < 0 || y >= rows || letter === ".") return;
         lit.set(`${x},${y}`, colors[letter] || letter);
       };
       const row = (x: number, y: number, letters: string) => {
         [...letters].forEach((l, i) => put(x + i, y, l));
       };
-      const centered = (rows: string[], top: number, shift = 0) => {
-        rows.forEach((letters, i) => row(CX - Math.floor(letters.length / 2), top + i + shift, letters));
+      const centered = (rArr: string[], top: number, shift = 0) => {
+        rArr.forEach((letters, i) => row(CX - Math.floor(letters.length / 2), top + i + shift, letters));
       };
 
-      // 1. Scenic background pixels
-      const skyDot = dark ? "rgba(148,163,184,0.3)" : "rgba(100,116,139,0.22)";
-      const hillFar = dark ? "rgba(51,65,85,0.55)" : "rgba(148,163,184,0.35)";
-      const hillNear = dark ? "rgba(30,41,59,0.75)" : "rgba(100,116,139,0.25)";
+      // 1. Full-Screen Scenic Backdrop
+      const skyDot = dark ? "rgba(148,163,184,0.28)" : "rgba(100,116,139,0.22)";
+      const hillFar = dark ? "rgba(30,41,59,0.72)" : "rgba(148,163,184,0.32)";
+      const hillNear = dark ? "rgba(15,23,42,0.85)" : "rgba(100,116,139,0.22)";
 
-      for (let x = 2; x < COLS - 2; x++) {
-        put(x, FLOOR + 1, dark ? "rgba(148,163,184,0.35)" : "rgba(71,85,105,0.30)");
+      // Horizon / floor line across full screen
+      for (let x = 0; x < cols; x++) {
+        put(x, FLOOR + 1, dark ? "rgba(148,163,184,0.3)" : "rgba(71,85,105,0.28)");
+        if (x % 4 === 0) put(x, FLOOR + 4, skyDot);
       }
 
       if (curScene === "skyline") {
-        const stars: Array<[number, number]> = [
-          [8, 6], [16, 11], [24, 5], [72, 7], [82, 12], [88, 5], [64, 9],
-        ];
-        stars.forEach(([sx, sy], idx) => {
-          const twinkle = move && Math.sin(time * 2.5 + idx * 1.7) > 0.35;
+        // Twinkling stars across the sky
+        for (let i = 0; i < 24; i++) {
+          const sx = (i * 19 + 7) % cols;
+          const sy = 6 + ((i * 13) % Math.max(12, FLOOR - 34));
+          const twinkle = move && Math.sin(time * 2.2 + i * 1.3) > 0.45;
           put(sx, sy, twinkle ? accent : skyDot);
+        }
+        // Drifting pixel clouds
+        const drift = move ? Math.floor(time * 1.2) % cols : 0;
+        [[14, 14], [75, 10], [125, 16]].forEach(([cx0, cy0]) => {
+          const cx = (cx0 + drift) % cols;
+          for (let i = 0; i < 8; i++) put((cx + i) % cols, cy0, skyDot);
+          for (let i = 1; i < 7; i++) put((cx + i) % cols, cy0 - 1, skyDot);
         });
-        const buildings = [
-          [3, 14, 7], [11, 19, 6], [18, 11, 5],
-          [75, 16, 6], [82, 22, 7], [90, 13, 5],
-        ];
-        buildings.forEach(([bx, bh, bw]) => {
+        // Full-width skyline silhouettes
+        const bWidths = [7, 6, 9, 5, 8, 7, 10, 6, 8, 7, 9, 6, 8, 7, 9];
+        let bx = 0;
+        bWidths.forEach((bw, idx) => {
+          const bh = 12 + ((idx * 11) % 24);
           for (let y = FLOOR - bh; y <= FLOOR; y++) {
-            for (let x = bx; x < bx + bw; x++) {
+            for (let x = bx; x < Math.min(cols, bx + bw); x++) {
               const isWin = x % 2 === 1 && y % 3 === 1 && y > FLOOR - bh + 2;
-              put(x, y, isWin ? (dark ? "rgba(250,204,21,0.45)" : "rgba(56,189,248,0.45)") : hillFar);
+              put(
+                x,
+                y,
+                isWin ? (dark ? "rgba(250,204,21,0.38)" : "rgba(56,189,248,0.4)") : hillFar
+              );
             }
           }
+          bx += bw + 2;
         });
       } else if (curScene === "mountains") {
-        const drift = move ? Math.floor(time * 1.4) % COLS : 0;
-        [[10, 8], [58, 6]].forEach(([cx0, cy0]) => {
-          const cx = (cx0 + drift) % (COLS - 12);
-          for (let i = 0; i < 6; i++) put(cx + 2 + i, cy0, skyDot);
-          for (let i = 0; i < 8; i++) put(cx + 1 + i, cy0 + 1, skyDot);
+        const drift = move ? Math.floor(time * 1.5) % cols : 0;
+        [[12, 12], [62, 9], [115, 14]].forEach(([cx0, cy0]) => {
+          const cx = (cx0 + drift) % cols;
+          for (let i = 0; i < 9; i++) put((cx + i) % cols, cy0, skyDot);
+          for (let i = 2; i < 7; i++) put((cx + i) % cols, cy0 - 1, skyDot);
         });
-        for (let dy = -2; dy <= 2; dy++) {
-          for (let dx = -2; dx <= 2; dx++) {
-            if (dx * dx + dy * dy <= 5) put(82 + dx, 12 + dy, dark ? "#fde047" : "#fb923c");
+        // Sun / Moon orb
+        const sunX = Math.floor(cols * 0.14);
+        for (let dy = -3; dy <= 3; dy++) {
+          for (let dx = -3; dx <= 3; dx++) {
+            if (dx * dx + dy * dy <= 10) put(sunX + dx, 14 + dy, dark ? "#fde047" : "#fb923c");
           }
         }
-        for (let x = 2; x < COLS - 2; x++) {
-          const h1 = Math.max(0, 14 - Math.abs(x - 16));
-          const h2 = Math.max(0, 18 - Math.abs(x - 78));
-          const h = Math.max(h1, h2);
+        // Continuous mountain range across screen
+        for (let x = 0; x < cols; x++) {
+          const h1 = Math.max(0, 22 - Math.abs(x - Math.floor(cols * 0.15)));
+          const h2 = Math.max(0, 28 - Math.abs(x - Math.floor(cols * 0.48)));
+          const h3 = Math.max(0, 20 - Math.abs(x - Math.floor(cols * 0.82)));
+          const h = Math.max(h1, h2, h3);
           for (let y = FLOOR - h; y <= FLOOR; y++) {
             put(x, y, y < FLOOR - h + 3 ? skyDot : hillNear);
           }
         }
       } else {
-        for (let i = 0; i < 10; i++) {
-          const sx = (i * 11 + 5) % (COLS - 4);
-          const sy = move ? FLOOR - 6 - (Math.floor(time * 2 + i * 5) % 38) : 20 + i * 2;
-          if (sx < 26 || sx > 68) put(sx, sy, i % 2 === 0 ? skyDot : "rgba(56,189,248,0.35)");
+        // AI Lab / Studio: floating data sparks & subtle matrix grid
+        for (let i = 0; i < 28; i++) {
+          const sx = (i * 17 + 5) % cols;
+          const sy = move ? FLOOR - 4 - (Math.floor(time * 2.4 + i * 7) % (FLOOR - 10)) : 18 + (i * 3) % 40;
+          put(sx, sy, i % 3 === 0 ? accent : skyDot);
         }
       }
 
-      // 2. Status word at top center
+      // 2. Status word above character
       const word = greeting ? "HELLO" : STATE_WORDS[curState];
       const wordCols = word.length * 4 - 1;
-      const wordLeft = Math.floor((COLS - wordCols) / 2);
+      const wordLeft = Math.max(2, CX - Math.floor(wordCols / 2));
+      const wordTop = Math.max(10, HEAD_TOP - 9);
       [...word].forEach((letter, index) => {
         const glyph = FONT[letter] || FONT[" "];
         [...glyph].forEach((bit, i) => {
           if (bit !== "1") return;
-          put(wordLeft + index * 4 + (i % 3), 2 + Math.floor(i / 3), accent);
+          put(wordLeft + index * 4 + (i % 3), wordTop + Math.floor(i / 3), accent);
         });
       });
 
-      // 3. Character body & head
+      // 3. Full-body Character
       const breathing = move && Math.sin(time * 1.8) > 0.3;
       const drop = breathing ? 1 : 0;
       const nod = curState === "speaking" && move && Math.sin(time * 6) > 0.7 ? 1 : 0;
@@ -628,36 +669,43 @@ export function PixelStage({ state, greetTrigger = 0, darkMode, activeTopic }: P
         stamp(hand[0], hand[1], 1, "s");
       }
 
-      // 5. Prop
+      // 5. Relevant Prop beside character based on active topic
       const propKey = isRobot
         ? "bulb"
-        : topicRef.current === "projects" || topicRef.current === "skills"
+        : topicRef.current === "projects" || topicRef.current === "experience"
         ? "laptop"
+        : topicRef.current === "skills" || topicRef.current === "education"
+        ? "gear"
         : "chai";
       const prop = PROPS[propKey];
       const propActive = move && prop.busy.includes(curState);
       const propRows = prop.frames[propActive ? Math.floor(time * 2.5) % prop.frames.length : 0];
-      const propX = 70;
+      const propX = CX + 19;
       propRows.forEach((letters, y) => {
         [...letters].forEach((letter, x) => {
           if (letter !== ".") {
-            put(propX + x, FLOOR + 1 - propRows.length + y, letter === "w" ? (dark ? "#3f3f46" : "#ffffff") : letter);
+            put(
+              propX + x,
+              FLOOR + 1 - propRows.length + y,
+              letter === "w" ? (dark ? "#3f3f46" : "#ffffff") : letter
+            );
           }
         });
       });
 
       // 6. Listening bars / Thinking bubbles
       if (curState === "listening") {
+        const barBaseX = Math.max(2, CX - 26);
         for (let i = 0; i < 4; i++) {
           const barH = Math.max(2, Math.round((0.45 + 0.5 * Math.sin(time * 10 + i * 1.4)) * 18));
-          for (let h = 0; h < barH; h++) row(6 + i * 3, FLOOR - h, "aa");
+          for (let h = 0; h < barH; h++) row(barBaseX + i * 3, FLOOR - h, "aa");
         }
       } else if (curState === "thinking") {
         const count = move ? Math.floor(time * 3.5) % 3 : 2;
         [
-          [60, 26, 2],
-          [64, 21, 3],
-          [69, 15, 4],
+          [CX + 14, HEAD_TOP - 2, 2],
+          [CX + 18, HEAD_TOP - 7, 3],
+          [CX + 23, HEAD_TOP - 13, 4],
         ].forEach(([x, y, size], i) => {
           if (i <= count) {
             for (let dy = 0; dy < size; dy++) row(x, y + dy, "a".repeat(size));
@@ -671,11 +719,14 @@ export function PixelStage({ state, greetTrigger = 0, darkMode, activeTopic }: P
       if (picture === lastPicture) return;
       lastPicture = picture;
 
-      const cell = canvas.width / COLS;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const r = cell * 0.42;
       for (const [key, color] of lit) {
         const [x, y] = key.split(",").map(Number);
-        drawDot(x, y, color, cell);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, r, 0, Math.PI * 2);
+        ctx.fill();
       }
     };
 
@@ -683,65 +734,15 @@ export function PixelStage({ state, greetTrigger = 0, darkMode, activeTopic }: P
     return () => {
       running = false;
       cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 
-  const backdropGradient = darkMode ? SCENE_BACKDROPS[scene].dark : SCENE_BACKDROPS[scene].light;
-  const tagColor =
-    state === "listening"
-      ? "success"
-      : state === "thinking"
-      ? "warning"
-      : state === "speaking"
-      ? "processing"
-      : "default";
-
   return (
-    <Card className="shadow-none overflow-hidden border-border/70">
-      <div className="flex items-center justify-between px-3 py-2 border-b bg-muted/40">
-        <div className="flex items-center gap-1.5">
-          <Sparkles className="size-3.5 text-amber-500" />
-          <span className="text-xs font-semibold">Live Pixel Stage</span>
-        </div>
-        <Segmented
-          size="small"
-          value={persona}
-          onChange={(v) => setPersona(v as PixelPersona)}
-          options={[
-            { label: "Tarun", value: "tarun" },
-            { label: "PyBot", value: "pybot" },
-          ]}
-        />
-      </div>
-
-      <CardContent className="p-2.5 flex flex-col gap-2">
-        <div
-          className={`rounded-xl border bg-gradient-to-b ${backdropGradient} p-2 flex items-center justify-center`}
-        >
-          <canvas
-            ref={canvasRef}
-            width={384}
-            height={256}
-            className="w-full max-w-[320px] aspect-[3/2] block"
-          />
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <Tag color={tagColor} className="m-0 text-[11px]">
-            {STATE_DESCRIPTIONS[state]}
-          </Tag>
-          <Segmented
-            size="small"
-            value={scene}
-            onChange={(v) => setScene(v as PixelScene)}
-            options={[
-              { label: "Skyline", value: "skyline" },
-              { label: "Peaks", value: "mountains" },
-              { label: "Lab", value: "studio" },
-            ]}
-          />
-        </div>
-      </CardContent>
-    </Card>
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 w-full h-full pointer-events-none select-none z-0"
+      aria-hidden="true"
+    />
   );
 }

@@ -2,23 +2,32 @@ import { useEffect, useRef, useState } from "react";
 import {
   ClearOutlined,
   DownloadOutlined,
-  EnvironmentOutlined,
   GithubOutlined,
   GlobalOutlined,
   LinkedinOutlined,
   LockOutlined,
-  MailOutlined,
-  RobotOutlined,
   SendOutlined,
-  ThunderboltOutlined,
+  SettingOutlined,
 } from "@ant-design/icons";
-import { ConfigProvider, Spin, Switch, Tag, Tooltip as AntTooltip, theme as antTheme } from "antd";
+import {
+  ConfigProvider,
+  Popover,
+  Segmented,
+  Spin,
+  Switch,
+  Tag,
+  theme as antTheme,
+} from "antd";
 import { Moon, Sparkles, Sun, Terminal, User } from "lucide-react";
 import { OwnerKbStudio } from "@/components/OwnerKbStudio";
-import { type PixelBotState, PixelStage } from "@/components/PixelStage";
+import {
+  type PixelBotState,
+  type PixelPersona,
+  type PixelScene,
+  PixelWorldCanvas,
+} from "@/components/PixelWorldCanvas";
 import { RichBotCards } from "@/components/RichBotCards";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -49,14 +58,20 @@ function renderFormattedText(text: string) {
   });
 }
 
-const QUICK_TOPICS = [
-  { label: "About Tarun", prompt: "Who is Tarun Mahajan?" },
-  { label: "Eminent AI Labs", prompt: "Tell me about Eminent AI Labs" },
-  { label: "Experience", prompt: "What is his work experience?" },
-  { label: "2026 Projects", prompt: "Show me his 2025–2026 projects" },
-  { label: "Skills", prompt: "What tech stack & skills does he have?" },
-  { label: "Contact", prompt: "How can I contact Tarun?" },
-];
+const SKY_BACKDROPS: Record<PixelScene, { dark: string; light: string }> = {
+  skyline: {
+    dark: "bg-gradient-to-b from-slate-950 via-indigo-950/80 to-slate-900",
+    light: "bg-gradient-to-b from-sky-50 via-indigo-50/70 to-slate-100",
+  },
+  mountains: {
+    dark: "bg-gradient-to-b from-slate-950 via-amber-950/35 to-slate-900",
+    light: "bg-gradient-to-b from-amber-50 via-orange-50/60 to-sky-100",
+  },
+  studio: {
+    dark: "bg-gradient-to-b from-slate-950 via-cyan-950/45 to-slate-900",
+    light: "bg-gradient-to-b from-cyan-50 via-slate-50 to-indigo-50",
+  },
+};
 
 export function App() {
   const [kb, setKb] = useState<TarunKnowledgeBase | null>(null);
@@ -64,7 +79,9 @@ export function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
   });
-  const [showTrace, setShowTrace] = useState<boolean>(true);
+  const [scene, setScene] = useState<PixelScene>("skyline");
+  const [persona, setPersona] = useState<PixelPersona>("tarun");
+  const [showTrace, setShowTrace] = useState<boolean>(false);
   const [studioOpen, setStudioOpen] = useState<boolean>(() => window.location.hash === "#admin");
 
   const [input, setInput] = useState("");
@@ -94,7 +111,7 @@ export function App() {
           {
             id: "welcome",
             role: "bot",
-            text: `Hi! I'm **${data.profile.name}** (${data.profile.headline}).\n\nThis interactive profile runs on a **100% client-side, zero-LLM** rule & Knowledge Base engine inspired by my **PyBot** repo. Watch the Live Pixel Stage react as we chat — ask me about **Eminent AI Labs**, my **6+ years in AI/ML**, **projects**, or **contact details**!`,
+            text: `Hi! I'm **${data.profile.name}** — Founder & CTO at **Eminent AI Labs**.\n\nEverything here runs **100% locally in your browser** (zero LLMs) using my **PyBot** rule & Knowledge Base engine. Ask me anything below!`,
             timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
             turn: {
               reply: "",
@@ -167,7 +184,7 @@ export function App() {
       {
         id: `welcome-${Date.now()}`,
         role: "bot",
-        text: `Conversation memory cleared! Ask me anything about **${kb.profile.name}** — Eminent AI Labs, projects, experience, skills, or contact details.`,
+        text: `Memory cleared! Ask me anything about **${kb.profile.name}** — Eminent AI Labs, projects, experience, skills, or contact info.`,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         turn: {
           reply: "",
@@ -202,6 +219,73 @@ export function App() {
     );
   }
 
+  const skyClass = darkMode ? SKY_BACKDROPS[scene].dark : SKY_BACKDROPS[scene].light;
+
+  const settingsContent = (
+    <div className="w-64 flex flex-col gap-3 p-1">
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium text-muted-foreground">Character</span>
+        <Segmented
+          block
+          size="small"
+          value={persona}
+          onChange={(v) => setPersona(v as PixelPersona)}
+          options={[
+            { label: "Tarun", value: "tarun" },
+            { label: "PyBot", value: "pybot" },
+          ]}
+        />
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs font-medium text-muted-foreground">Scenic Backdrop</span>
+        <Segmented
+          block
+          size="small"
+          value={scene}
+          onChange={(v) => setScene(v as PixelScene)}
+          options={[
+            { label: "Skyline", value: "skyline" },
+            { label: "Peaks", value: "mountains" },
+            { label: "Lab", value: "studio" },
+          ]}
+        />
+      </div>
+
+      <Separator />
+
+      <div className="flex items-center justify-between text-xs">
+        <span className="flex items-center gap-1.5">
+          <Terminal className="size-3.5" /> Engine Trace
+        </span>
+        <Switch size="small" checked={showTrace} onChange={setShowTrace} />
+      </div>
+
+      <div className="flex items-center justify-between text-xs">
+        <span className="flex items-center gap-1.5">
+          {darkMode ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />} Dark Mode
+        </span>
+        <Switch size="small" checked={darkMode} onChange={setDarkMode} />
+      </div>
+
+      <Separator />
+
+      <div className="flex items-center justify-between gap-2">
+        <Button variant="outline" size="sm" onClick={handleReset} className="flex-1 h-7 text-xs">
+          <ClearOutlined className="mr-1" /> Reset Chat
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setStudioOpen(true)}
+          className="flex-1 h-7 text-xs"
+        >
+          <LockOutlined className="mr-1" /> KB Studio
+        </Button>
+      </div>
+    </div>
+  );
+
   return (
     <ConfigProvider
       theme={{
@@ -209,284 +293,194 @@ export function App() {
       }}
     >
       <TooltipProvider>
-        <div className="min-h-screen lg:h-screen flex flex-col bg-background text-foreground">
-          {/* Top Living Header Bar */}
-          <header className="border-b bg-card/70 backdrop-blur-sm sticky top-0 z-20 shrink-0">
-            <div className="max-w-7xl mx-auto px-3 md:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-3 min-w-0">
-                <Avatar className="size-9 border shrink-0">
+        <div className={`relative h-screen w-screen overflow-hidden ${skyClass} text-foreground`}>
+          {/* Full-Screen Pixel World */}
+          <PixelWorldCanvas
+            state={botState}
+            scene={scene}
+            persona={persona}
+            darkMode={darkMode}
+            greetTrigger={greetTrigger}
+            activeTopic={activeTopic}
+          />
+
+          {/* Floating HUD & Cloud Conversation Layer */}
+          <div className="relative z-10 h-full w-full flex flex-col justify-between p-3 md:p-5 pointer-events-none">
+            {/* Top Floating HUD */}
+            <header className="flex flex-wrap items-center justify-between gap-2 pointer-events-auto">
+              {/* Top-left identity pill */}
+              <div className="flex items-center gap-2.5 rounded-full border bg-card/75 backdrop-blur-md px-3 py-1.5 shadow-sm">
+                <Avatar className="size-8 border">
                   <AvatarImage src={kb.profile.avatarUrl} alt={kb.profile.name} />
                   <AvatarFallback>TM</AvatarFallback>
                 </Avatar>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm truncate">{kb.profile.name}</span>
-                    <Tag color="green" className="m-0 text-[10px] leading-4 hidden sm:inline-flex">
-                      LIVE · NO-LLM
+                <div className="leading-tight pr-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-bold">{kb.profile.name}</span>
+                    <Tag color="green" className="m-0 text-[9px] leading-3.5 px-1.5 rounded-full">
+                      NO-LLM
                     </Tag>
                   </div>
-                  <p className="text-[11px] text-muted-foreground truncate">
-                    Founder &amp; CTO · Eminent AI Labs · {kb.profile.location}
+                  <p className="text-[10px] text-muted-foreground hidden sm:block">
+                    Founder &amp; CTO · Eminent AI Labs
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 flex-wrap">
+              {/* Top-right floating links & settings */}
+              <div className="flex items-center gap-1 rounded-full border bg-card/75 backdrop-blur-md px-2 py-1 shadow-sm">
                 {kb.profile.linkedin && (
-                  <Button variant="ghost" size="sm" asChild className="h-8 px-2 text-xs hidden sm:inline-flex">
+                  <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-xs rounded-full hidden sm:inline-flex">
                     <a href={kb.profile.linkedin} target="_blank" rel="noreferrer">
                       <LinkedinOutlined className="mr-1" /> LinkedIn
                     </a>
                   </Button>
                 )}
-                <Button variant="ghost" size="sm" asChild className="h-8 px-2 text-xs hidden sm:inline-flex">
+                <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-xs rounded-full hidden sm:inline-flex">
                   <a href={kb.profile.github} target="_blank" rel="noreferrer">
                     <GithubOutlined className="mr-1" /> GitHub
                   </a>
                 </Button>
                 {kb.profile.companyWebsite && (
-                  <Button variant="ghost" size="sm" asChild className="h-8 px-2 text-xs hidden md:inline-flex">
+                  <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-xs rounded-full hidden md:inline-flex">
                     <a href={kb.profile.companyWebsite} target="_blank" rel="noreferrer">
                       <GlobalOutlined className="mr-1" /> Eminent AI
                     </a>
                   </Button>
                 )}
-                <Button variant="outline" size="sm" asChild className="h-8 px-2.5 text-xs">
+                <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-xs rounded-full">
                   <a href={kb.profile.resumeUrl} target="_blank" rel="noreferrer">
-                    <DownloadOutlined className="mr-1" /> CV 2026
+                    <DownloadOutlined className="mr-1" /> CV
                   </a>
                 </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 px-2.5 text-xs"
-                  onClick={() => setStudioOpen(true)}
+
+                <Popover
+                  content={settingsContent}
+                  title="Stage & Chat Settings"
+                  trigger="click"
+                  placement="bottomRight"
                 >
-                  <LockOutlined className="mr-1" /> KB Studio
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="size-8"
-                  onClick={() => setDarkMode((d) => !d)}
-                  aria-label="Toggle theme"
-                >
-                  {darkMode ? <Sun className="size-4" /> : <Moon className="size-4" />}
-                </Button>
+                  <Button variant="secondary" size="sm" className="h-7 px-2.5 text-xs rounded-full">
+                    <SettingOutlined className="mr-1" /> Settings
+                  </Button>
+                </Popover>
               </div>
-            </div>
-          </header>
+            </header>
 
-          {/* Main Workspace */}
-          <main className="flex-1 min-h-0 max-w-7xl w-full mx-auto p-3 md:p-4 grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-4">
-            {/* Left Column: Pixel Animator + Quick Topics + Bio */}
-            <aside className="flex flex-col gap-3 lg:overflow-y-auto lg:pr-1">
-              <PixelStage
-                state={botState}
-                greetTrigger={greetTrigger}
-                darkMode={darkMode}
-                activeTopic={activeTopic}
-              />
+            {/* Right-aligned Floating Cloud Conversation + Input */}
+            <div className="flex-1 min-h-0 flex flex-col justify-end lg:ml-auto lg:w-[56%] xl:w-[54%] w-full pt-3">
+              {/* Scrollable Cloud Messages */}
+              <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 pointer-events-auto pb-3">
+                <div className="mt-auto" />
+                {messages.map((msg, idx) => {
+                  const isUser = msg.role === "user";
+                  const isLatestBot = !isUser && idx === messages.length - 1;
 
-              {/* Quick Topic Pills */}
-              <Card className="shadow-none">
-                <CardContent className="p-3 flex flex-col gap-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-                      Quick Ask
-                    </span>
-                    <Badge variant="secondary" className="text-[10px] font-normal gap-1">
-                      <ThunderboltOutlined /> PyBot Rules
-                    </Badge>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {QUICK_TOPICS.map((t) => (
-                      <Button
-                        key={t.label}
-                        variant="outline"
-                        size="sm"
-                        className="h-7 px-2.5 text-xs rounded-full"
-                        onClick={() => handleSend(t.prompt)}
-                      >
-                        {t.label}
-                      </Button>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* About & Contact Summary (Desktop) */}
-              <Card className="shadow-none hidden lg:block">
-                <CardContent className="p-3.5 flex flex-col gap-2.5">
-                  <p className="text-xs text-muted-foreground leading-relaxed">{kb.profile.bio}</p>
-                  <Separator />
-                  <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-                    <div className="flex items-center gap-1.5">
-                      <EnvironmentOutlined /> {kb.profile.location}
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <MailOutlined />{" "}
-                      <a href={`mailto:${kb.profile.email}`} className="hover:underline">
-                        {kb.profile.email}
-                      </a>
-                    </div>
-                  </div>
-                  <div className="text-[11px] text-muted-foreground pt-1">
-                    KB v{kb.version} · Updated {kb.lastUpdated}
-                  </div>
-                </CardContent>
-              </Card>
-            </aside>
-
-            {/* Right Column: Interactive Chat Stream */}
-            <section className="flex flex-col min-h-[520px] lg:min-h-0">
-              <Card className="flex-1 flex flex-col min-h-0 shadow-none overflow-hidden">
-                {/* Chat Subheader */}
-                <div className="flex items-center justify-between px-4 py-2.5 border-b bg-muted/30 shrink-0">
-                  <div className="flex items-center gap-2">
-                    <RobotOutlined className="text-primary" />
-                    <span className="text-xs font-semibold">Interactive Knowledge Base Chat</span>
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">
-                      · {kb.projects.length} projects · {kb.experience.length} roles
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <AntTooltip title="Show PyBot rule module & score under replies">
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Terminal className="size-3.5" />
-                        <span className="hidden sm:inline">Trace</span>
-                        <Switch size="small" checked={showTrace} onChange={setShowTrace} />
-                      </div>
-                    </AntTooltip>
-                    <Button variant="ghost" size="sm" onClick={handleReset} className="h-7 px-2 text-xs">
-                      <ClearOutlined className="mr-1" /> Reset
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Messages */}
-                <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4">
-                  {messages.map((msg, idx) => {
-                    const isUser = msg.role === "user";
-                    const isLatestBot = !isUser && idx === messages.length - 1;
-
-                    return (
+                  return (
+                    <div
+                      key={msg.id}
+                      className={`flex gap-2 ${isUser ? "justify-end" : "justify-start"}`}
+                    >
                       <div
-                        key={msg.id}
-                        className={`flex gap-2.5 ${isUser ? "justify-end" : "justify-start"}`}
+                        className={`flex flex-col max-w-[92%] md:max-w-[84%] ${
+                          isUser ? "items-end" : "items-start"
+                        }`}
                       >
-                        {!isUser && (
-                          <Avatar className="size-7 mt-0.5 shrink-0 border">
-                            <AvatarImage src={kb.profile.avatarUrl} alt={kb.profile.name} />
-                            <AvatarFallback>TM</AvatarFallback>
-                          </Avatar>
-                        )}
-
+                        {/* Floating Speech Cloud */}
                         <div
-                          className={`flex flex-col max-w-[90%] md:max-w-[80%] ${
-                            isUser ? "items-end" : "items-start"
+                          className={`rounded-3xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line backdrop-blur-md shadow-sm border ${
+                            isUser
+                              ? "bg-primary/90 text-primary-foreground border-primary/20 rounded-br-md"
+                              : "bg-card/80 text-foreground border-border/70 rounded-bl-md"
                           }`}
                         >
-                          <div
-                            className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line ${
-                              isUser
-                                ? "bg-primary text-primary-foreground rounded-tr-sm"
-                                : "bg-muted/70 text-foreground rounded-tl-sm border border-border/50"
-                            }`}
-                          >
-                            {isUser ? msg.text : renderFormattedText(msg.text)}
-                          </div>
-
-                          {!isUser && msg.turn?.cards && msg.turn.cards.length > 0 && (
-                            <div className="w-full">
-                              <RichBotCards
-                                cards={msg.turn.cards}
-                                onQuickAsk={(p) => handleSend(p)}
-                              />
-                            </div>
-                          )}
-
-                          {!isUser && showTrace && msg.turn && msg.turn.module !== "welcome" && (
-                            <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-muted-foreground">
-                              <Badge variant="outline" className="text-[10px] py-0 h-5 font-mono">
-                                module: {msg.turn.module}
-                              </Badge>
-                              <Badge variant="outline" className="text-[10px] py-0 h-5 font-mono">
-                                score: {msg.turn.score.toFixed(2)}
-                              </Badge>
-                              {msg.turn.candidates.length > 1 && (
-                                <span className="text-[10px]">
-                                  ({msg.turn.candidates.length} candidates)
-                                </span>
-                              )}
-                            </div>
-                          )}
-
-                          {isLatestBot && msg.turn?.followUps && msg.turn.followUps.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 mt-2.5">
-                              {msg.turn.followUps.map((prompt) => (
-                                <Button
-                                  key={prompt}
-                                  variant="outline"
-                                  size="sm"
-                                  className="h-7 px-2.5 text-xs rounded-full bg-background hover:bg-accent"
-                                  onClick={() => handleSend(prompt)}
-                                >
-                                  <Sparkles className="size-3 mr-1 text-amber-500" />
-                                  {prompt}
-                                </Button>
-                              ))}
-                            </div>
-                          )}
+                          {isUser ? msg.text : renderFormattedText(msg.text)}
                         </div>
 
-                        {isUser && (
-                          <div className="size-7 mt-0.5 shrink-0 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground">
-                            <User className="size-3.5" />
+                        {!isUser && msg.turn?.cards && msg.turn.cards.length > 0 && (
+                          <div className="w-full rounded-2xl bg-card/80 backdrop-blur-md p-2 mt-2 border border-border/60 shadow-sm">
+                            <RichBotCards
+                              cards={msg.turn.cards}
+                              onQuickAsk={(p) => handleSend(p)}
+                            />
+                          </div>
+                        )}
+
+                        {!isUser && showTrace && msg.turn && msg.turn.module !== "welcome" && (
+                          <div className="flex flex-wrap items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-full bg-card/70 backdrop-blur-sm border text-[10px] text-muted-foreground">
+                            <span className="font-mono">module: {msg.turn.module}</span>
+                            <span>·</span>
+                            <span className="font-mono">score: {msg.turn.score.toFixed(2)}</span>
+                          </div>
+                        )}
+
+                        {isLatestBot && msg.turn?.followUps && msg.turn.followUps.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {msg.turn.followUps.map((prompt) => (
+                              <Button
+                                key={prompt}
+                                variant="secondary"
+                                size="sm"
+                                className="h-7 px-3 text-xs rounded-full bg-card/80 backdrop-blur-md border hover:bg-accent shadow-sm"
+                                onClick={() => handleSend(prompt)}
+                              >
+                                <Sparkles className="size-3 mr-1 text-amber-500" />
+                                {prompt}
+                              </Button>
+                            ))}
                           </div>
                         )}
                       </div>
-                    );
-                  })}
-                  <div ref={bottomRef} />
-                </div>
 
-                <Separator />
+                      {isUser && (
+                        <div className="size-7 mt-1 shrink-0 rounded-full bg-card/80 backdrop-blur-md border flex items-center justify-center text-foreground">
+                          <User className="size-3.5" />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+                <div ref={bottomRef} />
+              </div>
 
-                {/* Composer */}
-                <form
-                  className="p-3 bg-card/60 flex items-center gap-2 shrink-0"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    handleSend();
+              {/* Floating Chat Input Pill */}
+              <form
+                className="pointer-events-auto rounded-full border bg-card/85 backdrop-blur-md p-1.5 pl-4 flex items-center gap-2 shadow-lg"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSend();
+                }}
+              >
+                <Input
+                  value={input}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setInput(val);
+                    if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+                    if (val.trim().length > 0) {
+                      setBotState("listening");
+                      typingTimerRef.current = window.setTimeout(() => {
+                        setBotState((cur) => (cur === "listening" ? "idle" : cur));
+                      }, 1500);
+                    } else {
+                      setBotState("idle");
+                    }
                   }}
+                  placeholder="Ask Tarun about Eminent AI Labs, projects, AI/ML, or contact..."
+                  className="flex-1 border-0 bg-transparent shadow-none focus-visible:ring-0 h-9 px-0 text-sm"
+                />
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={!input.trim()}
+                  className="h-9 px-4 rounded-full"
                 >
-                  <Input
-                    value={input}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setInput(val);
-                      if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
-                      if (val.trim().length > 0) {
-                        setBotState("listening");
-                        typingTimerRef.current = window.setTimeout(() => {
-                          setBotState((cur) => (cur === "listening" ? "idle" : cur));
-                        }, 1500);
-                      } else {
-                        setBotState("idle");
-                      }
-                    }}
-                    placeholder="Ask anything about Tarun, Eminent AI Labs, projects, or skills..."
-                    className="flex-1 h-10 bg-background"
-                  />
-                  <Button type="submit" size="default" disabled={!input.trim()} className="h-10 px-4">
-                    <SendOutlined className="mr-1.5" />
-                    Send
-                  </Button>
-                </form>
-              </Card>
-            </section>
-          </main>
+                  <SendOutlined className="mr-1.5" />
+                  Ask
+                </Button>
+              </form>
+            </div>
+          </div>
 
           <OwnerKbStudio
             open={studioOpen}
