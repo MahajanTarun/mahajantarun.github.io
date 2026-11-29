@@ -360,6 +360,14 @@ export function App() {
               </div>
             </header>
 
+            {/* Bottom-left Live Scene Info Caption (Desktop) */}
+            <div className="hidden lg:flex fixed bottom-5 left-5 z-10 pointer-events-auto">
+              <div className="rounded-2xl border bg-card/75 backdrop-blur-md px-3.5 py-2 shadow-sm max-w-xs">
+                <div className="text-xs font-semibold">{SCENE_META[scene].label}</div>
+                <div className="text-[11px] text-muted-foreground">{SCENE_META[scene].detail}</div>
+              </div>
+            </div>
+
             {/* Right-aligned Floating Cloud Conversation + Input */}
             <div className="flex-1 min-h-0 flex flex-col justify-end lg:ml-auto lg:w-[46%] xl:w-[44%] w-full pt-3">
               {/* Scrollable Cloud Messages */}
