@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 export type PixelBotState = "idle" | "listening" | "thinking" | "speaking";
-export type PixelScene = "skyline" | "mountains" | "studio";
+export type PixelScene = "skyline" | "mountains" | "harbor" | "desert" | "studio";
 export type PixelPersona = "tarun" | "pybot";
 
 interface PixelWorldCanvasProps {
@@ -266,7 +266,7 @@ export function PixelWorldCanvas({
     let lastPicture = "";
 
     let cols = 160;
-    let rows = 96;
+    let rows = 92;
     let cell = 8;
 
     const handleResize = () => {
@@ -275,7 +275,6 @@ export function PixelWorldCanvas({
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
-      // Target ~96 rows vertically on desktop, ~84 on mobile so full character fits comfortably
       rows = w < 768 ? 88 : 92;
       cell = canvas.height / rows;
       cols = Math.max(80, Math.ceil(canvas.width / cell));
@@ -378,7 +377,6 @@ export function PixelWorldCanvas({
         }
       }
 
-      // Position character on the left-center stage on desktop, or left-ish on mobile
       const isNarrow = cols < 110;
       const CX = isNarrow ? Math.floor(cols * 0.28) : Math.floor(cols * 0.22);
       const FLOOR = rows - 12;
@@ -391,7 +389,8 @@ export function PixelWorldCanvas({
       const mirror = (x: number) => 2 * CX - 1 - x;
 
       const ink = dark ? "#e4e4e7" : "#18181b";
-      const clothes = isRobot ? "#4f46e5" : "#2563eb";
+      // Tarun's dark charcoal blazer + blush/light-pink shirt from photo 2
+      const clothes = isRobot ? "#4f46e5" : "#1e293b";
       const accent =
         curState === "thinking"
           ? "#f59e0b"
@@ -401,23 +400,24 @@ export function PixelWorldCanvas({
 
       const colors: Record<string, string> = {
         k: ink,
-        s: isRobot ? "#cbd5e1" : "#e0a878",
-        S: isRobot ? "#94a3b8" : "#c18a5c",
-        h: "#1c1917",
-        H: "#44403c",
+        s: isRobot ? "#cbd5e1" : "#c68654", // Tarun's warm medium-brown skin tone
+        S: isRobot ? "#94a3b8" : "#a96d42",
+        h: "#141212", // Short black hair & beard
+        H: "#332e2e",
         c: clothes,
-        l: "#60a5fa",
-        C: "#1e3a8a",
-        d: dark ? "#52525b" : "#3f3f46",
-        D: dark ? "#3f3f46" : "#27272a",
+        l: isRobot ? "#818cf8" : "#334155",
+        C: "#0f172a",
+        d: dark ? "#3f3f46" : "#27272a",
+        D: dark ? "#27272a" : "#18181b",
         b: ink,
         w: "#ffffff",
+        P: "#f3d5de", // Blush light-pink collared shirt (from Tarun's photo)
         p: "#18181b",
         m: "#9f1d35",
         o: "#6b1220",
         a: accent,
         A: "#0284c7",
-        r: "#f4a3ad",
+        g: "rgba(96, 165, 250, 0.28)", // Subtle blue anti-reflective lens glint
       };
 
       const lit = new Map<string, string>();
@@ -432,33 +432,33 @@ export function PixelWorldCanvas({
         rArr.forEach((letters, i) => row(CX - Math.floor(letters.length / 2), top + i + shift, letters));
       };
 
-      // 1. Full-Screen Scenic Backdrop
+      // 1. Live Dynamic Global Landscapes & Activities
       const skyDot = dark ? "rgba(148,163,184,0.28)" : "rgba(100,116,139,0.22)";
       const hillFar = dark ? "rgba(30,41,59,0.72)" : "rgba(148,163,184,0.32)";
       const hillNear = dark ? "rgba(15,23,42,0.85)" : "rgba(100,116,139,0.22)";
 
-      // Horizon / floor line across full screen
+      // Horizon / floor line
       for (let x = 0; x < cols; x++) {
         put(x, FLOOR + 1, dark ? "rgba(148,163,184,0.3)" : "rgba(71,85,105,0.28)");
         if (x % 4 === 0) put(x, FLOOR + 4, skyDot);
       }
 
       if (curScene === "skyline") {
-        // Twinkling stars across the sky
+        // Twinkling stars
         for (let i = 0; i < 24; i++) {
           const sx = (i * 19 + 7) % cols;
           const sy = 6 + ((i * 13) % Math.max(12, FLOOR - 34));
           const twinkle = move && Math.sin(time * 2.2 + i * 1.3) > 0.45;
           put(sx, sy, twinkle ? accent : skyDot);
         }
-        // Drifting pixel clouds
-        const drift = move ? Math.floor(time * 1.2) % cols : 0;
-        [[14, 14], [75, 10], [125, 16]].forEach(([cx0, cy0]) => {
-          const cx = (cx0 + drift) % cols;
-          for (let i = 0; i < 8; i++) put((cx + i) % cols, cy0, skyDot);
-          for (let i = 1; i < 7; i++) put((cx + i) % cols, cy0 - 1, skyDot);
-        });
-        // Full-width skyline silhouettes
+        // Moving airplane across upper sky
+        const planeX = move ? Math.floor(time * 5.5) % (cols + 20) : 40;
+        if (planeX < cols) {
+          row(planeX, 11, "a..a");
+          row(planeX - 1, 12, "kkkkka");
+          if (Math.floor(time * 4) % 2 === 0) put(planeX + 3, 10, "#ef4444");
+        }
+        // Skyline towers
         const bWidths = [7, 6, 9, 5, 8, 7, 10, 6, 8, 7, 9, 6, 8, 7, 9];
         let bx = 0;
         bWidths.forEach((bw, idx) => {
@@ -466,46 +466,112 @@ export function PixelWorldCanvas({
           for (let y = FLOOR - bh; y <= FLOOR; y++) {
             for (let x = bx; x < Math.min(cols, bx + bw); x++) {
               const isWin = x % 2 === 1 && y % 3 === 1 && y > FLOOR - bh + 2;
-              put(
-                x,
-                y,
-                isWin ? (dark ? "rgba(250,204,21,0.38)" : "rgba(56,189,248,0.4)") : hillFar
-              );
+              put(x, y, isWin ? (dark ? "rgba(250,204,21,0.42)" : "rgba(56,189,248,0.4)") : hillFar);
             }
           }
           bx += bw + 2;
         });
+        // Zipping pixel metro train along the horizon
+        const trainX = move ? Math.floor(time * 14) % (cols + 30) : 20;
+        for (let c = 0; c < 14; c++) {
+          const tx = (trainX - c + cols) % cols;
+          put(tx, FLOOR - 2, c % 3 === 0 ? "#fde047" : accent);
+          put(tx, FLOOR - 1, hillNear);
+        }
       } else if (curScene === "mountains") {
+        // Drifting clouds
         const drift = move ? Math.floor(time * 1.5) % cols : 0;
         [[12, 12], [62, 9], [115, 14]].forEach(([cx0, cy0]) => {
           const cx = (cx0 + drift) % cols;
           for (let i = 0; i < 9; i++) put((cx + i) % cols, cy0, skyDot);
           for (let i = 2; i < 7; i++) put((cx + i) % cols, cy0 - 1, skyDot);
         });
-        // Sun / Moon orb
+        // Sun / Moon
         const sunX = Math.floor(cols * 0.14);
         for (let dy = -3; dy <= 3; dy++) {
           for (let dx = -3; dx <= 3; dx++) {
             if (dx * dx + dy * dy <= 10) put(sunX + dx, 14 + dy, dark ? "#fde047" : "#fb923c");
           }
         }
-        // Continuous mountain range across screen
+        // Flapping pixel birds
+        const birdX = move ? Math.floor(time * 3.5) % cols : 70;
+        const flap = move && Math.floor(time * 4) % 2 === 0 ? -1 : 1;
+        [[birdX, 18], [(birdX + 8) % cols, 21]].forEach(([bx, by]) => {
+          put(bx, by, ink);
+          put((bx + 1) % cols, by + flap, ink);
+          put((bx + 2) % cols, by, ink);
+        });
+        // Mountain peaks with snow caps
         for (let x = 0; x < cols; x++) {
           const h1 = Math.max(0, 22 - Math.abs(x - Math.floor(cols * 0.15)));
           const h2 = Math.max(0, 28 - Math.abs(x - Math.floor(cols * 0.48)));
           const h3 = Math.max(0, 20 - Math.abs(x - Math.floor(cols * 0.82)));
           const h = Math.max(h1, h2, h3);
           for (let y = FLOOR - h; y <= FLOOR; y++) {
-            put(x, y, y < FLOOR - h + 3 ? skyDot : hillNear);
+            put(x, y, y < FLOOR - h + 4 ? (dark ? "rgba(226,232,240,0.55)" : "rgba(255,255,255,0.7)") : hillNear);
+          }
+        }
+      } else if (curScene === "harbor") {
+        // Shimmering harbor water
+        for (let y = FLOOR - 5; y <= FLOOR; y++) {
+          for (let x = 0; x < cols; x++) {
+            const shimmer = move && Math.sin(time * 3 + x * 0.4 + y) > 0.65;
+            put(x, y, shimmer ? accent : "rgba(14, 165, 233, 0.22)");
+          }
+        }
+        // Sailing boat gliding across the water
+        const boatX = move ? (Math.floor(time * 2.5) % (cols - 16)) + 4 : 60;
+        const bob = move && Math.sin(time * 3) > 0 ? 0 : 1;
+        row(boatX, FLOOR - 6 + bob, "aaaaaaaa");
+        row(boatX + 1, FLOOR - 5 + bob, "kkkkkk");
+        for (let sy = 1; sy <= 6; sy++) {
+          put(boatX + 3, FLOOR - 6 - sy + bob, ink);
+          for (let sx = 4; sx <= 4 + (6 - sy); sx++) {
+            put(boatX + sx, FLOOR - 6 - sy + bob, "rgba(255,255,255,0.65)");
+          }
+        }
+        // Lighthouse on far right
+        const lx = cols - 12;
+        for (let y = FLOOR - 18; y <= FLOOR - 5; y++) row(lx, y, "kkk");
+        put(lx + 1, FLOOR - 19, "#fde047");
+        if (move && Math.floor(time * 2) % 2 === 0) {
+          row(lx - 4, FLOOR - 19, "aaaa");
+        }
+      } else if (curScene === "desert") {
+        // Warm sun/moon
+        const sunX = Math.floor(cols * 0.78);
+        for (let dy = -3; dy <= 3; dy++) {
+          for (let dx = -3; dx <= 3; dx++) {
+            if (dx * dx + dy * dy <= 10) put(sunX + dx, 15 + dy, "#fb923c");
+          }
+        }
+        // Floating hot-air balloon
+        const balX = move ? (Math.floor(time * 1.4) % (cols - 16)) + 8 : 55;
+        const balY = 18 + (move ? Math.round(Math.sin(time * 1.5) * 2) : 0);
+        row(balX + 1, balY, "aaaa");
+        row(balX, balY + 1, "aAAaaa");
+        row(balX, balY + 2, "aAAaaa");
+        row(balX + 1, balY + 3, "aaaa");
+        put(balX + 2, balY + 5, ink);
+        put(balX + 3, balY + 5, ink);
+        // Rolling dunes
+        for (let x = 0; x < cols; x++) {
+          const dh = Math.round(8 + 6 * Math.sin(x * 0.06) + 4 * Math.cos(x * 0.11));
+          for (let y = FLOOR - dh; y <= FLOOR; y++) {
+            put(x, y, y === FLOOR - dh ? "rgba(251,191,36,0.45)" : "rgba(180,83,9,0.22)");
           }
         }
       } else {
-        // AI Lab / Studio: floating data sparks & subtle matrix grid
+        // AI Lab / Orbit: floating data sparks & orbiting satellite
         for (let i = 0; i < 28; i++) {
           const sx = (i * 17 + 5) % cols;
-          const sy = move ? FLOOR - 4 - (Math.floor(time * 2.4 + i * 7) % (FLOOR - 10)) : 18 + (i * 3) % 40;
+          const sy = move ? FLOOR - 4 - (Math.floor(time * 2.4 + i * 7) % (FLOOR - 10)) : 18 + ((i * 3) % 40);
           put(sx, sy, i % 3 === 0 ? accent : skyDot);
         }
+        const satX = move ? Math.floor(time * 4) % cols : 65;
+        const satY = 14 + (move ? Math.round(Math.sin(time * 2) * 3) : 0);
+        row(satX, satY, "aa.kk.aa");
+        row(satX, satY + 1, "aa.kk.aa");
       }
 
       // 2. Status word above character
@@ -521,7 +587,7 @@ export function PixelWorldCanvas({
         });
       });
 
-      // 3. Full-body Character
+      // 3. Full-body Character (Customized to Tarun's photos)
       const breathing = move && Math.sin(time * 1.8) > 0.3;
       const drop = breathing ? 1 : 0;
       const nod = curState === "speaking" && move && Math.sin(time * 6) > 0.7 ? 1 : 0;
@@ -533,25 +599,33 @@ export function PixelWorldCanvas({
       centered(LEGS, LEGS_TOP);
       centered(BODY, BODY_TOP, drop);
 
-      const suitRows: Array<[number, number, string]> = [
-        [5, 0, "wwwwww"],
-        [6, 1, "waaw"],
-        [6, 2, "waaw"],
-        [7, 3, "aa"],
-        [7, 4, "aa"],
-        [7, 5, "aa"],
-      ];
-      suitRows.forEach(([x, y, letters]) => row(BODY_LEFT + 5 + x, BODY_TOP + 2 + y + drop, letters));
+      // Blush/light-pink open-collar shirt inside dark blazer
+      const shirtRows: Array<[number, number, string]> = isRobot
+        ? [
+            [5, 0, "wwwwww"],
+            [6, 1, "waaw"],
+            [6, 2, "waaw"],
+            [7, 3, "aa"],
+          ]
+        : [
+            [5, 0, "PPPPPP"],
+            [6, 1, "PPPP"],
+            [6, 2, "PPPP"],
+            [7, 3, "PP"],
+            [7, 4, "PP"],
+          ];
+      shirtRows.forEach(([x, y, letters]) => row(BODY_LEFT + 5 + x, BODY_TOP + 2 + y + drop, letters));
 
+      // Head + neat side-swept black hair
       const headRows = HEAD.map((letters, y) => {
         const left = 11 - Math.floor(letters.length / 2);
         return [...letters]
           .map((letter, i) => {
             const x = left + i;
             if (letter !== "s" || isRobot) return letter;
-            if (x === 6 && y >= 2 && y <= 4) return "S";
+            if (x === 6 && y >= 2 && y <= 4) return "H";
             if (y >= 1 && y <= 4) return "h";
-            if (y >= 5 && y <= 8 && (x <= 1 || x >= 20)) return "h";
+            if (y >= 5 && y <= 9 && (x <= 1 || x >= 20)) return "h";
             if (y === 5 && x >= 7 && x <= 19) return "h";
             return letter;
           })
@@ -589,19 +663,23 @@ export function PixelWorldCanvas({
       }
 
       if (!isRobot) {
+        // Nose
         put(hx(10), hy(12), "S");
         put(hx(11), hy(12), "S");
-        row(hx(3), hy(7), "kkkkkk");
-        row(hx(13), hy(7), "kkkkkk");
-        row(hx(3), hy(12), "kkkkkk");
-        row(hx(13), hy(12), "kkkkkk");
-        [8, 9, 10, 11].forEach((y) => {
-          put(hx(3), hy(y), "k");
-          put(hx(8), hy(y), "k");
-          put(hx(13), hy(y), "k");
-          put(hx(18), hy(y), "k");
-        });
+
+        // Rimless rectangular glasses with thin dark top bar & bridge + blue glint
+        row(hx(3), hy(8), "kkkkkk");
+        row(hx(13), hy(8), "kkkkkk");
         row(hx(9), hy(9), "kkkk");
+        put(hx(2), hy(9), "k");
+        put(hx(19), hy(9), "k");
+        put(hx(4), hy(9), "g");
+        put(hx(14), hy(9), "g");
+
+        // Trimmed mustache & chin goatee (matching Tarun's photos)
+        row(hx(8), hy(13), "hhhhhh");
+        row(hx(9), hy(17), "hhhh");
+        row(hx(9), hy(18), "hhhh");
       }
 
       if (isRobot) {
@@ -669,7 +747,7 @@ export function PixelWorldCanvas({
         stamp(hand[0], hand[1], 1, "s");
       }
 
-      // 5. Relevant Prop beside character based on active topic
+      // 5. Topic-reactive prop
       const propKey = isRobot
         ? "bulb"
         : topicRef.current === "projects" || topicRef.current === "experience"

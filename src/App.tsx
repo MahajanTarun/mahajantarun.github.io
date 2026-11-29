@@ -58,20 +58,35 @@ function renderFormattedText(text: string) {
   });
 }
 
-const SKY_BACKDROPS: Record<PixelScene, { dark: string; light: string }> = {
+const SKY_BACKDROPS: Record<PixelScene, { dark: string; light: string; label: string }> = {
   skyline: {
     dark: "bg-gradient-to-b from-slate-950 via-indigo-950/80 to-slate-900",
     light: "bg-gradient-to-b from-sky-50 via-indigo-50/70 to-slate-100",
+    label: "City Skyline",
   },
   mountains: {
-    dark: "bg-gradient-to-b from-slate-950 via-amber-950/35 to-slate-900",
-    light: "bg-gradient-to-b from-amber-50 via-orange-50/60 to-sky-100",
+    dark: "bg-gradient-to-b from-slate-950 via-emerald-950/35 to-slate-900",
+    light: "bg-gradient-to-b from-sky-100 via-emerald-50/50 to-slate-100",
+    label: "Himalayan Peaks",
+  },
+  harbor: {
+    dark: "bg-gradient-to-b from-slate-950 via-blue-950/60 to-slate-900",
+    light: "bg-gradient-to-b from-cyan-50 via-sky-100/70 to-blue-50",
+    label: "Harbor Bay",
+  },
+  desert: {
+    dark: "bg-gradient-to-b from-slate-950 via-amber-950/40 to-slate-900",
+    light: "bg-gradient-to-b from-amber-50 via-orange-50/60 to-yellow-50",
+    label: "Golden Dunes",
   },
   studio: {
     dark: "bg-gradient-to-b from-slate-950 via-cyan-950/45 to-slate-900",
     light: "bg-gradient-to-b from-cyan-50 via-slate-50 to-indigo-50",
+    label: "AI Lab Orbit",
   },
 };
+
+const SCENE_ORDER: PixelScene[] = ["skyline", "mountains", "harbor", "desert", "studio"];
 
 export function App() {
   const [kb, setKb] = useState<TarunKnowledgeBase | null>(null);
@@ -80,6 +95,7 @@ export function App() {
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
   });
   const [scene, setScene] = useState<PixelScene>("skyline");
+  const [autoScene, setAutoScene] = useState<boolean>(true);
   const [persona, setPersona] = useState<PixelPersona>("tarun");
   const [showTrace, setShowTrace] = useState<boolean>(false);
   const [studioOpen, setStudioOpen] = useState<boolean>(() => window.location.hash === "#admin");
@@ -98,6 +114,17 @@ export function App() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
+
+  useEffect(() => {
+    if (!autoScene) return;
+    const timer = window.setInterval(() => {
+      setScene((prev) => {
+        const idx = SCENE_ORDER.indexOf(prev);
+        return SCENE_ORDER[(idx + 1) % SCENE_ORDER.length];
+      });
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [autoScene]);
 
   useEffect(() => {
     fetch(`/kb/tarun-kb.json?v=${Date.now()}`)
@@ -238,15 +265,25 @@ export function App() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium text-muted-foreground">Scenic Backdrop</span>
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-muted-foreground">Global Landscape</span>
+          <span className="text-[11px] text-muted-foreground flex items-center gap-1">
+            Auto <Switch size="small" checked={autoScene} onChange={setAutoScene} />
+          </span>
+        </div>
         <Segmented
           block
           size="small"
           value={scene}
-          onChange={(v) => setScene(v as PixelScene)}
+          onChange={(v) => {
+            setAutoScene(false);
+            setScene(v as PixelScene);
+          }}
           options={[
-            { label: "Skyline", value: "skyline" },
+            { label: "City", value: "skyline" },
             { label: "Peaks", value: "mountains" },
+            { label: "Bay", value: "harbor" },
+            { label: "Dunes", value: "desert" },
             { label: "Lab", value: "studio" },
           ]}
         />
@@ -293,7 +330,7 @@ export function App() {
       }}
     >
       <TooltipProvider>
-        <div className={`relative h-screen w-screen overflow-hidden ${skyClass} text-foreground`}>
+        <div className={`relative h-screen w-screen overflow-hidden transition-colors duration-1000 ${skyClass} text-foreground`}>
           {/* Full-Screen Pixel World */}
           <PixelWorldCanvas
             state={botState}
@@ -319,6 +356,9 @@ export function App() {
                     <span className="text-xs font-bold">{kb.profile.name}</span>
                     <Tag color="green" className="m-0 text-[9px] leading-3.5 px-1.5 rounded-full">
                       NO-LLM
+                    </Tag>
+                    <Tag color="blue" className="m-0 text-[9px] leading-3.5 px-1.5 rounded-full hidden md:inline-flex">
+                      {SKY_BACKDROPS[scene].label}
                     </Tag>
                   </div>
                   <p className="text-[10px] text-muted-foreground hidden sm:block">
