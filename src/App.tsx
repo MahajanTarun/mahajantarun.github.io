@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ClearOutlined,
   DownloadOutlined,
@@ -19,7 +19,9 @@ import {
   theme as antTheme,
 } from "antd";
 import { Moon, Sparkles, Sun, Terminal, User } from "lucide-react";
-import { OwnerKbStudio } from "@/components/OwnerKbStudio";
+const OwnerKbStudio = lazy(() =>
+  import("@/components/OwnerKbStudio").then((m) => ({ default: m.OwnerKbStudio }))
+);
 import {
   type PixelBotState,
   type PixelScene,
@@ -106,13 +108,20 @@ export function App() {
       if (document.hidden) return;
       setSceneQueue((prevQueue) => {
         const rest = prevQueue.slice(1);
-        const nextQueue = rest.length > 0 ? rest : shuffleScenes(scene);
+        const nextQueue = rest.length > 0 ? rest : shuffleScenes(prevQueue[0]);
         setScene(nextQueue[0]);
         return nextQueue;
       });
     }, 22000);
     return () => window.clearInterval(timer);
-  }, [autoScene, scene]);
+  }, [autoScene]);
+
+  useEffect(() => {
+    return () => {
+      if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+      if (speakTimerRef.current) window.clearTimeout(speakTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     fetch(`/kb/tarun-kb.json?v=${Date.now()}`)
@@ -500,12 +509,16 @@ export function App() {
             </div>
           </div>
 
-          <OwnerKbStudio
-            open={studioOpen}
-            onClose={() => setStudioOpen(false)}
-            kb={kb}
-            onApplyKb={(nextKb) => setKb(nextKb)}
-          />
+          {studioOpen && (
+            <Suspense fallback={null}>
+              <OwnerKbStudio
+                open={studioOpen}
+                onClose={() => setStudioOpen(false)}
+                kb={kb}
+                onApplyKb={(nextKb) => setKb(nextKb)}
+              />
+            </Suspense>
+          )}
         </div>
       </TooltipProvider>
     </ConfigProvider>

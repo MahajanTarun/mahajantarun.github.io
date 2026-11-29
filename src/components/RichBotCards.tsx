@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { RichCard } from "@/engine/pybotEngine";
+import { safeHref } from "@/lib/utils";
 
 interface RichBotCardsProps {
   cards: RichCard[];
@@ -43,17 +44,17 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                           {proj.category}
                         </CardDescription>
                       </div>
-                      {proj.repoUrl ? (
+                      {safeHref(proj.repoUrl) ? (
                         <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
-                          <a href={proj.repoUrl} target="_blank" rel="noreferrer">
+                          <a href={safeHref(proj.repoUrl)} target="_blank" rel="noreferrer">
                             <GithubOutlined className="mr-1" />
                             Repo
                             <ExternalLink className="ml-1 size-3" />
                           </a>
                         </Button>
-                      ) : proj.demoUrl ? (
+                      ) : safeHref(proj.demoUrl) ? (
                         <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
-                          <a href={proj.demoUrl} target="_blank" rel="noreferrer">
+                          <a href={safeHref(proj.demoUrl)} target="_blank" rel="noreferrer">
                             <GlobalOutlined className="mr-1" />
                             Website
                             <ExternalLink className="ml-1 size-3" />
