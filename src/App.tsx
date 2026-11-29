@@ -25,6 +25,7 @@ import {
   type PixelScene,
   PixelWorldCanvas,
 } from "@/components/PixelWorldCanvas";
+import { SCENE_META, SCENE_ORDER } from "@/components/pixelScenes";
 import { RichBotCards } from "@/components/RichBotCards";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -57,53 +58,7 @@ function renderFormattedText(text: string) {
   });
 }
 
-const SKY_BACKDROPS: Record<PixelScene, { dark: string; light: string; label: string }> = {
-  taj: {
-    dark: "bg-gradient-to-b from-slate-950 via-purple-950/60 to-slate-900",
-    light: "bg-gradient-to-b from-rose-50 via-amber-50/60 to-sky-50",
-    label: "Taj Mahal · India",
-  },
-  skyline: {
-    dark: "bg-gradient-to-b from-slate-950 via-indigo-950/80 to-slate-900",
-    light: "bg-gradient-to-b from-sky-50 via-indigo-50/70 to-slate-100",
-    label: "City Skyline",
-  },
-  paris: {
-    dark: "bg-gradient-to-b from-slate-950 via-violet-950/65 to-slate-900",
-    light: "bg-gradient-to-b from-indigo-50 via-violet-50/60 to-slate-100",
-    label: "Eiffel Tower · Paris",
-  },
-  desert: {
-    dark: "bg-gradient-to-b from-slate-950 via-amber-950/40 to-slate-900",
-    light: "bg-gradient-to-b from-amber-50 via-orange-50/60 to-yellow-50",
-    label: "Giza Pyramids · Egypt",
-  },
-  mountains: {
-    dark: "bg-gradient-to-b from-slate-950 via-emerald-950/35 to-slate-900",
-    light: "bg-gradient-to-b from-sky-100 via-emerald-50/50 to-slate-100",
-    label: "Peaks & Torii",
-  },
-  harbor: {
-    dark: "bg-gradient-to-b from-slate-950 via-blue-950/60 to-slate-900",
-    light: "bg-gradient-to-b from-cyan-50 via-sky-100/70 to-blue-50",
-    label: "Harbor Opera · Bay",
-  },
-  studio: {
-    dark: "bg-gradient-to-b from-slate-950 via-cyan-950/45 to-slate-900",
-    light: "bg-gradient-to-b from-cyan-50 via-slate-50 to-indigo-50",
-    label: "AI Lab Orbit",
-  },
-};
-
-const SCENE_ORDER: PixelScene[] = [
-  "taj",
-  "skyline",
-  "paris",
-  "desert",
-  "mountains",
-  "harbor",
-  "studio",
-];
+// Scenes imported from @/components/pixelScenes
 
 export function App() {
   const [kb, setKb] = useState<TarunKnowledgeBase | null>(null);
@@ -262,7 +217,7 @@ export function App() {
     );
   }
 
-  const skyClass = darkMode ? SKY_BACKDROPS[scene].dark : SKY_BACKDROPS[scene].light;
+  const skyClass = darkMode ? SCENE_META[scene].dark : SCENE_META[scene].light;
 
   const settingsContent = (
     <div className="w-64 flex flex-col gap-3 p-1">
@@ -282,7 +237,7 @@ export function App() {
             setScene(v as PixelScene);
           }}
           options={SCENE_ORDER.map((key) => ({
-            label: SKY_BACKDROPS[key].label,
+            label: SCENE_META[key].label,
             value: key,
           }))}
         />
@@ -356,7 +311,7 @@ export function App() {
                       NO-LLM
                     </Tag>
                     <Tag color="blue" className="m-0 text-[9px] leading-3.5 px-1.5 rounded-full hidden md:inline-flex">
-                      {SKY_BACKDROPS[scene].label}
+                      {SCENE_META[scene].label}
                     </Tag>
                   </div>
                   <p className="text-[10px] text-muted-foreground hidden sm:block">
