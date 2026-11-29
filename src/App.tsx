@@ -60,13 +60,26 @@ function renderFormattedText(text: string) {
 
 // Scenes imported from @/components/pixelScenes
 
+function shuffleScenes(exclude?: PixelScene): PixelScene[] {
+  const pool = [...SCENE_ORDER];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  if (exclude && pool[0] === exclude && pool.length > 1) {
+    [pool[0], pool[pool.length - 1]] = [pool[pool.length - 1], pool[0]];
+  }
+  return pool;
+}
+
 export function App() {
   const [kb, setKb] = useState<TarunKnowledgeBase | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
   });
-  const [scene, setScene] = useState<PixelScene>("kedarnath");
+  const [sceneQueue, setSceneQueue] = useState<PixelScene[]>(() => shuffleScenes());
+  const [scene, setScene] = useState<PixelScene>(() => sceneQueue[0]);
   const [autoScene, setAutoScene] = useState<boolean>(true);
   const [showTrace, setShowTrace] = useState<boolean>(false);
   const [studioOpen, setStudioOpen] = useState<boolean>(() => window.location.hash === "#admin");
@@ -88,14 +101,18 @@ export function App() {
 
   useEffect(() => {
     if (!autoScene) return;
+    // 22s interval: long enough to enjoy each scene & read replies, dynamic enough to feel alive
     const timer = window.setInterval(() => {
-      setScene((prev) => {
-        const idx = SCENE_ORDER.indexOf(prev);
-        return SCENE_ORDER[(idx + 1) % SCENE_ORDER.length];
+      if (document.hidden) return;
+      setSceneQueue((prevQueue) => {
+        const rest = prevQueue.slice(1);
+        const nextQueue = rest.length > 0 ? rest : shuffleScenes(scene);
+        setScene(nextQueue[0]);
+        return nextQueue;
       });
-    }, 15000);
+    }, 22000);
     return () => window.clearInterval(timer);
-  }, [autoScene]);
+  }, [autoScene, scene]);
 
   useEffect(() => {
     fetch(`/kb/tarun-kb.json?v=${Date.now()}`)
@@ -225,7 +242,7 @@ export function App() {
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-muted-foreground">Global Landscape</span>
           <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-            Auto <Switch size="small" checked={autoScene} onChange={setAutoScene} />
+            Shuffle <Switch size="small" checked={autoScene} onChange={setAutoScene} />
           </span>
         </div>
         <Select
