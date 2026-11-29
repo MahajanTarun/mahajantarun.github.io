@@ -16,6 +16,7 @@ import {
 import { ConfigProvider, Spin, Switch, Tag, Tooltip as AntTooltip, theme as antTheme } from "antd";
 import { Moon, Sparkles, Sun, Terminal, User } from "lucide-react";
 import { OwnerKbStudio } from "@/components/OwnerKbStudio";
+import { type PixelBotState, PixelStage } from "@/components/PixelStage";
 import { RichBotCards } from "@/components/RichBotCards";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -61,8 +62,14 @@ export function App() {
 
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [botState, setBotState] = useState<PixelBotState>("idle");
+  const [greetTrigger, setGreetTrigger] = useState<number>(0);
+  const [activeTopic, setActiveTopic] = useState<string | undefined>(undefined);
+
   const memoryRef = useRef<BotMemory>({ turns: [] });
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const typingTimerRef = useRef<number | null>(null);
+  const speakTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
@@ -105,6 +112,9 @@ export function App() {
     const query = (overrideText ?? input).trim();
     if (!query || !kb) return;
 
+    if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+    if (speakTimerRef.current) window.clearTimeout(speakTimerRef.current);
+
     const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
@@ -113,17 +123,32 @@ export function App() {
       timestamp: now,
     };
 
-    const result = runBotTurn(query, memoryRef.current, kb);
-    const botMsg: ChatMessage = {
-      id: `b-${Date.now() + 1}`,
-      role: "bot",
-      text: result.reply,
-      turn: result,
-      timestamp: now,
-    };
-
-    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setMessages((prev) => [...prev, userMsg]);
     if (!overrideText) setInput("");
+    setBotState("thinking");
+
+    window.setTimeout(() => {
+      const result = runBotTurn(query, memoryRef.current, kb);
+      const botMsg: ChatMessage = {
+        id: `b-${Date.now() + 1}`,
+        role: "bot",
+        text: result.reply,
+        turn: result,
+        timestamp: now,
+      };
+
+      setMessages((prev) => [...prev, botMsg]);
+      setActiveTopic(memoryRef.current.activeTopic);
+      if (result.module === "greetings") {
+        setGreetTrigger((g) => g + 1);
+      }
+
+      setBotState("speaking");
+      const speakMs = Math.min(3600, Math.max(1400, result.reply.length * 14));
+      speakTimerRef.current = window.setTimeout(() => {
+        setBotState("idle");
+      }, speakMs);
+    }, 240);
   };
 
   const handleReset = () => {
@@ -170,6 +195,13 @@ export function App() {
 
   const profileSidebar = (
     <div className="flex flex-col gap-4 h-full">
+      <PixelStage
+        state={botState}
+        greetTrigger={greetTrigger}
+        darkMode={darkMode}
+        activeTopic={activeTopic}
+      />
+
       <Card className="shadow-none">
         <CardContent className="pt-5 pb-4 px-4 flex flex-col gap-3">
           <div className="flex items-center gap-3">
@@ -409,7 +441,19 @@ export function App() {
       >
         <Input
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            const val = e.target.value;
+            setInput(val);
+            if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+            if (val.trim().length > 0) {
+              setBotState("listening");
+              typingTimerRef.current = window.setTimeout(() => {
+                setBotState((cur) => (cur === "listening" ? "idle" : cur));
+              }, 1500);
+            } else {
+              setBotState("idle");
+            }
+          }}
           placeholder="Ask about Tarun's projects, AI/ML experience, skills, or contact..."
           className="flex-1 h-10 bg-background"
         />
