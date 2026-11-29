@@ -2,12 +2,10 @@ import { useEffect, useRef } from "react";
 
 export type PixelBotState = "idle" | "listening" | "thinking" | "speaking";
 export type PixelScene = "skyline" | "mountains" | "harbor" | "desert" | "studio";
-export type PixelPersona = "tarun" | "pybot";
 
 interface PixelWorldCanvasProps {
   state: PixelBotState;
   scene: PixelScene;
-  persona: PixelPersona;
   darkMode: boolean;
   greetTrigger?: number;
   activeTopic?: string;
@@ -213,7 +211,6 @@ const PROPS = {
 export function PixelWorldCanvas({
   state,
   scene,
-  persona,
   darkMode,
   greetTrigger = 0,
   activeTopic,
@@ -223,7 +220,6 @@ export function PixelWorldCanvas({
   const stateRef = useRef<PixelBotState>(state);
   const darkRef = useRef<boolean>(darkMode);
   const sceneRef = useRef<PixelScene>(scene);
-  const personaRef = useRef<PixelPersona>(persona);
   const topicRef = useRef<string | undefined>(activeTopic);
   const bannerUntilRef = useRef<number>(performance.now() + 2000);
 
@@ -238,10 +234,6 @@ export function PixelWorldCanvas({
   useEffect(() => {
     sceneRef.current = scene;
   }, [scene]);
-
-  useEffect(() => {
-    personaRef.current = persona;
-  }, [persona]);
 
   useEffect(() => {
     topicRef.current = activeTopic;
@@ -312,7 +304,6 @@ export function PixelWorldCanvas({
       const curState = stateRef.current;
       const dark = darkRef.current;
       const curScene = sceneRef.current;
-      const isRobot = personaRef.current === "pybot";
       const time = now / 1000;
       const greeting = now < bannerUntilRef.current;
 
@@ -389,8 +380,7 @@ export function PixelWorldCanvas({
       const mirror = (x: number) => 2 * CX - 1 - x;
 
       const ink = dark ? "#e4e4e7" : "#18181b";
-      // Tarun's dark charcoal blazer + blush/light-pink shirt from photo 2
-      const clothes = isRobot ? "#4f46e5" : "#1e293b";
+      const clothes = "#2563eb";
       const accent =
         curState === "thinking"
           ? "#f59e0b"
@@ -400,24 +390,22 @@ export function PixelWorldCanvas({
 
       const colors: Record<string, string> = {
         k: ink,
-        s: isRobot ? "#cbd5e1" : "#c68654", // Tarun's warm medium-brown skin tone
-        S: isRobot ? "#94a3b8" : "#a96d42",
-        h: "#141212", // Short black hair & beard
-        H: "#332e2e",
+        s: "#e0a878",
+        S: "#c18a5c",
+        h: "#1c1917",
+        H: "#44403c",
         c: clothes,
-        l: isRobot ? "#818cf8" : "#334155",
-        C: "#0f172a",
-        d: dark ? "#3f3f46" : "#27272a",
-        D: dark ? "#27272a" : "#18181b",
+        l: "#60a5fa",
+        C: "#1e3a8a",
+        d: dark ? "#52525b" : "#3f3f46",
+        D: dark ? "#3f3f46" : "#27272a",
         b: ink,
         w: "#ffffff",
-        P: "#f3d5de", // Blush light-pink collared shirt (from Tarun's photo)
         p: "#18181b",
         m: "#9f1d35",
         o: "#6b1220",
         a: accent,
         A: "#0284c7",
-        g: "rgba(96, 165, 250, 0.28)", // Subtle blue anti-reflective lens glint
       };
 
       const lit = new Map<string, string>();
@@ -599,33 +587,27 @@ export function PixelWorldCanvas({
       centered(LEGS, LEGS_TOP);
       centered(BODY, BODY_TOP, drop);
 
-      // Blush/light-pink open-collar shirt inside dark blazer
-      const shirtRows: Array<[number, number, string]> = isRobot
-        ? [
-            [5, 0, "wwwwww"],
-            [6, 1, "waaw"],
-            [6, 2, "waaw"],
-            [7, 3, "aa"],
-          ]
-        : [
-            [5, 0, "PPPPPP"],
-            [6, 1, "PPPP"],
-            [6, 2, "PPPP"],
-            [7, 3, "PP"],
-            [7, 4, "PP"],
-          ];
-      shirtRows.forEach(([x, y, letters]) => row(BODY_LEFT + 5 + x, BODY_TOP + 2 + y + drop, letters));
+      // Suit / tie detail
+      const suitRows: Array<[number, number, string]> = [
+        [5, 0, "wwwwww"],
+        [6, 1, "waaw"],
+        [6, 2, "waaw"],
+        [7, 3, "aa"],
+        [7, 4, "aa"],
+        [7, 5, "aa"],
+      ];
+      suitRows.forEach(([x, y, letters]) => row(BODY_LEFT + 5 + x, BODY_TOP + 2 + y + drop, letters));
 
-      // Head + neat side-swept black hair
+      // Head + sidepart hair
       const headRows = HEAD.map((letters, y) => {
         const left = 11 - Math.floor(letters.length / 2);
         return [...letters]
           .map((letter, i) => {
             const x = left + i;
-            if (letter !== "s" || isRobot) return letter;
-            if (x === 6 && y >= 2 && y <= 4) return "H";
+            if (letter !== "s") return letter;
+            if (x === 6 && y >= 2 && y <= 4) return "S";
             if (y >= 1 && y <= 4) return "h";
-            if (y >= 5 && y <= 9 && (x <= 1 || x >= 20)) return "h";
+            if (y >= 5 && y <= 8 && (x <= 1 || x >= 20)) return "h";
             if (y === 5 && x >= 7 && x <= 19) return "h";
             return letter;
           })
@@ -638,80 +620,61 @@ export function PixelWorldCanvas({
 
       const raised = greeting || curState === "listening";
       for (const x0 of [4, 14]) {
-        if (!isRobot) row(hx(x0), hy(raised ? 5 : 6), "kkkk");
+        row(hx(x0), hy(raised ? 5 : 6), "kkkk");
         if (blinking) {
           row(hx(x0), hy(10), "kkkk");
           continue;
         }
-        if (isRobot) {
-          for (let y = 8; y <= 11; y++) {
-            row(hx(x0), hy(y), curState === "thinking" && Math.floor(time * 4) % 2 ? "awwa" : "aaaa");
-          }
-        } else {
-          for (let y = 8; y <= 11; y++) row(hx(x0), hy(y), "wwww");
-          let px = 1;
-          let py = 8;
-          if (curState === "thinking") {
-            px = 2;
-            py = 8;
-          } else if (glancing) {
-            px = act.glanceDir < 0 ? 0 : 2;
-          }
-          for (let y = py; y < py + 3; y++) row(hx(x0 + px), hy(y), "pp");
-          put(hx(x0 + px), hy(py), "w");
+        for (let y = 8; y <= 11; y++) row(hx(x0), hy(y), "wwww");
+        let px = 1;
+        let py = 8;
+        if (curState === "thinking") {
+          px = 2;
+          py = 8;
+        } else if (glancing) {
+          px = act.glanceDir < 0 ? 0 : 2;
         }
+        for (let y = py; y < py + 3; y++) row(hx(x0 + px), hy(y), "pp");
+        put(hx(x0 + px), hy(py), "w");
       }
 
-      if (!isRobot) {
-        // Nose
-        put(hx(10), hy(12), "S");
-        put(hx(11), hy(12), "S");
+      put(hx(10), hy(12), "S");
+      put(hx(11), hy(12), "S");
+      row(hx(3), hy(7), "kkkkkk");
+      row(hx(13), hy(7), "kkkkkk");
+      row(hx(3), hy(12), "kkkkkk");
+      row(hx(13), hy(12), "kkkkkk");
+      [8, 9, 10, 11].forEach((y) => {
+        put(hx(3), hy(y), "k");
+        put(hx(8), hy(y), "k");
+        put(hx(13), hy(y), "k");
+        put(hx(18), hy(y), "k");
+      });
+      row(hx(9), hy(9), "kkkk");
 
-        // Rimless rectangular glasses with thin dark top bar & bridge + blue glint
-        row(hx(3), hy(8), "kkkkkk");
-        row(hx(13), hy(8), "kkkkkk");
-        row(hx(9), hy(9), "kkkk");
-        put(hx(2), hy(9), "k");
-        put(hx(19), hy(9), "k");
-        put(hx(4), hy(9), "g");
-        put(hx(14), hy(9), "g");
-
-        // Trimmed mustache & chin goatee (matching Tarun's photos)
-        row(hx(8), hy(13), "hhhhhh");
-        row(hx(9), hy(17), "hhhh");
-        row(hx(9), hy(18), "hhhh");
-      }
-
-      if (isRobot) {
-        const level = curState === "speaking" ? 2 + Math.floor(Math.abs(Math.sin(time * 14)) * 6) : 2;
-        row(hx(6), hy(14), "kkkkkkkkkk");
-        row(hx(6), hy(15), "k" + "a".repeat(level).padEnd(8, "S") + "k");
-        row(hx(6), hy(16), "kkkkkkkkkk");
-      } else {
-        switch (act.mouth) {
-          case "small":
-            row(hx(8), hy(14), "oooooo");
-            row(hx(9), hy(15), "mmmm");
-            break;
-          case "round":
-            row(hx(9), hy(14), "oooo");
-            row(hx(9), hy(15), "ommo");
-            row(hx(9), hy(16), "oooo");
-            break;
-          case "wide":
-            row(hx(7), hy(14), "owwwwwwo");
-            row(hx(7), hy(15), "oooooooo");
-            break;
-          case "open":
-            row(hx(8), hy(14), "owwwwo");
-            row(hx(8), hy(15), "oooooo");
-            row(hx(8), hy(16), "ommmmo");
-            break;
-          default:
-            put(hx(7), hy(14), "m");
-            put(hx(14), hy(14), "m");
-            row(hx(8), hy(15), "mmmmmm");
-        }
+      switch (act.mouth) {
+        case "small":
+          row(hx(8), hy(14), "oooooo");
+          row(hx(9), hy(15), "mmmm");
+          break;
+        case "round":
+          row(hx(9), hy(14), "oooo");
+          row(hx(9), hy(15), "ommo");
+          row(hx(9), hy(16), "oooo");
+          break;
+        case "wide":
+          row(hx(7), hy(14), "owwwwwwo");
+          row(hx(7), hy(15), "oooooooo");
+          break;
+        case "open":
+          row(hx(8), hy(14), "owwwwo");
+          row(hx(8), hy(15), "oooooo");
+          row(hx(8), hy(16), "ommmmo");
+          break;
+        default:
+          put(hx(7), hy(14), "m");
+          put(hx(14), hy(14), "m");
+          row(hx(8), hy(15), "mmmmmm");
       }
 
       // 4. Jointed Arms
@@ -748,13 +711,12 @@ export function PixelWorldCanvas({
       }
 
       // 5. Topic-reactive prop
-      const propKey = isRobot
-        ? "bulb"
-        : topicRef.current === "projects" || topicRef.current === "experience"
-        ? "laptop"
-        : topicRef.current === "skills" || topicRef.current === "education"
-        ? "gear"
-        : "chai";
+      const propKey =
+        topicRef.current === "projects" || topicRef.current === "experience"
+          ? "laptop"
+          : topicRef.current === "skills" || topicRef.current === "education"
+          ? "gear"
+          : "chai";
       const prop = PROPS[propKey];
       const propActive = move && prop.busy.includes(curState);
       const propRows = prop.frames[propActive ? Math.floor(time * 2.5) % prop.frames.length : 0];

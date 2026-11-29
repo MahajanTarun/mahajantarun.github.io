@@ -22,7 +22,6 @@ import { Moon, Sparkles, Sun, Terminal, User } from "lucide-react";
 import { OwnerKbStudio } from "@/components/OwnerKbStudio";
 import {
   type PixelBotState,
-  type PixelPersona,
   type PixelScene,
   PixelWorldCanvas,
 } from "@/components/PixelWorldCanvas";
@@ -96,7 +95,6 @@ export function App() {
   });
   const [scene, setScene] = useState<PixelScene>("skyline");
   const [autoScene, setAutoScene] = useState<boolean>(true);
-  const [persona, setPersona] = useState<PixelPersona>("tarun");
   const [showTrace, setShowTrace] = useState<boolean>(false);
   const [studioOpen, setStudioOpen] = useState<boolean>(() => window.location.hash === "#admin");
 
@@ -251,20 +249,6 @@ export function App() {
   const settingsContent = (
     <div className="w-64 flex flex-col gap-3 p-1">
       <div className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium text-muted-foreground">Character</span>
-        <Segmented
-          block
-          size="small"
-          value={persona}
-          onChange={(v) => setPersona(v as PixelPersona)}
-          options={[
-            { label: "Tarun", value: "tarun" },
-            { label: "PyBot", value: "pybot" },
-          ]}
-        />
-      </div>
-
-      <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-muted-foreground">Global Landscape</span>
           <span className="text-[11px] text-muted-foreground flex items-center gap-1">
@@ -335,7 +319,6 @@ export function App() {
           <PixelWorldCanvas
             state={botState}
             scene={scene}
-            persona={persona}
             darkMode={darkMode}
             greetTrigger={greetTrigger}
             activeTopic={activeTopic}
