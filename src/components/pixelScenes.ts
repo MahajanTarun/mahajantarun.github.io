@@ -25,6 +25,12 @@ export type PixelScene =
   | "liberty"
   | "big_ben"
   | "aurora"
+  | "office"
+  | "party"
+  | "trekking"
+  | "camping"
+  | "safari"
+  | "beach"
   | "studio";
 
 export interface SceneMeta {
@@ -163,6 +169,36 @@ export const SCENE_META: Record<PixelScene, SceneMeta> = {
     label: "Northern Lights · Iceland",
     dark: "bg-gradient-to-b from-slate-950 via-emerald-950/55 to-indigo-950",
     light: "bg-gradient-to-b from-teal-50 via-indigo-50 to-slate-100",
+  },
+  office: {
+    label: "IT Office · Tech Space",
+    dark: "bg-gradient-to-b from-slate-950 via-slate-900 to-blue-950/50",
+    light: "bg-gradient-to-b from-slate-50 via-blue-50/50 to-indigo-50",
+  },
+  party: {
+    label: "Rooftop Party · Music",
+    dark: "bg-gradient-to-b from-slate-950 via-fuchsia-950/60 to-violet-950",
+    light: "bg-gradient-to-b from-fuchsia-50 via-purple-50 to-amber-50",
+  },
+  trekking: {
+    label: "Trekking & Nature Trails",
+    dark: "bg-gradient-to-b from-slate-950 via-emerald-950/50 to-slate-900",
+    light: "bg-gradient-to-b from-emerald-50 via-sky-50 to-amber-50",
+  },
+  camping: {
+    label: "Tenting Under the Stars",
+    dark: "bg-gradient-to-b from-slate-950 via-indigo-950/70 to-amber-950/25",
+    light: "bg-gradient-to-b from-indigo-50 via-amber-50/50 to-emerald-50",
+  },
+  safari: {
+    label: "Jungle & Wildlife Safari",
+    dark: "bg-gradient-to-b from-slate-950 via-green-950/55 to-slate-900",
+    light: "bg-gradient-to-b from-lime-50 via-emerald-50 to-amber-50",
+  },
+  beach: {
+    label: "Coastal Sunset · Palms",
+    dark: "bg-gradient-to-b from-slate-950 via-rose-950/45 to-blue-950",
+    light: "bg-gradient-to-b from-orange-50 via-rose-50/60 to-cyan-50",
   },
   studio: {
     label: "AI Lab Orbit",
@@ -717,6 +753,180 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
         const h = Math.max(0, 14 - Math.abs(x - Math.floor(cols * 0.72)));
         for (let y = FLOOR - h; y <= FLOOR; y++) put(x, y, y < FLOOR - h + 3 ? marble : hillNear);
       }
+      break;
+    }
+
+    case "office": {
+      // Glass office window frame + city lights outside
+      for (let x = cx - 22; x <= cx + 22; x++) {
+        put(x, FLOOR - 28, hillFar);
+        put(x, FLOOR - 10, hillFar);
+      }
+      for (let y = FLOOR - 28; y <= FLOOR - 10; y++) {
+        put(cx - 22, y, hillFar);
+        put(cx + 22, y, hillFar);
+        put(cx, y, hillFar);
+      }
+      // Dual-monitor glowing desk
+      for (let x = cx - 18; x <= cx + 6; x++) put(x, FLOOR - 5, sandstone);
+      put(cx - 16, FLOOR - 4, hillNear);
+      put(cx + 4, FLOOR - 4, hillNear);
+      for (let y = FLOOR - 11; y <= FLOOR - 6; y++) {
+        for (let x = cx - 15; x <= cx - 8; x++) put(x, y, x === cx - 15 || x === cx - 8 ? ink : accent);
+        for (let x = cx - 5; x <= cx + 2; x++) put(x, y, x === cx - 5 || x === cx + 2 ? ink : "rgba(99,102,241,0.65)");
+      }
+      // Server rack with blinking LEDs on the right
+      for (let y = FLOOR - 20; y <= FLOOR; y++) {
+        for (let x = cx + 12; x <= cx + 19; x++) put(x, y, hillNear);
+        if (y % 3 === 0) {
+          const blink = move && Math.floor(time * 4 + y) % 2 === 0;
+          put(cx + 14, y, blink ? "#10b981" : accent);
+          put(cx + 16, y, blink ? "#f59e0b" : "#ef4444");
+        }
+      }
+      break;
+    }
+
+    case "party": {
+      // Hanging party string lights & pulsing disco beams
+      const partyColors = ["#ec4899", "#22d3ee", "#facc15", "#a855f7", "#10b981"];
+      for (let x = 4; x < cols - 4; x += 5) {
+        const sag = Math.round(3 * Math.sin((x / cols) * Math.PI));
+        const c = partyColors[(x + (move ? Math.floor(time * 3) : 0)) % partyColors.length];
+        put(x, 8 + sag, c);
+      }
+      // Laser beams from top center
+      if (move) {
+        const sweep = Math.sin(time * 2.2) * 14;
+        for (let i = 0; i < 24; i++) {
+          const lx = Math.round(cx + (i * sweep) / 14);
+          const ly = 12 + i * 2;
+          if (ly <= FLOOR) put(lx, ly, partyColors[i % partyColors.length]);
+        }
+      }
+      // DJ Booth & bouncing equalizer bars
+      for (let x = cx - 14; x <= cx + 14; x++) {
+        for (let y = FLOOR - 6; y <= FLOOR; y++) put(x, y, hillNear);
+      }
+      for (let i = 0; i < 8; i++) {
+        const bh = move ? 3 + Math.round(6 * Math.abs(Math.sin(time * 7 + i * 0.9))) : 5;
+        for (let h = 0; h < bh; h++) {
+          put(cx - 11 + i * 3, FLOOR - 7 - h, partyColors[i % partyColors.length]);
+          put(cx - 10 + i * 3, FLOOR - 7 - h, partyColors[i % partyColors.length]);
+        }
+      }
+      break;
+    }
+
+    case "trekking": {
+      // Winding mountain trail + cascading waterfall + pine trees
+      for (let x = 0; x < cols; x++) {
+        const h = Math.max(0, 24 - Math.abs(x - cx));
+        for (let y = FLOOR - h; y <= FLOOR; y++) put(x, y, hillFar);
+      }
+      // Waterfall cascading down
+      for (let y = FLOOR - 18; y <= FLOOR; y++) {
+        const shimmer = move && (y + Math.floor(time * 8)) % 3 === 0;
+        put(cx - 6, y, shimmer ? marble : accent);
+        put(cx - 5, y, shimmer ? accent : marble);
+      }
+      // Pine trees
+      [cx - 18, cx + 10, cx + 20].forEach((tx) => {
+        for (let y = FLOOR - 12; y <= FLOOR - 3; y++) {
+          const w = Math.floor((y - (FLOOR - 12)) / 2);
+          for (let dx = -w; dx <= w; dx++) put(tx + dx, y, "#15803d");
+        }
+        for (let y = FLOOR - 2; y <= FLOOR; y++) put(tx, y, sandstone);
+      });
+      // Trail signpost
+      for (let y = FLOOR - 7; y <= FLOOR; y++) put(cx + 3, y, sandstone);
+      put(cx + 4, FLOOR - 6, gold);
+      put(cx + 5, FLOOR - 6, gold);
+      break;
+    }
+
+    case "camping": {
+      drawStars(26);
+      // Pine forest silhouette
+      [cx - 22, cx - 15, cx + 18, cx + 25].forEach((tx) => {
+        for (let y = FLOOR - 11; y <= FLOOR; y++) {
+          const w = Math.floor((y - (FLOOR - 11)) / 3);
+          for (let dx = -w; dx <= w; dx++) put(tx + dx, y, "#166534");
+        }
+      });
+      // Glowing pitched tent
+      for (let y = 0; y < 11; y++) {
+        const half = y;
+        for (let dx = -half; dx <= half; dx++) {
+          const isDoor = Math.abs(dx) <= 2 && y >= 5;
+          put(cx - 4 + dx, FLOOR - 10 + y, isDoor ? "#fde047" : "#0ea5e9");
+        }
+      }
+      // Crackling campfire + rising embers
+      put(cx + 9, FLOOR, sandstone);
+      put(cx + 10, FLOOR, sandstone);
+      put(cx + 11, FLOOR, sandstone);
+      const flame = move && Math.floor(time * 6) % 2 === 0;
+      put(cx + 10, FLOOR - 1, saffron);
+      put(cx + 10, FLOOR - 2, flame ? "#fde047" : saffron);
+      if (move) {
+        const emberY = FLOOR - 4 - (Math.floor(time * 3) % 8);
+        put(cx + 10 + (Math.floor(time * 2) % 2), emberY, "#fde047");
+      }
+      break;
+    }
+
+    case "safari": {
+      // Jungle canopy & acacia trees
+      const green = "#16a34a";
+      const darkGreen = "#14532d";
+      for (let y = FLOOR - 16; y <= FLOOR; y++) put(cx - 16, y, sandstone);
+      for (let dx = -9; dx <= 9; dx++) {
+        put(cx - 16 + dx, FLOOR - 17, green);
+        put(cx - 16 + dx, FLOOR - 16, darkGreen);
+      }
+      // Giraffe silhouette walking/grazing on right
+      const gx = cx + 8 + (move ? Math.round(Math.sin(time * 0.8) * 3) : 0);
+      for (let y = FLOOR - 6; y <= FLOOR; y++) {
+        put(gx - 2, y, gold);
+        put(gx + 2, y, gold);
+      }
+      for (let dx = -2; dx <= 3; dx++) {
+        put(gx + dx, FLOOR - 7, gold);
+        put(gx + dx, FLOOR - 8, saffron);
+      }
+      // Long neck & head
+      for (let y = FLOOR - 17; y <= FLOOR - 8; y++) put(gx + 3, y, gold);
+      put(gx + 4, FLOOR - 17, gold);
+      put(gx + 5, FLOOR - 17, gold);
+      // Flitting fireflies / butterflies
+      for (let i = 0; i < 10; i++) {
+        const fx = (cx - 24 + i * 6 + (move ? Math.round(Math.sin(time * 3 + i) * 2) : 0)) % cols;
+        const fy = FLOOR - 5 - ((i * 3 + (move ? Math.floor(time * 2) : 0)) % 14);
+        put(fx, fy, i % 2 === 0 ? "#fde047" : accent);
+      }
+      break;
+    }
+
+    case "beach": {
+      drawWater(5);
+      // Setting sun over ocean
+      const sunX = Math.floor(cols * 0.56);
+      for (let dy = -3; dy <= 1; dy++) {
+        for (let dx = -3; dx <= 3; dx++) {
+          if (dx * dx + dy * dy <= 10) put(sunX + dx, FLOOR - 7 + dy, "#fb923c");
+        }
+      }
+      // Swaying palm tree on the right
+      const sway = move && Math.sin(time * 1.8) > 0 ? 1 : 0;
+      for (let y = FLOOR - 18; y <= FLOOR; y++) {
+        put(cx + 12 + Math.floor((FLOOR - y) / 6), y, sandstone);
+      }
+      const topX = cx + 15 + sway;
+      const topY = FLOOR - 19;
+      [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].forEach((dx) => {
+        put(topX + dx, topY + Math.floor(Math.abs(dx) / 2), "#22c55e");
+      });
       break;
     }
 
