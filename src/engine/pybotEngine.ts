@@ -326,7 +326,7 @@ function runModules(
         followUps: [
           "Tell me about PyBot",
           "Tell me about RDP-Link",
-          "Tell me about PenEcho",
+          "Tell me about Splandesk Canvas",
         ],
         memoryPatch: { activeTopic: "projects" },
       });
@@ -533,7 +533,7 @@ export function runBotTurn(
     };
   }
 
-  const fallbackReply = `I didn't find a direct rule or KB match for "${rawInput}" (remember, I run 100% locally without an LLM!). Try asking about Tarun's **projects** (like PyBot, RDP-Link, PenEcho), **work experience**, **skills**, **education**, or **contact info**.`;
+  const fallbackReply = `I didn't find a direct rule or KB match for "${rawInput}" (remember, I run 100% locally without an LLM!). Try asking about Tarun's **projects** (like PyBot, RDP-Link, Splandesk Canvas), **work experience**, **skills**, **education**, or **contact info**.`;
   memory.turns.push({ user: rawInput, bot: fallbackReply, module: "fallback" });
 
   return {

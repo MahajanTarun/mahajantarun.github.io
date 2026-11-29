@@ -23,7 +23,7 @@
       "Founder & CTO at Eminent AI Labs Private Limited (eminentailabs.com)",
       "6+ years building production AI/ML across RAG LLMs, NLP, Computer Vision, Forecasting, and Semantic Search",
       "Deep expertise in Databricks (PySpark, MLflow, Delta Lake), AzureML, AWS, FastAPI, and CI/CD MLOps",
-      "48+ public GitHub repositories including PyBot, RDP-Link, PenEcho, Voice-Bot-App, and Orbit Habit Tracker"
+      "48+ public GitHub repositories including PyBot, RDP-Link, Splandesk Canvas, Voice-Bot-App, and Orbit Habit Tracker"
     ]
   },
   "education": [
@@ -210,8 +210,8 @@
       "aliases": ["rdp-link", "rdp link", "remote desktop", "rdp"]
     },
     {
-      "id": "penecho",
-      "name": "PenEcho",
+      "id": "splandesk-canvas",
+      "name": "Splandesk Canvas",
       "year": "2026",
       "category": "AI & Agents",
       "featured": true,
@@ -220,8 +220,7 @@
         "Explores multimodal spatial thinking where users sketch equations and diagrams alongside AI."
       ],
       "tech": ["AI", "Canvas", "Handwriting", "Spatial Reasoning"],
-      "repoUrl": "https://github.com/MahajanTarun/penecho",
-      "aliases": ["penecho", "pen echo", "shared canvas", "spatial reasoning"]
+      "aliases": ["splandesk", "splandesk canvas", "shared canvas", "spatial reasoning"]
     },
     {
       "id": "orbit-habit-tracker",
