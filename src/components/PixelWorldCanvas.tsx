@@ -1,7 +1,14 @@
 import { useEffect, useRef } from "react";
 
 export type PixelBotState = "idle" | "listening" | "thinking" | "speaking";
-export type PixelScene = "skyline" | "mountains" | "harbor" | "desert" | "studio";
+export type PixelScene =
+  | "taj"
+  | "skyline"
+  | "paris"
+  | "desert"
+  | "mountains"
+  | "harbor"
+  | "studio";
 
 interface PixelWorldCanvasProps {
   state: PixelBotState;
@@ -431,7 +438,84 @@ export function PixelWorldCanvas({
         if (x % 4 === 0) put(x, FLOOR + 4, skyDot);
       }
 
-      if (curScene === "skyline") {
+      if (curScene === "taj") {
+        // Taj Mahal (Agra, India) on the right/center-right horizon + reflecting pool
+        const tx = Math.floor(cols * 0.62);
+        const marble = dark ? "rgba(226,232,240,0.52)" : "rgba(255,255,255,0.85)";
+        const shade = dark ? "rgba(148,163,184,0.35)" : "rgba(148,163,184,0.45)";
+        // Plinth & reflecting pool
+        for (let x = tx - 22; x <= tx + 22; x++) {
+          put(x, FLOOR, marble);
+          put(x, FLOOR - 1, shade);
+        }
+        for (let x = tx - 14; x <= tx + 14; x++) {
+          const shimmer = move && Math.sin(time * 2.5 + x * 0.5) > 0.5;
+          put(x, FLOOR + 2, shimmer ? accent : "rgba(56,189,248,0.35)");
+        }
+        // 4 Minarets
+        [-20, -14, 14, 20].forEach((dx) => {
+          const mh = Math.abs(dx) === 20 ? 15 : 13;
+          for (let y = FLOOR - mh; y < FLOOR - 1; y++) put(tx + dx, y, marble);
+          put(tx + dx, FLOOR - mh - 1, accent);
+        });
+        // Main mausoleum base & central arch
+        for (let y = FLOOR - 11; y < FLOOR - 1; y++) {
+          for (let x = tx - 10; x <= tx + 10; x++) {
+            const isArch = Math.abs(x - tx) <= 2 && y >= FLOOR - 8;
+            put(x, y, isArch ? hillNear : marble);
+          }
+        }
+        // Central onion dome + finial
+        for (let dy = 0; dy <= 8; dy++) {
+          const halfW = dy < 2 ? 2 : dy < 5 ? 5 : dy < 7 ? 4 : 2;
+          for (let dx = -halfW; dx <= halfW; dx++) {
+            put(tx + dx, FLOOR - 12 - dy, marble);
+          }
+        }
+        put(tx, FLOOR - 21, "#fde047");
+        put(tx, FLOOR - 22, "#fde047");
+        // Side chhatri domes
+        [-7, 7].forEach((dx) => {
+          for (let x = tx + dx - 2; x <= tx + dx + 2; x++) {
+            put(x, FLOOR - 12, marble);
+            put(x, FLOOR - 13, shade);
+          }
+          put(tx + dx, FLOOR - 14, marble);
+        });
+        // Drifting clouds & stars
+        for (let i = 0; i < 14; i++) {
+          const sx = (i * 23 + 9) % cols;
+          const sy = 6 + ((i * 11) % 24);
+          put(sx, sy, move && Math.sin(time * 2 + i) > 0.5 ? accent : skyDot);
+        }
+      } else if (curScene === "paris") {
+        // Twinkling stars & crescent moon
+        for (let i = 0; i < 20; i++) {
+          const sx = (i * 21 + 5) % cols;
+          const sy = 6 + ((i * 13) % 28);
+          put(sx, sy, move && Math.sin(time * 2.4 + i * 1.4) > 0.45 ? accent : skyDot);
+        }
+        // Eiffel Tower silhouette on the right-center
+        const ex = Math.floor(cols * 0.7);
+        const towerColor = dark ? "rgba(251,191,36,0.45)" : "rgba(71,85,105,0.55)";
+        for (let h = 0; h <= 34; h++) {
+          const y = FLOOR - h;
+          const half = h < 10 ? Math.round(9 - h * 0.4) : h < 20 ? Math.round(5 - (h - 10) * 0.25) : Math.max(1, Math.round(2.5 - (h - 20) * 0.14));
+          for (let dx = -half; dx <= half; dx++) {
+            const isGap = h < 6 && Math.abs(dx) < half - 2;
+            const isEdge = Math.abs(dx) >= half - 1 || h === 9 || h === 19;
+            if (!isGap && (isEdge || (dx + h) % 2 === 0)) {
+              put(ex + dx, y, towerColor);
+            }
+          }
+        }
+        // Beacon at top of Eiffel Tower
+        if (move && Math.floor(time * 3) % 2 === 0) {
+          put(ex, FLOOR - 35, "#fde047");
+          put(ex - 2, FLOOR - 35, accent);
+          put(ex + 2, FLOOR - 35, accent);
+        }
+      } else if (curScene === "skyline") {
         // Twinkling stars
         for (let i = 0; i < 24; i++) {
           const sx = (i * 19 + 7) % cols;
@@ -489,7 +573,7 @@ export function PixelWorldCanvas({
           put((bx + 1) % cols, by + flap, ink);
           put((bx + 2) % cols, by, ink);
         });
-        // Mountain peaks with snow caps
+        // Mountain peaks with snow caps + Red Torii Gate
         for (let x = 0; x < cols; x++) {
           const h1 = Math.max(0, 22 - Math.abs(x - Math.floor(cols * 0.15)));
           const h2 = Math.max(0, 28 - Math.abs(x - Math.floor(cols * 0.48)));
@@ -499,6 +583,14 @@ export function PixelWorldCanvas({
             put(x, y, y < FLOOR - h + 4 ? (dark ? "rgba(226,232,240,0.55)" : "rgba(255,255,255,0.7)") : hillNear);
           }
         }
+        const gx = Math.floor(cols * 0.72);
+        for (let y = FLOOR - 9; y <= FLOOR; y++) {
+          put(gx - 3, y, "#ef4444");
+          put(gx + 3, y, "#ef4444");
+        }
+        row(gx - 5, FLOOR - 10, "rrrrrrrrrrr".replace(/r/g, "#ef4444"));
+        for (let dx = -5; dx <= 5; dx++) put(gx + dx, FLOOR - 10, "#ef4444");
+        for (let dx = -4; dx <= 4; dx++) put(gx + dx, FLOOR - 8, "#dc2626");
       } else if (curScene === "harbor") {
         // Shimmering harbor water
         for (let y = FLOOR - 5; y <= FLOOR; y++) {
@@ -507,6 +599,17 @@ export function PixelWorldCanvas({
             put(x, y, shimmer ? accent : "rgba(14, 165, 233, 0.22)");
           }
         }
+        // Iconic Opera House Sails on shoreline
+        const ox = Math.floor(cols * 0.68);
+        const sailColor = dark ? "rgba(226,232,240,0.5)" : "rgba(255,255,255,0.8)";
+        [0, 7, 13].forEach((offset, idx) => {
+          const sh = 10 - idx * 2;
+          for (let y = 0; y < sh; y++) {
+            for (let x = 0; x <= sh - y; x++) {
+              put(ox + offset + x, FLOOR - 6 - y, sailColor);
+            }
+          }
+        });
         // Sailing boat gliding across the water
         const boatX = move ? (Math.floor(time * 2.5) % (cols - 16)) + 4 : 60;
         const bob = move && Math.sin(time * 3) > 0 ? 0 : 1;
@@ -542,9 +645,22 @@ export function PixelWorldCanvas({
         row(balX + 1, balY + 3, "aaaa");
         put(balX + 2, balY + 5, ink);
         put(balX + 3, balY + 5, ink);
-        // Rolling dunes
+        // Great Pyramids of Giza + Rolling dunes
+        const pyColor = dark ? "rgba(217,119,6,0.42)" : "rgba(217,119,6,0.35)";
+        [
+          [Math.floor(cols * 0.56), 16],
+          [Math.floor(cols * 0.72), 21],
+          [Math.floor(cols * 0.86), 13],
+        ].forEach(([px, ph]) => {
+          for (let y = 0; y < ph; y++) {
+            const half = ph - y;
+            for (let dx = -half; dx <= half; dx++) {
+              put(px + dx, FLOOR - 6 - y, dx === 0 ? "rgba(251,191,36,0.45)" : pyColor);
+            }
+          }
+        });
         for (let x = 0; x < cols; x++) {
-          const dh = Math.round(8 + 6 * Math.sin(x * 0.06) + 4 * Math.cos(x * 0.11));
+          const dh = Math.round(7 + 5 * Math.sin(x * 0.06) + 3 * Math.cos(x * 0.11));
           for (let y = FLOOR - dh; y <= FLOOR; y++) {
             put(x, y, y === FLOOR - dh ? "rgba(251,191,36,0.45)" : "rgba(180,83,9,0.22)");
           }

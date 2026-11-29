@@ -12,7 +12,7 @@ import {
 import {
   ConfigProvider,
   Popover,
-  Segmented,
+  Select,
   Spin,
   Switch,
   Tag,
@@ -58,25 +58,35 @@ function renderFormattedText(text: string) {
 }
 
 const SKY_BACKDROPS: Record<PixelScene, { dark: string; light: string; label: string }> = {
+  taj: {
+    dark: "bg-gradient-to-b from-slate-950 via-purple-950/60 to-slate-900",
+    light: "bg-gradient-to-b from-rose-50 via-amber-50/60 to-sky-50",
+    label: "Taj Mahal · India",
+  },
   skyline: {
     dark: "bg-gradient-to-b from-slate-950 via-indigo-950/80 to-slate-900",
     light: "bg-gradient-to-b from-sky-50 via-indigo-50/70 to-slate-100",
     label: "City Skyline",
   },
-  mountains: {
-    dark: "bg-gradient-to-b from-slate-950 via-emerald-950/35 to-slate-900",
-    light: "bg-gradient-to-b from-sky-100 via-emerald-50/50 to-slate-100",
-    label: "Himalayan Peaks",
-  },
-  harbor: {
-    dark: "bg-gradient-to-b from-slate-950 via-blue-950/60 to-slate-900",
-    light: "bg-gradient-to-b from-cyan-50 via-sky-100/70 to-blue-50",
-    label: "Harbor Bay",
+  paris: {
+    dark: "bg-gradient-to-b from-slate-950 via-violet-950/65 to-slate-900",
+    light: "bg-gradient-to-b from-indigo-50 via-violet-50/60 to-slate-100",
+    label: "Eiffel Tower · Paris",
   },
   desert: {
     dark: "bg-gradient-to-b from-slate-950 via-amber-950/40 to-slate-900",
     light: "bg-gradient-to-b from-amber-50 via-orange-50/60 to-yellow-50",
-    label: "Golden Dunes",
+    label: "Giza Pyramids · Egypt",
+  },
+  mountains: {
+    dark: "bg-gradient-to-b from-slate-950 via-emerald-950/35 to-slate-900",
+    light: "bg-gradient-to-b from-sky-100 via-emerald-50/50 to-slate-100",
+    label: "Peaks & Torii",
+  },
+  harbor: {
+    dark: "bg-gradient-to-b from-slate-950 via-blue-950/60 to-slate-900",
+    light: "bg-gradient-to-b from-cyan-50 via-sky-100/70 to-blue-50",
+    label: "Harbor Opera · Bay",
   },
   studio: {
     dark: "bg-gradient-to-b from-slate-950 via-cyan-950/45 to-slate-900",
@@ -85,7 +95,15 @@ const SKY_BACKDROPS: Record<PixelScene, { dark: string; light: string; label: st
   },
 };
 
-const SCENE_ORDER: PixelScene[] = ["skyline", "mountains", "harbor", "desert", "studio"];
+const SCENE_ORDER: PixelScene[] = [
+  "taj",
+  "skyline",
+  "paris",
+  "desert",
+  "mountains",
+  "harbor",
+  "studio",
+];
 
 export function App() {
   const [kb, setKb] = useState<TarunKnowledgeBase | null>(null);
@@ -93,7 +111,7 @@ export function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
   });
-  const [scene, setScene] = useState<PixelScene>("skyline");
+  const [scene, setScene] = useState<PixelScene>("taj");
   const [autoScene, setAutoScene] = useState<boolean>(true);
   const [showTrace, setShowTrace] = useState<boolean>(false);
   const [studioOpen, setStudioOpen] = useState<boolean>(() => window.location.hash === "#admin");
@@ -255,21 +273,18 @@ export function App() {
             Auto <Switch size="small" checked={autoScene} onChange={setAutoScene} />
           </span>
         </div>
-        <Segmented
-          block
+        <Select
           size="small"
+          className="w-full"
           value={scene}
           onChange={(v) => {
             setAutoScene(false);
             setScene(v as PixelScene);
           }}
-          options={[
-            { label: "City", value: "skyline" },
-            { label: "Peaks", value: "mountains" },
-            { label: "Bay", value: "harbor" },
-            { label: "Dunes", value: "desert" },
-            { label: "Lab", value: "studio" },
-          ]}
+          options={SCENE_ORDER.map((key) => ({
+            label: SKY_BACKDROPS[key].label,
+            value: key,
+          }))}
         />
       </div>
 
