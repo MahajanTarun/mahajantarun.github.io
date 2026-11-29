@@ -1,0 +1,367 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-11-29",
+  "profile": {
+    "name": "Tarun Mahajan",
+    "handle": "MahajanTarun",
+    "headline": "AI/ML Engineer, Full-Stack Developer & Systems Tinkerer",
+    "tagline": "Addicted to challenges, discovering and experiencing new technologies. Always looking for the best way to solve a problem.",
+    "bio": "I am Tarun Mahajan — a builder passionate about machines, computer vision, AI agents, and full-stack software. Half programmer, half hardware hobbyist: from training mobile pose-estimation models and building self-hosted remote desktop tools to crafting deterministic rule-based bots and spatial AI canvases.",
+    "location": "India (Ahmedabad)",
+    "email": "tarunm201412@gmail.com",
+    "website": "https://mahajantarun.github.io/",
+    "github": "https://github.com/MahajanTarun",
+    "resumeUrl": "/CV_Tarun_Mahajan_Sep19.pdf",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/16756577?v=4",
+    "availability": "Open to interesting engineering challenges, AI/systems collaborations, and tech conversations.",
+    "highlights": [
+      "B.E. in Computer Science & Engineering (GTU, 7.8/10 CGPA)",
+      "48+ public GitHub repositories spanning AI/ML, Computer Vision, Systems, Web & Mobile, and Hardware/IoT",
+      "Built PyBot, RDP-Link, PenEcho, Voice-Bot-App, Orbit Habit Tracker, and macOS CUPS drivers",
+      "Hands-on with TensorFlow, PyTorch, OpenCV, React/Angular, Node.js, Python, Java, C++, and Embedded IoT"
+    ]
+  },
+  "education": [
+    {
+      "id": "gtu-be-cse",
+      "institution": "Gujarat Technological University (GTU)",
+      "degree": "B.E. in Computer Science & Engineering",
+      "field": "Computer Science & Engineering",
+      "period": "Aug 2014 – June 2018",
+      "location": "Ahmedabad, India",
+      "score": "CGPA: 7.8 / 10",
+      "notes": [
+        "Participated in various events by GTU Innovation Council & CIC3."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "geeky-bee-ai",
+      "company": "Geeky Bee AI PVT LTD",
+      "role": "Software Developer (Machine Learning)",
+      "period": "July 2018 – Sep 2019 (per CV)",
+      "location": "Ahmedabad, India",
+      "summary": "Built production computer vision, mobile deep learning, and sensor-based human activity classification systems.",
+      "highlights": [
+        "Developed computer vision-based exercise classification and counting software using Pose Estimation on desktop and mobile devices.",
+        "Built real-time vehicle licence plate detection via smartphone camera: plate localization, image pre-processing, OCR, and symbol recognition.",
+        "Created a Snapchat-like facial landmark detection app using Google's Mobile Vision APIs.",
+        "Trained and optimized multiple object detection & localization models (MobileNet SSD) for fast mobile inference.",
+        "Implemented real-time Human Activity Classification using accelerometer & gyroscope readings converted into IMU units with a 3D volumetric representation."
+      ],
+      "tech": ["Python", "TensorFlow", "MobileNet SSD", "OpenCV", "Pose Estimation", "OCR", "Google Mobile Vision", "Android"]
+    },
+    {
+      "id": "techno-samarthyam",
+      "company": "Techno Samarthyam",
+      "role": "Software Developer (Machine Learning)",
+      "period": "April 2018 – July 2018",
+      "location": "Ahmedabad, India",
+      "summary": "Developed an Android pose estimation and real-time audio-guided posture correction app.",
+      "highlights": [
+        "Built an Android application for detecting and localizing human body keypoints using Deep Learning Pose Estimation.",
+        "Used TensorFlow APIs to build a MobileNet V2 – CPM model and converted it to TensorFlow Lite for on-device Android inference.",
+        "Implemented real-time body pose correction with an audio guidance system."
+      ],
+      "tech": ["TensorFlow", "TensorFlow Lite", "MobileNet V2 - CPM", "Android", "Deep Learning", "Pose Estimation"]
+    },
+    {
+      "id": "hupp-technologies",
+      "company": "HUPP Technologies",
+      "role": "Jr. JavaScript Developer (IT, Full Stack)",
+      "period": "May 2017 – Nov 2017",
+      "location": "Ahmedabad, India",
+      "summary": "Built full-stack web and hybrid mobile applications for global clients.",
+      "highlights": [
+        "Developed web and mobile applications using JavaScript, Angular 4, Node.js, Ionic, and Firebase for clients across the globe."
+      ],
+      "tech": ["JavaScript", "Angular 4", "Node.js", "Ionic", "Firebase"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai-ml-cv",
+      "category": "Machine Learning, Deep Learning & Computer Vision",
+      "proficiency": 85,
+      "items": ["TensorFlow", "TensorFlow Lite", "PyTorch", "Keras", "OpenCV", "MediaPipe", "Scikit-learn", "NLTK", "NumPy", "Matplotlib", "Pose Estimation", "Object Detection (MobileNet SSD)", "OCR", "FACENET"],
+      "description": "Strong background in real-time computer vision, mobile deep learning optimization, and AI agent/bot architectures."
+    },
+    {
+      "id": "web-fullstack",
+      "category": "Full-Stack Web & Mobile Development",
+      "proficiency": 85,
+      "items": ["TypeScript", "JavaScript", "React", "Angular (JS / 2 / 4)", "Node.js", "Ionic", "React Native", "Android", "Firebase", "AWS", "Tailwind CSS", "shadcn/ui", "Ant Design"],
+      "description": "End-to-end web, PWA, and cross-platform mobile application development."
+    },
+    {
+      "id": "languages",
+      "category": "Programming Languages",
+      "proficiency": 85,
+      "items": ["Python", "JavaScript", "TypeScript", "Java", "C++"],
+      "description": "Polyglot engineer choosing the best language and framework for each problem."
+    },
+    {
+      "id": "systems-iot",
+      "category": "Systems, Hardware & IoT",
+      "proficiency": 75,
+      "items": ["Arduino", "NodeMCU-ESP8266", "Raspberry Pi", "RepRap & Marlin", "Autodesk Fusion 360", "CUPS Drivers (macOS)", "Self-hosted Remote Desktop / Relays"],
+      "description": "Hardware tinkerer and systems builder — from 3D printers and robotic arms to macOS printer drivers and cross-platform RDP tools."
+    }
+  ],
+  "projects": [
+    {
+      "id": "pybot",
+      "name": "PyBot",
+      "year": "2026",
+      "category": "AI & Agents",
+      "featured": true,
+      "summary": "A chatbot written in pure Python by a swarm of agents — no weights, no training, just rules, understanding modules, memory, and an arbiter.",
+      "details": [
+        "Inspired this very profile website's zero-LLM chat engine!",
+        "Uses a multi-phase turn pipeline: observe (memory), respond (candidate modules), and arbiter (candidate selection).",
+        "Demonstrates how far structured knowledge bases, text normalization, and rule-based modules can go without neural weights."
+      ],
+      "tech": ["Python", "Rule Engine", "Knowledge Base", "Multi-Agent Swarm"],
+      "repoUrl": "https://github.com/MahajanTarun/pybot",
+      "aliases": ["pybot", "py bot", "rule based bot", "no llm bot", "chatbot"]
+    },
+    {
+      "id": "rdp-link",
+      "name": "RDP-Link",
+      "year": "2026",
+      "category": "Systems & Tools",
+      "featured": true,
+      "summary": "Lightweight, self-hosted, cross-platform remote desktop for macOS, Linux, Windows, and Android. Share screens, control machines, transfer files, and forward devices over LAN or a self-hosted relay.",
+      "details": [
+        "Designed for fast, seamless, ultralight remote access without heavy third-party cloud lock-in.",
+        "Companion repo: RDP-Link-Singular-App."
+      ],
+      "tech": ["Cross-Platform", "Networking", "Relay", "Remote Desktop"],
+      "repoUrl": "https://github.com/MahajanTarun/RDP-Link",
+      "aliases": ["rdp-link", "rdp link", "remote desktop", "rdp"]
+    },
+    {
+      "id": "penecho",
+      "name": "PenEcho",
+      "year": "2026",
+      "category": "AI & Agents",
+      "featured": true,
+      "summary": "Think with AI beyond the chat box — a shared canvas for handwriting, equations, diagrams, and spatial reasoning.",
+      "details": [
+        "Explores multimodal spatial thinking where users sketch equations and diagrams alongside AI."
+      ],
+      "tech": ["AI", "Canvas", "Handwriting", "Spatial Reasoning"],
+      "repoUrl": "https://github.com/MahajanTarun/penecho",
+      "aliases": ["penecho", "pen echo", "shared canvas", "spatial reasoning"]
+    },
+    {
+      "id": "orbit-habit-tracker",
+      "name": "Orbit Habit & Task Tracker",
+      "year": "2026",
+      "category": "Web & Mobile",
+      "featured": true,
+      "summary": "A modern offline-capable habit and task tracking web application.",
+      "details": [
+        "Built with service worker support and web app manifest for fast daily tracking."
+      ],
+      "tech": ["HTML/CSS/JS", "PWA", "Service Worker"],
+      "repoUrl": "https://github.com/MahajanTarun/orbit-habit-tracker",
+      "aliases": ["orbit", "habit tracker", "task tracker", "orbit-habit-tracker"]
+    },
+    {
+      "id": "voice-bot-app",
+      "name": "Voice-Bot-App",
+      "year": "2026",
+      "category": "AI & Agents",
+      "featured": true,
+      "summary": "Voice Bot for Lead Qualifier & Loan Eligibility Check.",
+      "details": [
+        "Automates conversational lead qualification and loan eligibility screening over voice."
+      ],
+      "tech": ["Voice AI", "Conversational Flow", "Python/Web"],
+      "repoUrl": "https://github.com/MahajanTarun/Voice-Bot-App",
+      "aliases": ["voice bot", "voice-bot-app", "lead qualifier", "loan eligibility"]
+    },
+    {
+      "id": "hp-1020-mac",
+      "name": "HP LaserJet 1020 Mac App & Driver",
+      "year": "2026",
+      "category": "Systems & Tools",
+      "featured": false,
+      "summary": "CUPS-based macOS 2026 App and minimal driver to keep classic HP LaserJet 1020 printers working on modern macOS.",
+      "details": [
+        "Includes both HP-LaserJet-1020-series-Mac-2026-App-CUPS and hp1020-driver-mac."
+      ],
+      "tech": ["macOS", "CUPS", "Printer Driver"],
+      "repoUrl": "https://github.com/MahajanTarun/HP-LaserJet-1020-series-Mac-2026-App-CUPS",
+      "aliases": ["hp 1020", "laserjet", "printer driver", "cups", "hp1020"]
+    },
+    {
+      "id": "pdf-unlocker",
+      "name": "PDF Unlocker App",
+      "year": "2025",
+      "category": "Systems & Tools",
+      "featured": false,
+      "summary": "Free, offline Python desktop utility to remove passwords from confidential PDF files without uploading them to third-party websites.",
+      "details": [
+        "Built for privacy-first local PDF decryption."
+      ],
+      "tech": ["Python", "PDF Processing", "Desktop App"],
+      "repoUrl": "https://github.com/MahajanTarun/PDF_Unlocker_App",
+      "aliases": ["pdf unlocker", "pdf password", "pdf_unlocker_app"]
+    },
+    {
+      "id": "no-2-hinglish",
+      "name": "No_2_Hinglish",
+      "year": "2025",
+      "category": "AI & Agents",
+      "featured": false,
+      "summary": "Converts numbers into Hinglish text representation.",
+      "details": [
+        "Useful for Indian-language voice bots, TTS normalization, and Hinglish NLP pipelines."
+      ],
+      "tech": ["Python", "NLP", "Hinglish"],
+      "repoUrl": "https://github.com/MahajanTarun/No_2_Hinglish",
+      "aliases": ["hinglish", "no_2_hinglish", "number to hinglish"]
+    },
+    {
+      "id": "3d-printer-robotic-arm",
+      "name": "3D Printer & Robotic Arm",
+      "year": "2018",
+      "category": "Hardware & IoT",
+      "featured": true,
+      "summary": "Designed and manufactured a 3D Printer and Robotic Arm using Autodesk Fusion 360 and RepRap/Marlin open-source hardware, paired with custom 3D slicing, visualization, and rendering software.",
+      "details": [
+        "Built custom 3D slicing and rendering tools alongside mechanical fabrication."
+      ],
+      "tech": ["RepRap", "Marlin", "Autodesk Fusion 360", "3D Slicing", "Robotics"],
+      "aliases": ["3d printer", "robotic arm", "reprap", "marlin", "slicing"]
+    },
+    {
+      "id": "smart-house-iot",
+      "name": "SMART HOUSE: IoT Home Automation",
+      "year": "2017",
+      "category": "Hardware & IoT",
+      "featured": false,
+      "summary": "Home automation system using Arduino, NodeMCU-ESP8266, and Raspberry Pi 2 with touch, voice/audio commands, and a real-time mobile analytics app.",
+      "details": [
+        "Connected physical home electrical boards and appliances to a computer and mobile app."
+      ],
+      "tech": ["Arduino", "NodeMCU-ESP8266", "Raspberry Pi 2", "IoT", "Mobile App"],
+      "aliases": ["smart house", "iot", "home automation", "esp8266", "arduino"]
+    },
+    {
+      "id": "rubiks-cube-javafx",
+      "name": "3D Rubik's Cube Game (JavaFX)",
+      "year": "2016",
+      "category": "Web & Mobile",
+      "featured": false,
+      "summary": "Android & desktop 3D Rubik's Cube game rendered using JavaFX with interactive pattern manipulation.",
+      "details": [
+        "Implemented full 3D cube rendering and rotation mechanics."
+      ],
+      "tech": ["Java", "JavaFX", "3D Graphics", "Android"],
+      "aliases": ["rubik", "rubiks cube", "javafx"]
+    },
+    {
+      "id": "cv-mini-projects",
+      "name": "Computer Vision & ML Explorations",
+      "year": "2018–2025",
+      "category": "Computer Vision",
+      "featured": false,
+      "summary": "Collection of CV/ML projects: Tokyo 2020 Pictogram Pose Estimation (MediaPipe), Face-Swap, DragGAN, Table Extraction, ImAnnotate, FaceNet recognition, camera mouse via hand detection, and Ionic OpenCV plugins.",
+      "details": [
+        "Includes open-source repos like Tokyo2020-Pictogram-using-MediaPipe, Table_extraction, imannotate, Face-Swap, and DragGAN."
+      ],
+      "tech": ["OpenCV", "MediaPipe", "FaceNet", "TensorFlow", "Ionic"],
+      "repoUrl": "https://github.com/MahajanTarun?tab=repositories",
+      "aliases": ["opencv", "mediapipe", "face swap", "draggan", "table extraction", "imannotate", "facenet", "computer vision"]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "coursera-dl",
+      "title": "Deep Learning Specialization",
+      "issuer": "Coursera (deeplearning.ai) — Andrew Ng",
+      "period": "Feb 2018 – July 2019"
+    },
+    {
+      "id": "stanford-ml",
+      "title": "Machine Learning Certification",
+      "issuer": "Stanford Online — Andrew Ng",
+      "period": "Sep 2018 – Jan 2019"
+    },
+    {
+      "id": "topper-java",
+      "title": "TOPPER of TOPs in Java Technologies",
+      "issuer": "TOPs Inc.",
+      "period": "2016–2018"
+    },
+    {
+      "id": "codevita",
+      "title": "TCS CodeVita Participant",
+      "issuer": "Tata Consultancy Services",
+      "period": "Team of 3"
+    }
+  ],
+  "customQA": [
+    {
+      "id": "how-bot-works",
+      "topic": "architecture",
+      "questions": [
+        "how does this bot work",
+        "are you using an llm",
+        "is this chatgpt",
+        "what powers this chat",
+        "how does pybot work"
+      ],
+      "keywords": ["llm", "gpt", "pybot", "architecture", "no llm", "how do you work", "powered", "rule based", "knowledge base"],
+      "answer": "Zero LLMs, zero API keys, and zero neural weights! This chat interface runs 100% in your browser using a deterministic, rule-and-KB engine inspired by Tarun's PyBot repository. Every message goes through four stages: (1) Understanding & Normalization (expanding synonyms and resolving follow-up references like 'it'), (2) Conversation Memory, (3) Specialized Responder Modules (Bio, Experience, Projects, Skills, Education, Contact, Custom Q&A), and (4) an Arbiter that scores and picks the best response.",
+      "followUps": ["Tell me about PyBot", "Show recent 2026 projects", "Who is Tarun?"]
+    },
+    {
+      "id": "why-hire-tarun",
+      "topic": "hiring",
+      "questions": [
+        "why hire tarun",
+        "what makes tarun unique",
+        "what is tarun good at",
+        "strengths"
+      ],
+      "keywords": ["hire", "strength", "unique", "why tarun", "good at", "freelance", "collaborate"],
+      "answer": "Tarun combines deep-tech AI/Computer Vision experience (TensorFlow Lite on mobile, Pose Estimation, OCR, Voice & Agentic AI) with practical Full-Stack & Systems engineering (React/TypeScript, Node.js, cross-platform RDP networking, macOS CUPS drivers, and even 3D-printed robotics). He loves tackling hard, unfamiliar problems and shipping end-to-end solutions.",
+      "followUps": ["Show work experience", "Show featured projects", "How to contact Tarun?"]
+    },
+    {
+      "id": "hobbies",
+      "topic": "hobbies",
+      "questions": [
+        "what are tarun's hobbies",
+        "diy",
+        "hardware",
+        "outside work"
+      ],
+      "keywords": ["hobby", "hobbies", "diy", "tinker", "free time", "interests", "maker"],
+      "answer": "Tarun describes himself as 'half programmer, half hobbyist.' Outside of software, he loves building machines — from 3D printers (RepRap/Marlin) and Fusion 360 robotic arms to Arduino/ESP8266 smart home IoT setups and line-following robots.",
+      "followUps": ["Tell me about 3D Printer & Robotic Arm", "Tell me about Smart House IoT"]
+    }
+  ],
+  "synonyms": {
+    "experience": ["work", "job", "jobs", "career", "company", "companies", "employment", "intern", "internship", "resume", "cv", "worked"],
+    "projects": ["project", "built", "build", "portfolio", "repos", "repositories", "github", "apps", "created", "made"],
+    "skills": ["skill", "tech", "stack", "technologies", "languages", "frameworks", "tools", "know", "expertise"],
+    "education": ["study", "studied", "college", "university", "degree", "gtu", "cgpa", "school", "graduated"],
+    "contact": ["email", "mail", "reach", "hire", "connect", "message", "linkedin", "website"],
+    "bio": ["who", "about", "tarun", "intro", "introduction", "yourself", "summary", "profile"],
+    "certifications": ["cert", "certs", "certificate", "certificates", "coursera", "stanford", "award", "awards", "andrew ng"]
+  },
+  "suggestedPrompts": [
+    "Who is Tarun Mahajan?",
+    "Show me his 2025–2026 projects",
+    "What is his work experience?",
+    "What tech stack & skills does he have?",
+    "How does this no-LLM bot work?",
+    "How can I contact Tarun?"
+  ]
+}
