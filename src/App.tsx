@@ -13,7 +13,6 @@ import {
   ConfigProvider,
   Popover,
   Select,
-  Spin,
   Switch,
   Tag,
   theme as antTheme,
@@ -31,11 +30,11 @@ import { SCENE_META, SCENE_ORDER } from "@/components/pixelScenes";
 import { RichBotCards } from "@/components/RichBotCards";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { type BotMemory, type BotTurnResult, runBotTurn } from "@/engine/pybotEngine";
+import initialKbData from "../public/kb/tarun-kb.json";
 import type { TarunKnowledgeBase } from "@/types/kb";
 
 interface ChatMessage {
@@ -74,9 +73,10 @@ function shuffleScenes(exclude?: PixelScene): PixelScene[] {
   return pool;
 }
 
+const DEFAULT_KB = initialKbData as TarunKnowledgeBase;
+
 export function App() {
-  const [kb, setKb] = useState<TarunKnowledgeBase | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [kb, setKb] = useState<TarunKnowledgeBase>(DEFAULT_KB);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
   });
@@ -87,7 +87,21 @@ export function App() {
   const [studioOpen, setStudioOpen] = useState<boolean>(() => window.location.hash === "#admin");
 
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [
+    {
+      id: "welcome",
+      role: "bot",
+      text: `Hi! I'm **${DEFAULT_KB.profile.name}** — Founder & CTO at **Eminent AI Labs**.\n\nEverything here runs **100% locally in your browser** (zero LLMs) using my **PyBot** rule & Knowledge Base engine. Ask me anything below!`,
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      turn: {
+        reply: "",
+        module: "welcome",
+        score: 1,
+        followUps: DEFAULT_KB.suggestedPrompts,
+        candidates: [],
+      },
+    },
+  ]);
   const [botState, setBotState] = useState<PixelBotState>("idle");
   const [greetTrigger, setGreetTrigger] = useState<number>(0);
   const [activeTopic, setActiveTopic] = useState<string | undefined>(undefined);
@@ -124,31 +138,16 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    fetch(`/kb/tarun-kb.json?v=${Date.now()}`)
+    fetch("/kb/tarun-kb.json")
       .then((res) => {
-        if (!res.ok) throw new Error(`Failed to load Knowledge Base (${res.status})`);
+        if (!res.ok) return null;
         return res.json() as Promise<TarunKnowledgeBase>;
       })
       .then((data) => {
-        setKb(data);
-        setMessages([
-          {
-            id: "welcome",
-            role: "bot",
-            text: `Hi! I'm **${data.profile.name}** — Founder & CTO at **Eminent AI Labs**.\n\nEverything here runs **100% locally in your browser** (zero LLMs) using my **PyBot** rule & Knowledge Base engine. Ask me anything below!`,
-            timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-            turn: {
-              reply: "",
-              module: "welcome",
-              score: 1,
-              followUps: data.suggestedPrompts,
-              candidates: [],
-            },
-          },
-        ]);
+        if (data?.profile) setKb(data);
       })
-      .catch((err) => {
-        setLoadError(err instanceof Error ? err.message : "Failed to load Knowledge Base.");
+      .catch(() => {
+        // Keep bundled DEFAULT_KB if offline
       });
   }, []);
 
@@ -220,28 +219,6 @@ export function App() {
       },
     ]);
   };
-
-  if (loadError) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <Card className="max-w-md w-full">
-          <CardHeader>
-            <CardTitle className="text-destructive">Knowledge Base Load Error</CardTitle>
-          </CardHeader>
-          <CardContent className="text-sm text-muted-foreground">{loadError}</CardContent>
-        </Card>
-      </div>
-    );
-  }
-
-  if (!kb) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3">
-        <Spin size="large" />
-        <p className="text-sm text-muted-foreground">Loading Tarun&apos;s Knowledge Base...</p>
-      </div>
-    );
-  }
 
   const skyClass = darkMode ? SCENE_META[scene].dark : SCENE_META[scene].light;
 
@@ -332,7 +309,7 @@ export function App() {
                 </Avatar>
                 <div className="leading-tight pr-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-bold">{kb.profile.name}</span>
+                    <h1 className="text-xs font-bold m-0">{kb.profile.name}</h1>
                     <Tag color="green" className="m-0 text-[9px] leading-3.5 px-1.5 rounded-full">
                       NO-LLM
                     </Tag>
@@ -395,7 +372,7 @@ export function App() {
             </div>
 
             {/* Right-aligned Floating Cloud Conversation + Input */}
-            <div className="flex-1 min-h-0 flex flex-col justify-end lg:ml-auto lg:w-[46%] xl:w-[44%] w-full pt-3">
+            <main className="flex-1 min-h-0 flex flex-col justify-end lg:ml-auto lg:w-[46%] xl:w-[44%] w-full pt-3">
               {/* Scrollable Cloud Messages */}
               <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 pointer-events-auto pb-3">
                 <div className="mt-auto" />
@@ -506,7 +483,7 @@ export function App() {
                   Ask
                 </Button>
               </form>
-            </div>
+            </main>
           </div>
 
           {studioOpen && (
