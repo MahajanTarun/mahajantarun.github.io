@@ -12,7 +12,6 @@ export type PixelScene =
   | "hawa_mahal"
   | "india_gate"
   | "gateway"
-  | "qutub"
   | "statue_unity"
   | "hampi"
   | "rishikesh"
@@ -104,11 +103,6 @@ export const SCENE_META: Record<PixelScene, SceneMeta> = {
     label: "Gateway of India · Mumbai",
     dark: "bg-gradient-to-b from-slate-950 via-blue-950/60 to-slate-900",
     light: "bg-gradient-to-b from-sky-50 via-blue-50/60 to-amber-50",
-  },
-  qutub: {
-    label: "Qutub Minar · New Delhi",
-    dark: "bg-gradient-to-b from-slate-950 via-orange-950/35 to-slate-900",
-    light: "bg-gradient-to-b from-orange-50 via-stone-50 to-sky-50",
   },
   statue_unity: {
     label: "Statue of Unity · Gujarat",
@@ -223,56 +217,129 @@ interface SceneContext {
 
 export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
   const { cols, FLOOR, time, move, dark, ink, accent, put } = ctx;
-  const skyDot = dark ? "rgba(148,163,184,0.28)" : "rgba(100,116,139,0.22)";
-  const hillFar = dark ? "rgba(30,41,59,0.72)" : "rgba(148,163,184,0.32)";
-  const hillNear = dark ? "rgba(15,23,42,0.85)" : "rgba(100,116,139,0.22)";
-  const sandstone = dark ? "rgba(217,119,6,0.48)" : "rgba(180,83,9,0.45)";
-  const marble = dark ? "rgba(226,232,240,0.52)" : "rgba(255,255,255,0.85)";
+  const skyDot = dark ? "rgba(148,163,184,0.32)" : "rgba(100,116,139,0.24)";
+  const hillFar = dark ? "rgba(30,41,59,0.72)" : "rgba(148,163,184,0.34)";
+  const hillNear = dark ? "rgba(15,23,42,0.88)" : "rgba(100,116,139,0.26)";
+  const sandstone = dark ? "rgba(217,119,6,0.58)" : "rgba(180,83,9,0.52)";
+  const sandstoneLight = dark ? "rgba(245,158,11,0.42)" : "rgba(217,119,6,0.38)";
+  const marble = dark ? "rgba(226,232,240,0.62)" : "rgba(255,255,255,0.92)";
+  const marbleShade = dark ? "rgba(148,163,184,0.38)" : "rgba(148,163,184,0.48)";
   const saffron = "#f97316";
   const gold = "#fbbf24";
+  const green = "#16a34a";
 
-  // Horizon floor line
+  // Central open stage between character (left) and chat clouds (right)
+  const cx = cols < 110 ? Math.floor(cols * 0.62) : Math.floor(cols * 0.43);
+
+  // Horizon floor & ground texture
   for (let x = 0; x < cols; x++) {
-    put(x, FLOOR + 1, dark ? "rgba(148,163,184,0.3)" : "rgba(71,85,105,0.28)");
-    if (x % 4 === 0) put(x, FLOOR + 4, skyDot);
+    put(x, FLOOR + 1, dark ? "rgba(148,163,184,0.35)" : "rgba(71,85,105,0.3)");
+    if (x % 3 === 0) put(x, FLOOR + 3, skyDot);
+    if (x % 7 === 0) put(x, FLOOR + 6, skyDot);
   }
 
-  const drawStars = (count = 18) => {
+  const drawStars = (count = 20) => {
     for (let i = 0; i < count; i++) {
       const sx = (i * 23 + 7) % cols;
-      const sy = 6 + ((i * 13) % Math.max(12, FLOOR - 34));
+      const sy = 5 + ((i * 13) % Math.max(14, FLOOR - 36));
       put(sx, sy, move && Math.sin(time * 2.2 + i * 1.3) > 0.45 ? accent : skyDot);
     }
+  };
+
+  const drawMoonOrSun = (ox: number, oy: number, isSun = false) => {
+    const core = isSun ? "#fb923c" : dark ? "#fde047" : "#f59e0b";
+    const halo = isSun ? "rgba(251,146,60,0.22)" : "rgba(253,224,71,0.18)";
+    for (let dy = -4; dy <= 4; dy++) {
+      for (let dx = -4; dx <= 4; dx++) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 <= 7) put(ox + dx, oy + dy, core);
+        else if (d2 <= 16) put(ox + dx, oy + dy, halo);
+      }
+    }
+  };
+
+  const drawClouds = () => {
+    const drift = move ? Math.floor(time * 1.3) % cols : 0;
+    [
+      [cx - 24, 14],
+      [cx + 12, 11],
+      [cx + 36, 16],
+    ].forEach(([cx0, cy0]) => {
+      const x0 = (cx0 + drift + cols) % cols;
+      for (let i = 0; i < 10; i++) put((x0 + i) % cols, cy0, skyDot);
+      for (let i = 2; i < 8; i++) put((x0 + i) % cols, cy0 - 1, skyDot);
+      for (let i = 4; i < 6; i++) put((x0 + i) % cols, cy0 - 2, skyDot);
+    });
+  };
+
+  const drawBirds = () => {
+    const bx0 = move ? Math.floor(time * 3.2) % cols : cx;
+    const flap = move && Math.floor(time * 4) % 2 === 0 ? -1 : 1;
+    [
+      [bx0, 17],
+      [(bx0 + 7) % cols, 20],
+      [(bx0 + 13) % cols, 16],
+    ].forEach(([bx, by]) => {
+      put(bx, by, ink);
+      put((bx + 1) % cols, by + flap, ink);
+      put((bx + 2) % cols, by, ink);
+    });
   };
 
   const drawWater = (rowsUp = 5) => {
     for (let y = FLOOR - rowsUp; y <= FLOOR; y++) {
       for (let x = 0; x < cols; x++) {
-        const shimmer = move && Math.sin(time * 3 + x * 0.4 + y) > 0.65;
-        put(x, y, shimmer ? accent : "rgba(14, 165, 233, 0.22)");
+        const shimmer = move && Math.sin(time * 3 + x * 0.4 + y) > 0.62;
+        put(x, y, shimmer ? accent : "rgba(14, 165, 233, 0.24)");
       }
     }
   };
 
-  const drawShikhar = (cx: number, baseY: number, height: number, halfW: number, color: string, flag = true) => {
+  const drawDistantHills = (peakX = cx, maxH = 14) => {
+    for (let x = Math.max(0, peakX - 38); x < Math.min(cols, peakX + 38); x++) {
+      const h = Math.max(0, Math.round(maxH - Math.abs(x - peakX) * 0.35));
+      for (let y = FLOOR - h; y <= FLOOR; y++) put(x, y, hillFar);
+    }
+  };
+
+  const drawTrees = (positions: number[]) => {
+    positions.forEach((tx) => {
+      for (let y = FLOOR - 3; y <= FLOOR; y++) put(tx, y, sandstone);
+      for (let dy = -3; dy <= 0; dy++) {
+        for (let dx = -3; dx <= 3; dx++) {
+          if (dx * dx + dy * dy <= 9) put(tx + dx, FLOOR - 4 + dy, green);
+        }
+      }
+    });
+  };
+
+  const drawShikhar = (
+    sx: number,
+    baseY: number,
+    height: number,
+    halfW: number,
+    color: string,
+    flag = true
+  ) => {
     for (let y = 0; y < height; y++) {
       const w = Math.max(1, Math.round(halfW * (1 - (y / height) * 0.85)));
       for (let dx = -w; dx <= w; dx++) {
-        put(cx + dx, baseY - y, Math.abs(dx) === w ? color : y % 3 === 0 ? gold : color);
+        put(sx + dx, baseY - y, Math.abs(dx) === w ? color : y % 3 === 0 ? gold : color);
       }
     }
-    put(cx, baseY - height, gold);
+    put(sx, baseY - height, gold);
     if (flag) {
-      put(cx, baseY - height - 1, ink);
-      put(cx, baseY - height - 2, ink);
+      put(sx, baseY - height - 1, ink);
+      put(sx, baseY - height - 2, ink);
       const wave = move && Math.floor(time * 4) % 2 === 0 ? 1 : 0;
-      put(cx + 1, baseY - height - 2, saffron);
-      put(cx + 2, baseY - height - 2 + wave, saffron);
+      put(sx + 1, baseY - height - 2, saffron);
+      put(sx + 2, baseY - height - 2 + wave, saffron);
+      put(sx + 3, baseY - height - 2 + wave, saffron);
     }
   };
 
   const drawDiyas = (startX: number, endX: number, y: number) => {
-    for (let x = startX; x <= endX; x += 6) {
+    for (let x = startX; x <= endX; x += 5) {
       put(x, y, sandstone);
       put(x + 1, y, sandstone);
       const flicker = move && Math.floor(time * 5 + x) % 2 === 0;
@@ -280,109 +347,137 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
     }
   };
 
-  // Place focal monument/landscape in the open center stage (between character on left and chat clouds on right)
-  const cx = cols < 110 ? Math.floor(cols * 0.65) : Math.floor(cols * 0.41);
-
   switch (scene) {
     case "taj": {
-      drawStars(14);
-      for (let x = cx - 22; x <= cx + 22; x++) {
+      drawStars(16);
+      drawMoonOrSun(cx - 26, 13, false);
+      drawClouds();
+      drawTrees([cx - 27, cx + 27]);
+      for (let x = cx - 25; x <= cx + 25; x++) {
         put(x, FLOOR, marble);
-        put(x, FLOOR - 1, skyDot);
+        put(x, FLOOR - 1, marbleShade);
       }
-      for (let x = cx - 14; x <= cx + 14; x++) {
-        put(x, FLOOR + 2, move && Math.sin(time * 2.5 + x * 0.5) > 0.5 ? accent : "rgba(56,189,248,0.35)");
-      }
-      [-20, -14, 14, 20].forEach((dx) => {
-        const mh = Math.abs(dx) === 20 ? 15 : 13;
-        for (let y = FLOOR - mh; y < FLOOR - 1; y++) put(cx + dx, y, marble);
-        put(cx + dx, FLOOR - mh - 1, accent);
-      });
-      for (let y = FLOOR - 11; y < FLOOR - 1; y++) {
-        for (let x = cx - 10; x <= cx + 10; x++) {
-          put(x, y, Math.abs(x - cx) <= 2 && y >= FLOOR - 8 ? hillNear : marble);
+      // Reflecting pool with symmetry shimmer
+      for (let y = FLOOR + 2; y <= FLOOR + 5; y++) {
+        for (let x = cx - 14; x <= cx + 14; x++) {
+          put(x, y, move && Math.sin(time * 2.5 + x * 0.5 + y) > 0.5 ? accent : "rgba(56,189,248,0.35)");
         }
       }
-      for (let dy = 0; dy <= 8; dy++) {
-        const halfW = dy < 2 ? 2 : dy < 5 ? 5 : dy < 7 ? 4 : 2;
-        for (let dx = -halfW; dx <= halfW; dx++) put(cx + dx, FLOOR - 12 - dy, marble);
+      // 4 Minarets
+      [-23, -16, 16, 23].forEach((dx) => {
+        const mh = Math.abs(dx) === 23 ? 19 : 16;
+        for (let y = FLOOR - mh; y < FLOOR - 1; y++) {
+          put(cx + dx, y, marble);
+          put(cx + dx + 1, y, marbleShade);
+        }
+        put(cx + dx, FLOOR - mh - 1, gold);
+      });
+      // Main mausoleum + iwan arches
+      for (let y = FLOOR - 13; y < FLOOR - 1; y++) {
+        for (let x = cx - 12; x <= cx + 12; x++) {
+          const isMainArch = Math.abs(x - cx) <= 3 && y >= FLOOR - 10;
+          const isSideArch = (Math.abs(x - (cx - 7)) <= 1 || Math.abs(x - (cx + 7)) <= 1) && y >= FLOOR - 8;
+          put(x, y, isMainArch || isSideArch ? hillNear : marble);
+        }
       }
-      put(cx, FLOOR - 21, gold);
-      put(cx, FLOOR - 22, gold);
+      // Grand onion dome + finial
+      for (let dy = 0; dy <= 10; dy++) {
+        const halfW = dy < 2 ? 3 : dy < 6 ? 6 : dy < 8 ? 5 : 2;
+        for (let dx = -halfW; dx <= halfW; dx++) put(cx + dx, FLOOR - 14 - dy, marble);
+      }
+      put(cx, FLOOR - 25, gold);
+      put(cx, FLOOR - 26, gold);
+      [-8, 8].forEach((dx) => {
+        for (let x = cx + dx - 2; x <= cx + dx + 2; x++) {
+          put(x, FLOOR - 14, marble);
+          put(x, FLOOR - 15, marbleShade);
+        }
+        put(cx + dx, FLOOR - 16, gold);
+      });
       break;
     }
 
     case "kedarnath": {
-      // Himalayan peaks behind + falling snow
-      for (let x = 0; x < cols; x++) {
+      drawMoonOrSun(cx + 22, 13, false);
+      for (let x = Math.max(0, cx - 36); x < Math.min(cols, cx + 36); x++) {
         const h = Math.max(
-          Math.max(0, 26 - Math.abs(x - (cx - 12))),
-          Math.max(0, 24 - Math.abs(x - (cx + 12)))
+          Math.max(0, 32 - Math.abs(x - (cx - 14))),
+          Math.max(0, 28 - Math.abs(x - (cx + 14)))
         );
         for (let y = FLOOR - h; y <= FLOOR; y++) {
-          put(x, y, y < FLOOR - h + 5 ? marble : hillFar);
+          put(x, y, y < FLOOR - h + 6 ? marble : hillFar);
         }
       }
-      for (let i = 0; i < 20; i++) {
-        const sx = (i * 19 + 3) % cols;
-        const sy = move ? (Math.floor(time * 4 + i * 7) % (FLOOR - 4)) : (i * 5) % FLOOR;
+      for (let i = 0; i < 24; i++) {
+        const sx = (cx - 32 + ((i * 19 + 3) % 64) + cols) % cols;
+        const sy = move ? Math.floor(time * 4 + i * 7) % (FLOOR - 4) : (i * 5) % FLOOR;
         put(sx, sy, marble);
       }
-      // Stone temple
-      for (let y = FLOOR - 8; y <= FLOOR; y++) {
-        for (let x = cx - 8; x <= cx + 8; x++) put(x, y, hillNear);
+      for (let y = FLOOR - 9; y <= FLOOR; y++) {
+        for (let x = cx - 10; x <= cx + 10; x++) put(x, y, hillNear);
       }
-      drawShikhar(cx, FLOOR - 8, 14, 5, sandstone, true);
+      drawShikhar(cx, FLOOR - 9, 17, 6, sandstone, true);
+      drawDiyas(cx - 8, cx + 8, FLOOR);
       break;
     }
 
     case "ram_mandir": {
-      drawStars(14);
-      // Grand multi-tiered Nagara mandir
-      for (let x = cx - 22; x <= cx + 22; x++) {
+      drawStars(18);
+      drawClouds();
+      drawTrees([cx - 28, cx + 28]);
+      for (let x = cx - 25; x <= cx + 25; x++) {
         put(x, FLOOR, sandstone);
-        put(x, FLOOR - 1, sandstone);
+        put(x, FLOOR - 1, sandstoneLight);
+        put(x, FLOOR - 2, sandstone);
       }
-      drawShikhar(cx - 12, FLOOR - 2, 12, 4, sandstone, true);
-      drawShikhar(cx, FLOOR - 2, 22, 6, sandstone, true);
-      drawShikhar(cx + 12, FLOOR - 2, 14, 4, sandstone, true);
-      drawDiyas(cx - 20, cx + 20, FLOOR - 1);
+      drawShikhar(cx - 14, FLOOR - 3, 14, 5, sandstone, true);
+      drawShikhar(cx, FLOOR - 3, 26, 7, sandstone, true);
+      drawShikhar(cx + 14, FLOOR - 3, 16, 5, sandstone, true);
+      drawDiyas(cx - 22, cx + 22, FLOOR - 1);
       break;
     }
 
     case "kashi": {
-      drawStars(12);
-      drawWater(5);
-      // Stepped ghats
-      for (let step = 0; step < 5; step++) {
-        for (let x = cx - 24; x <= cx + 24; x++) {
-          put(x, FLOOR - 5 - step, step % 2 === 0 ? sandstone : hillFar);
+      drawStars(14);
+      drawMoonOrSun(cx - 22, 13, false);
+      drawWater(6);
+      for (let step = 0; step < 6; step++) {
+        for (let x = cx - 26; x <= cx + 26; x++) {
+          put(x, FLOOR - 6 - step, step % 2 === 0 ? sandstone : sandstoneLight);
         }
       }
-      drawShikhar(cx - 8, FLOOR - 10, 14, 4, sandstone, true);
-      drawShikhar(cx + 8, FLOOR - 10, 17, 5, gold, true);
-      drawDiyas(cx - 22, cx + 22, FLOOR - 6);
+      drawShikhar(cx - 11, FLOOR - 12, 15, 5, sandstone, true);
+      drawShikhar(cx + 6, FLOOR - 12, 20, 6, gold, true);
+      drawDiyas(cx - 24, cx + 24, FLOOR - 7);
+      // Floating boat with diya on the Ganga
+      const bx = cx - 10 + (move ? Math.round(Math.sin(time * 0.9) * 8) : 0);
+      for (let dx = 0; dx < 8; dx++) put(bx + dx, FLOOR - 2, sandstone);
+      put(bx + 3, FLOOR - 3, "#fde047");
       break;
     }
 
     case "somnath": {
-      drawWater(4);
-      for (let x = cx - 16; x <= cx + 16; x++) {
-        for (let y = FLOOR - 9; y <= FLOOR - 4; y++) put(x, y, sandstone);
+      drawClouds();
+      drawBirds();
+      drawWater(5);
+      for (let x = cx - 18; x <= cx + 18; x++) {
+        for (let y = FLOOR - 10; y <= FLOOR - 5; y++) put(x, y, sandstone);
       }
-      drawShikhar(cx, FLOOR - 10, 19, 6, sandstone, true);
-      drawShikhar(cx - 10, FLOOR - 10, 10, 3, sandstone, false);
+      drawShikhar(cx, FLOOR - 11, 22, 7, sandstone, true);
+      drawShikhar(cx - 11, FLOOR - 11, 12, 4, sandstoneLight, false);
+      drawShikhar(cx + 11, FLOOR - 11, 10, 3, sandstoneLight, false);
       break;
     }
 
     case "konark": {
-      drawStars(10);
-      for (let y = FLOOR - 10; y <= FLOOR; y++) {
-        for (let x = cx - 16; x <= cx + 16; x++) put(x, y, sandstone);
+      drawMoonOrSun(cx + 24, 14, true);
+      drawClouds();
+      drawTrees([cx - 24, cx + 24]);
+      for (let y = FLOOR - 11; y <= FLOOR; y++) {
+        for (let x = cx - 18; x <= cx + 18; x++) put(x, y, sandstone);
       }
-      drawShikhar(cx - 4, FLOOR - 11, 18, 6, sandstone, true);
-      // Iconic carved chariot wheels
-      [-10, 0, 10].forEach((dx) => {
+      drawShikhar(cx - 4, FLOOR - 12, 21, 7, sandstone, true);
+      [-12, -2, 8].forEach((dx) => {
         for (let dy = -3; dy <= 3; dy++) {
           for (let wx = -3; wx <= 3; wx++) {
             const d2 = wx * wx + dy * dy;
@@ -395,78 +490,86 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
     }
 
     case "meenakshi": {
-      drawStars(12);
-      // Towering colorful stepped Dravidian gopurams
+      drawStars(14);
+      drawClouds();
       const drawGopuram = (gx: number, h: number, baseW: number) => {
         for (let y = 0; y < h; y++) {
           const w = Math.max(2, Math.round(baseW * (1 - (y / h) * 0.65)));
-          const tierColor = y % 4 === 0 ? "#ec4899" : y % 4 === 1 ? "#f59e0b" : y % 4 === 2 ? "#06b6d4" : sandstone;
+          const tierColor =
+            y % 4 === 0 ? "#ec4899" : y % 4 === 1 ? "#f59e0b" : y % 4 === 2 ? "#06b6d4" : sandstone;
           for (let dx = -w; dx <= w; dx++) put(gx + dx, FLOOR - y, tierColor);
         }
-        put(gx - 1, FLOOR - h, gold);
-        put(gx + 1, FLOOR - h, gold);
+        put(gx - 2, FLOOR - h, gold);
+        put(gx, FLOOR - h, gold);
+        put(gx + 2, FLOOR - h, gold);
       };
-      drawGopuram(cx - 12, 18, 6);
-      drawGopuram(cx + 8, 24, 7);
+      drawGopuram(cx - 14, 21, 6);
+      drawGopuram(cx + 6, 28, 8);
+      drawDiyas(cx - 22, cx + 22, FLOOR);
       break;
     }
 
     case "brihadeeswarar": {
-      drawStars(12);
-      // Grand stepped Chola Vimana
-      for (let x = cx - 18; x <= cx + 18; x++) {
-        for (let y = FLOOR - 6; y <= FLOOR; y++) put(x, y, sandstone);
+      drawStars(14);
+      drawClouds();
+      drawTrees([cx - 25, cx + 25]);
+      for (let x = cx - 20; x <= cx + 20; x++) {
+        for (let y = FLOOR - 7; y <= FLOOR; y++) put(x, y, sandstone);
       }
-      for (let y = 0; y < 22; y++) {
-        const w = Math.max(2, Math.round(10 * (1 - (y / 22) * 0.75)));
+      for (let y = 0; y < 25; y++) {
+        const w = Math.max(2, Math.round(11 * (1 - (y / 25) * 0.78)));
         for (let dx = -w; dx <= w; dx++) {
-          put(cx + dx, FLOOR - 7 - y, y % 2 === 0 ? sandstone : hillFar);
+          put(cx + dx, FLOOR - 8 - y, y % 2 === 0 ? sandstone : sandstoneLight);
         }
       }
-      put(cx, FLOOR - 30, gold);
-      put(cx, FLOOR - 31, gold);
+      put(cx, FLOOR - 34, gold);
+      put(cx, FLOOR - 35, gold);
       break;
     }
 
     case "akshardham": {
+      drawClouds();
       drawWater(3);
-      for (let y = FLOOR - 9; y <= FLOOR - 3; y++) {
-        for (let x = cx - 18; x <= cx + 18; x++) put(x, y, sandstone);
+      drawTrees([cx - 26, cx + 26]);
+      for (let y = FLOOR - 10; y <= FLOOR - 3; y++) {
+        for (let x = cx - 20; x <= cx + 20; x++) put(x, y, sandstone);
       }
-      drawShikhar(cx - 11, FLOOR - 10, 10, 4, marble, false);
-      drawShikhar(cx, FLOOR - 10, 17, 6, sandstone, true);
-      drawShikhar(cx + 11, FLOOR - 10, 10, 4, marble, false);
+      drawShikhar(cx - 12, FLOOR - 11, 12, 4, marble, false);
+      drawShikhar(cx, FLOOR - 11, 20, 7, sandstone, true);
+      drawShikhar(cx + 12, FLOOR - 11, 12, 4, marble, false);
       break;
     }
 
     case "golden_temple": {
-      drawStars(16);
+      drawStars(18);
+      drawMoonOrSun(cx - 24, 13, false);
       drawWater(6);
-      // Golden pavilion in the Amrit Sarovar
-      for (let y = FLOOR - 14; y <= FLOOR - 5; y++) {
-        for (let x = cx - 11; x <= cx + 11; x++) {
-          put(x, y, y < FLOOR - 10 ? gold : marble);
+      for (let y = FLOOR - 15; y <= FLOOR - 5; y++) {
+        for (let x = cx - 13; x <= cx + 13; x++) {
+          put(x, y, y < FLOOR - 11 ? gold : marble);
         }
       }
-      for (let dy = 0; dy <= 5; dy++) {
-        const w = Math.max(1, 5 - dy);
-        for (let dx = -w; dx <= w; dx++) put(cx + dx, FLOOR - 15 - dy, gold);
+      for (let dy = 0; dy <= 6; dy++) {
+        const w = Math.max(1, 6 - dy);
+        for (let dx = -w; dx <= w; dx++) put(cx + dx, FLOOR - 16 - dy, gold);
       }
-      put(cx, FLOOR - 21, "#fde047");
+      put(cx, FLOOR - 23, "#fde047");
+      drawDiyas(cx - 22, cx + 22, FLOOR - 6);
       break;
     }
 
     case "hawa_mahal": {
-      drawStars(10);
-      const pink = "rgba(244, 63, 94, 0.52)";
-      // 5-story honeycomb pink facade
-      for (let story = 0; story < 5; story++) {
-        const w = 14 - story * 2;
+      drawClouds();
+      drawBirds();
+      const pink = "rgba(244, 63, 94, 0.58)";
+      const pinkShade = "rgba(225, 29, 72, 0.42)";
+      for (let story = 0; story < 6; story++) {
+        const w = 16 - story * 2;
         const y0 = FLOOR - story * 4;
         for (let y = y0 - 3; y <= y0; y++) {
           for (let dx = -w; dx <= w; dx++) {
             const isWindow = Math.abs(dx) % 3 === 1 && y === y0 - 1;
-            put(cx + dx, y, isWindow ? gold : pink);
+            put(cx + dx, y, isWindow ? gold : dx % 2 === 0 ? pink : pinkShade);
           }
         }
       }
@@ -475,14 +578,14 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
 
     case "india_gate": {
       drawStars(14);
-      // Triumphal arch
-      for (let y = FLOOR - 20; y <= FLOOR; y++) {
-        for (let dx = -9; dx <= 9; dx++) {
-          const isArch = Math.abs(dx) <= 4 && y >= FLOOR - 12;
-          if (!isArch) put(cx + dx, y, sandstone);
+      drawClouds();
+      drawTrees([cx - 24, cx - 18, cx + 18, cx + 24]);
+      for (let y = FLOOR - 24; y <= FLOOR; y++) {
+        for (let dx = -11; dx <= 11; dx++) {
+          const isArch = Math.abs(dx) <= 4 && y >= FLOOR - 14;
+          if (!isArch) put(cx + dx, y, y === FLOOR - 20 ? sandstoneLight : sandstone);
         }
       }
-      // Amar Jawan Jyoti flame
       const flicker = move && Math.floor(time * 5) % 2 === 0;
       put(cx, FLOOR - 1, saffron);
       put(cx, FLOOR - 2, flicker ? "#fde047" : saffron);
@@ -490,57 +593,47 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
     }
 
     case "gateway": {
-      drawWater(4);
-      for (let y = FLOOR - 18; y <= FLOOR - 4; y++) {
-        for (let dx = -12; dx <= 12; dx++) {
-          const isArch = Math.abs(dx) <= 4 && y >= FLOOR - 13;
+      drawClouds();
+      drawBirds();
+      drawWater(5);
+      for (let y = FLOOR - 20; y <= FLOOR - 5; y++) {
+        for (let dx = -14; dx <= 14; dx++) {
+          const isArch = Math.abs(dx) <= 4 && y >= FLOOR - 14;
           if (!isArch) put(cx + dx, y, sandstone);
         }
       }
-      // Side domes
-      [-9, 9].forEach((dx) => {
-        for (let x = cx + dx - 2; x <= cx + dx + 2; x++) put(x, FLOOR - 19, sandstone);
-        put(cx + dx, FLOOR - 20, gold);
+      [-10, 10].forEach((dx) => {
+        for (let x = cx + dx - 2; x <= cx + dx + 2; x++) put(x, FLOOR - 21, sandstone);
+        put(cx + dx, FLOOR - 22, gold);
       });
-      break;
-    }
-
-    case "qutub": {
-      drawStars(16);
-      // Tall tapering fluted victory tower
-      for (let y = 0; y < 34; y++) {
-        const w = Math.max(1, Math.round(5 - (y / 34) * 3.5));
-        for (let dx = -w; dx <= w; dx++) {
-          put(cx + dx, FLOOR - y, y % 7 === 0 ? gold : sandstone);
-        }
-      }
+      const ferryX = cx - 18 + (move ? Math.round(Math.sin(time * 0.7) * 10) : 0);
+      for (let dx = 0; dx < 8; dx++) put(ferryX + dx, FLOOR - 2, accent);
       break;
     }
 
     case "statue_unity": {
+      drawClouds();
+      drawBirds();
       drawWater(4);
-      // Hills behind
-      for (let x = 0; x < cols; x++) {
-        const h = Math.max(0, 12 - Math.abs(x - cx + 16));
-        for (let y = FLOOR - 4 - h; y <= FLOOR - 4; y++) put(x, y, hillFar);
+      drawDistantHills(cx - 12, 14);
+      drawDistantHills(cx + 16, 12);
+      for (let y = FLOOR - 11; y <= FLOOR - 4; y++) {
+        for (let dx = -6; dx <= 6; dx++) put(cx + dx, y, hillNear);
       }
-      // Pedestal + colossal statue silhouette
-      for (let y = FLOOR - 10; y <= FLOOR - 4; y++) {
-        for (let dx = -5; dx <= 5; dx++) put(cx + dx, y, hillNear);
-      }
-      for (let y = FLOOR - 28; y < FLOOR - 10; y++) {
-        const w = y < FLOOR - 23 ? 2 : 3;
+      for (let y = FLOOR - 32; y < FLOOR - 11; y++) {
+        const w = y < FLOOR - 26 ? 2 : 4;
         for (let dx = -w; dx <= w; dx++) put(cx + dx, y, sandstone);
       }
       break;
     }
 
     case "hampi": {
-      // Hampi granite boulders + Virupaksha gopuram
+      drawMoonOrSun(cx - 22, 14, true);
+      drawClouds();
       [
-        [cx - 18, 6],
-        [cx + 16, 7],
-        [cx + 24, 5],
+        [cx - 20, 7],
+        [cx + 18, 8],
+        [cx + 26, 6],
       ].forEach(([bx, r]) => {
         for (let dy = -r; dy <= 0; dy++) {
           for (let dx = -r; dx <= r; dx++) {
@@ -548,27 +641,29 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
           }
         }
       });
-      drawShikhar(cx, FLOOR, 20, 6, sandstone, true);
+      drawShikhar(cx, FLOOR, 24, 7, sandstone, true);
       break;
     }
 
     case "rishikesh": {
+      drawDistantHills(cx - 16, 16);
+      drawDistantHills(cx + 18, 18);
       drawWater(5);
-      // Suspension bridge (Lakshman Jhula)
-      [-18, 18].forEach((dx) => {
-        for (let y = FLOOR - 18; y <= FLOOR - 5; y++) put(cx + dx, y, sandstone);
+      [-20, 20].forEach((dx) => {
+        for (let y = FLOOR - 20; y <= FLOOR - 5; y++) put(cx + dx, y, sandstone);
       });
-      for (let dx = -24; dx <= 24; dx++) {
-        put(cx + dx, FLOOR - 9, ink);
-        const sag = Math.round((dx * dx) / 70);
-        put(cx + dx, FLOOR - 18 + Math.min(8, sag), accent);
+      for (let dx = -26; dx <= 26; dx++) {
+        put(cx + dx, FLOOR - 10, ink);
+        const sag = Math.round((dx * dx) / 75);
+        put(cx + dx, FLOOR - 20 + Math.min(9, sag), accent);
       }
-      drawDiyas(cx - 16, cx + 16, FLOOR - 6);
+      drawDiyas(cx - 18, cx + 18, FLOOR - 6);
       break;
     }
 
     case "skyline": {
       drawStars(22);
+      drawClouds();
       const planeX = move ? Math.floor(time * 5.5) % (cols + 20) : 40;
       if (planeX < cols) {
         put(planeX, 11, accent);
@@ -578,11 +673,11 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
       const bWidths = [7, 6, 9, 5, 8, 7, 10, 6, 8, 7, 9, 6, 8, 7, 9];
       let bx = 0;
       bWidths.forEach((bw, idx) => {
-        const bh = 12 + ((idx * 11) % 24);
+        const bh = 14 + ((idx * 11) % 24);
         for (let y = FLOOR - bh; y <= FLOOR; y++) {
           for (let x = bx; x < Math.min(cols, bx + bw); x++) {
             const isWin = x % 2 === 1 && y % 3 === 1 && y > FLOOR - bh + 2;
-            put(x, y, isWin ? (dark ? "rgba(250,204,21,0.42)" : "rgba(56,189,248,0.4)") : hillFar);
+            put(x, y, isWin ? (dark ? "rgba(250,204,21,0.45)" : "rgba(56,189,248,0.45)") : hillFar);
           }
         }
         bx += bw + 2;
@@ -598,106 +693,110 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
 
     case "paris": {
       drawStars(20);
-      const towerColor = dark ? "rgba(251,191,36,0.45)" : "rgba(71,85,105,0.55)";
-      for (let h = 0; h <= 34; h++) {
+      drawMoonOrSun(cx - 24, 14, false);
+      drawTrees([cx - 22, cx + 22]);
+      const towerColor = dark ? "rgba(251,191,36,0.5)" : "rgba(71,85,105,0.6)";
+      for (let h = 0; h <= 36; h++) {
         const y = FLOOR - h;
         const half =
           h < 10
-            ? Math.round(9 - h * 0.4)
-            : h < 20
-            ? Math.round(5 - (h - 10) * 0.25)
-            : Math.max(1, Math.round(2.5 - (h - 20) * 0.14));
+            ? Math.round(10 - h * 0.4)
+            : h < 22
+            ? Math.round(5 - (h - 10) * 0.22)
+            : Math.max(1, Math.round(2.5 - (h - 22) * 0.14));
         for (let dx = -half; dx <= half; dx++) {
           const isGap = h < 6 && Math.abs(dx) < half - 2;
-          const isEdge = Math.abs(dx) >= half - 1 || h === 9 || h === 19;
+          const isEdge = Math.abs(dx) >= half - 1 || h === 9 || h === 21;
           if (!isGap && (isEdge || (dx + h) % 2 === 0)) put(cx + dx, y, towerColor);
         }
       }
       if (move && Math.floor(time * 3) % 2 === 0) {
-        put(cx, FLOOR - 35, "#fde047");
-        put(cx - 2, FLOOR - 35, accent);
-        put(cx + 2, FLOOR - 35, accent);
+        put(cx, FLOOR - 37, "#fde047");
+        put(cx - 2, FLOOR - 37, accent);
+        put(cx + 2, FLOOR - 37, accent);
       }
       break;
     }
 
     case "desert": {
-      const sunX = Math.max(10, cx - 18);
-      for (let dy = -3; dy <= 3; dy++) {
-        for (let dx = -3; dx <= 3; dx++) {
-          if (dx * dx + dy * dy <= 10) put(sunX + dx, 15 + dy, "#fb923c");
-        }
+      drawMoonOrSun(cx - 22, 14, true);
+      drawClouds();
+      const balX = cx - 26 + (move ? Math.floor(time * 1.4) % 48 : 20);
+      const balY = 17 + (move ? Math.round(Math.sin(time * 1.5) * 2) : 0);
+      for (let dx = 1; dx <= 4; dx++) put(balX + dx, balY, saffron);
+      for (let dx = 0; dx <= 5; dx++) {
+        put(balX + dx, balY + 1, gold);
+        put(balX + dx, balY + 2, saffron);
       }
-      const pyColor = dark ? "rgba(217,119,6,0.42)" : "rgba(217,119,6,0.35)";
+      put(balX + 2, balY + 4, ink);
       [
-        [cx - 12, 16],
-        [cx + 2, 21],
-        [cx + 15, 13],
+        [cx - 14, 17],
+        [cx + 2, 23],
+        [cx + 16, 14],
       ].forEach(([px, ph]) => {
         for (let y = 0; y < ph; y++) {
           const half = ph - y;
           for (let dx = -half; dx <= half; dx++) {
-            put(px + dx, FLOOR - 6 - y, dx === 0 ? "rgba(251,191,36,0.45)" : pyColor);
+            put(px + dx, FLOOR - 5 - y, dx === 0 ? gold : sandstone);
           }
         }
       });
       for (let x = 0; x < cols; x++) {
-        const dh = Math.round(7 + 5 * Math.sin(x * 0.06) + 3 * Math.cos(x * 0.11));
+        const dh = Math.round(6 + 4 * Math.sin(x * 0.06) + 3 * Math.cos(x * 0.11));
         for (let y = FLOOR - dh; y <= FLOOR; y++) {
-          put(x, y, y === FLOOR - dh ? "rgba(251,191,36,0.45)" : "rgba(180,83,9,0.22)");
+          put(x, y, y === FLOOR - dh ? gold : sandstoneLight);
         }
       }
       break;
     }
 
     case "mountains": {
-      const drift = move ? Math.floor(time * 1.5) % cols : 0;
-      [[12, 12], [62, 9], [115, 14]].forEach(([cx0, cy0]) => {
-        const x0 = (cx0 + drift) % cols;
-        for (let i = 0; i < 9; i++) put((x0 + i) % cols, cy0, skyDot);
-        for (let i = 2; i < 7; i++) put((x0 + i) % cols, cy0 - 1, skyDot);
-      });
+      drawClouds();
+      drawBirds();
       for (let x = 0; x < cols; x++) {
         const h = Math.max(
           Math.max(0, 22 - Math.abs(x - Math.floor(cols * 0.12))),
-          Math.max(0, 28 - Math.abs(x - cx)),
-          Math.max(0, 20 - Math.abs(x - (cx + 18)))
+          Math.max(0, 30 - Math.abs(x - cx)),
+          Math.max(0, 22 - Math.abs(x - (cx + 20)))
         );
         for (let y = FLOOR - h; y <= FLOOR; y++) {
-          put(x, y, y < FLOOR - h + 4 ? marble : hillNear);
+          put(x, y, y < FLOOR - h + 5 ? marble : hillNear);
         }
       }
-      const gx = cx + 6;
-      for (let y = FLOOR - 9; y <= FLOOR; y++) {
-        put(gx - 3, y, "#ef4444");
-        put(gx + 3, y, "#ef4444");
+      const gx = cx + 8;
+      for (let y = FLOOR - 11; y <= FLOOR; y++) {
+        put(gx - 4, y, "#ef4444");
+        put(gx + 4, y, "#ef4444");
       }
-      for (let dx = -5; dx <= 5; dx++) put(gx + dx, FLOOR - 10, "#ef4444");
-      for (let dx = -4; dx <= 4; dx++) put(gx + dx, FLOOR - 8, "#dc2626");
+      for (let dx = -6; dx <= 6; dx++) put(gx + dx, FLOOR - 12, "#ef4444");
+      for (let dx = -5; dx <= 5; dx++) put(gx + dx, FLOOR - 10, "#dc2626");
       break;
     }
 
     case "harbor": {
-      drawWater(5);
-      const ox = cx - 4;
-      [0, 7, 13].forEach((offset, idx) => {
-        const sh = 10 - idx * 2;
+      drawClouds();
+      drawBirds();
+      drawWater(6);
+      [0, 8, 15].forEach((offset, idx) => {
+        const sh = 12 - idx * 2;
         for (let y = 0; y < sh; y++) {
-          for (let x = 0; x <= sh - y; x++) put(ox + offset + x, FLOOR - 6 - y, marble);
+          for (let x = 0; x <= sh - y; x++) put(cx - 8 + offset + x, FLOOR - 6 - y, marble);
         }
       });
-      const boatX = move ? (Math.floor(time * 2.5) % Math.max(20, cols - 16)) + 4 : cx - 16;
+      const boatX = cx - 22 + (move ? Math.floor(time * 2.5) % 44 : 10);
       const bob = move && Math.sin(time * 3) > 0 ? 0 : 1;
       for (let dx = 0; dx < 8; dx++) put(boatX + dx, FLOOR - 6 + bob, accent);
       break;
     }
 
     case "colosseum": {
-      drawStars(12);
-      for (let y = FLOOR - 14; y <= FLOOR; y++) {
-        for (let dx = -20; dx <= 20; dx++) {
-          const isTopCut = dx > 4 && y < FLOOR - 10;
-          const isArch = Math.abs(dx) % 4 === 0 && (y === FLOOR - 3 || y === FLOOR - 8);
+      drawStars(14);
+      drawMoonOrSun(cx - 24, 14, false);
+      drawTrees([cx - 25, cx + 25]);
+      for (let y = FLOOR - 18; y <= FLOOR; y++) {
+        for (let dx = -22; dx <= 22; dx++) {
+          const isTopCut = dx > 4 && y < FLOOR - 12;
+          const isArch = Math.abs(dx) % 4 === 0 && (y === FLOOR - 3 || y === FLOOR - 9 || y === FLOOR - 14);
           if (!isTopCut && !isArch) put(cx + dx, y, sandstone);
         }
       }
@@ -705,98 +804,88 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
     }
 
     case "liberty": {
-      drawWater(4);
+      drawStars(14);
+      drawWater(5);
       const teal = "#14b8a6";
-      for (let y = FLOOR - 10; y <= FLOOR - 4; y++) {
-        for (let dx = -5; dx <= 5; dx++) put(cx + dx, y, hillNear);
+      for (let y = FLOOR - 12; y <= FLOOR - 5; y++) {
+        for (let dx = -6; dx <= 6; dx++) put(cx + dx, y, hillNear);
       }
-      for (let y = FLOOR - 24; y < FLOOR - 10; y++) {
-        for (let dx = -2; dx <= 2; dx++) put(cx + dx, y, teal);
+      for (let y = FLOOR - 26; y < FLOOR - 12; y++) {
+        for (let dx = -3; dx <= 3; dx++) put(cx + dx, y, teal);
       }
-      // Raised torch
-      for (let y = FLOOR - 29; y <= FLOOR - 20; y++) put(cx + 4, y, teal);
+      for (let y = FLOOR - 32; y <= FLOOR - 21; y++) put(cx + 5, y, teal);
       const flicker = move && Math.floor(time * 5) % 2 === 0;
-      put(cx + 4, FLOOR - 30, flicker ? "#fde047" : saffron);
-      put(cx + 4, FLOOR - 31, saffron);
+      put(cx + 5, FLOOR - 33, flicker ? "#fde047" : saffron);
+      put(cx + 5, FLOOR - 34, saffron);
       break;
     }
 
     case "big_ben": {
       drawStars(14);
+      drawClouds();
       drawWater(3);
-      for (let y = FLOOR - 30; y <= FLOOR - 3; y++) {
-        for (let dx = -4; dx <= 4; dx++) put(cx + dx, y, sandstone);
+      for (let y = FLOOR - 32; y <= FLOOR - 3; y++) {
+        for (let dx = -5; dx <= 5; dx++) put(cx + dx, y, sandstone);
       }
-      // Clock face
       for (let dy = -2; dy <= 2; dy++) {
-        for (let dx = -2; dx <= 2; dx++) put(cx + dx, FLOOR - 24 + dy, "#fef08a");
+        for (let dx = -2; dx <= 2; dx++) put(cx + dx, FLOOR - 25 + dy, "#fef08a");
       }
-      // Spire
-      for (let y = 0; y < 6; y++) {
-        for (let dx = -(3 - Math.floor(y / 2)); dx <= 3 - Math.floor(y / 2); dx++) {
-          put(cx + dx, FLOOR - 31 - y, hillNear);
-        }
+      for (let y = 0; y < 7; y++) {
+        const w = Math.max(1, 4 - Math.floor(y / 2));
+        for (let dx = -w; dx <= w; dx++) put(cx + dx, FLOOR - 33 - y, hillNear);
       }
       break;
     }
 
     case "aurora": {
-      drawStars(20);
-      // Shimmering aurora ribbons
+      drawStars(22);
       for (let x = 0; x < cols; x++) {
-        const y1 = 12 + Math.round(4 * Math.sin(x * 0.08 + (move ? time * 1.4 : 0)));
-        for (let dy = 0; dy < 5; dy++) {
-          put(x, y1 + dy, dy < 2 ? "rgba(52,211,153,0.45)" : "rgba(167,139,250,0.35)");
+        const y1 = 12 + Math.round(5 * Math.sin(x * 0.08 + (move ? time * 1.4 : 0)));
+        for (let dy = 0; dy < 6; dy++) {
+          put(x, y1 + dy, dy < 3 ? "rgba(52,211,153,0.48)" : "rgba(167,139,250,0.38)");
         }
       }
-      // Snowy fjords
-      for (let x = 0; x < cols; x++) {
-        const h = Math.max(0, 16 - Math.abs(x - cx));
-        for (let y = FLOOR - h; y <= FLOOR; y++) put(x, y, y < FLOOR - h + 3 ? marble : hillNear);
-      }
+      drawDistantHills(cx - 12, 18);
+      drawDistantHills(cx + 12, 22);
       break;
     }
 
     case "office": {
-      // Glass office window frame + city lights outside
+      drawClouds();
       for (let x = cx - 22; x <= cx + 22; x++) {
-        put(x, FLOOR - 28, hillFar);
-        put(x, FLOOR - 10, hillFar);
+        put(x, FLOOR - 30, hillFar);
+        put(x, FLOOR - 11, hillFar);
       }
-      for (let y = FLOOR - 28; y <= FLOOR - 10; y++) {
+      for (let y = FLOOR - 30; y <= FLOOR - 11; y++) {
         put(cx - 22, y, hillFar);
         put(cx + 22, y, hillFar);
         put(cx, y, hillFar);
       }
-      // Dual-monitor glowing desk
       for (let x = cx - 18; x <= cx + 6; x++) put(x, FLOOR - 5, sandstone);
       put(cx - 16, FLOOR - 4, hillNear);
       put(cx + 4, FLOOR - 4, hillNear);
-      for (let y = FLOOR - 11; y <= FLOOR - 6; y++) {
+      for (let y = FLOOR - 12; y <= FLOOR - 6; y++) {
         for (let x = cx - 15; x <= cx - 8; x++) put(x, y, x === cx - 15 || x === cx - 8 ? ink : accent);
         for (let x = cx - 5; x <= cx + 2; x++) put(x, y, x === cx - 5 || x === cx + 2 ? ink : "rgba(99,102,241,0.65)");
       }
-      // Server rack with blinking LEDs on the right
-      for (let y = FLOOR - 20; y <= FLOOR; y++) {
-        for (let x = cx + 12; x <= cx + 19; x++) put(x, y, hillNear);
+      for (let y = FLOOR - 22; y <= FLOOR; y++) {
+        for (let x = cx + 12; x <= cx + 20; x++) put(x, y, hillNear);
         if (y % 3 === 0) {
           const blink = move && Math.floor(time * 4 + y) % 2 === 0;
           put(cx + 14, y, blink ? "#10b981" : accent);
-          put(cx + 16, y, blink ? "#f59e0b" : "#ef4444");
+          put(cx + 17, y, blink ? "#f59e0b" : "#ef4444");
         }
       }
       break;
     }
 
     case "party": {
-      // Hanging party string lights & pulsing disco beams
       const partyColors = ["#ec4899", "#22d3ee", "#facc15", "#a855f7", "#10b981"];
       for (let x = 4; x < cols - 4; x += 5) {
         const sag = Math.round(3 * Math.sin((x / cols) * Math.PI));
         const c = partyColors[(x + (move ? Math.floor(time * 3) : 0)) % partyColors.length];
         put(x, 8 + sag, c);
       }
-      // Laser beams from top center
       if (move) {
         const sweep = Math.sin(time * 2.2) * 14;
         for (let i = 0; i < 24; i++) {
@@ -805,41 +894,35 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
           if (ly <= FLOOR) put(lx, ly, partyColors[i % partyColors.length]);
         }
       }
-      // DJ Booth & bouncing equalizer bars
-      for (let x = cx - 14; x <= cx + 14; x++) {
+      for (let x = cx - 16; x <= cx + 16; x++) {
         for (let y = FLOOR - 6; y <= FLOOR; y++) put(x, y, hillNear);
       }
-      for (let i = 0; i < 8; i++) {
-        const bh = move ? 3 + Math.round(6 * Math.abs(Math.sin(time * 7 + i * 0.9))) : 5;
+      for (let i = 0; i < 9; i++) {
+        const bh = move ? 4 + Math.round(8 * Math.abs(Math.sin(time * 7 + i * 0.9))) : 6;
         for (let h = 0; h < bh; h++) {
-          put(cx - 11 + i * 3, FLOOR - 7 - h, partyColors[i % partyColors.length]);
-          put(cx - 10 + i * 3, FLOOR - 7 - h, partyColors[i % partyColors.length]);
+          put(cx - 13 + i * 3, FLOOR - 7 - h, partyColors[i % partyColors.length]);
+          put(cx - 12 + i * 3, FLOOR - 7 - h, partyColors[i % partyColors.length]);
         }
       }
       break;
     }
 
     case "trekking": {
-      // Winding mountain trail + cascading waterfall + pine trees
-      for (let x = 0; x < cols; x++) {
-        const h = Math.max(0, 24 - Math.abs(x - cx));
-        for (let y = FLOOR - h; y <= FLOOR; y++) put(x, y, hillFar);
-      }
-      // Waterfall cascading down
-      for (let y = FLOOR - 18; y <= FLOOR; y++) {
+      drawClouds();
+      drawBirds();
+      drawDistantHills(cx, 28);
+      for (let y = FLOOR - 20; y <= FLOOR; y++) {
         const shimmer = move && (y + Math.floor(time * 8)) % 3 === 0;
         put(cx - 6, y, shimmer ? marble : accent);
         put(cx - 5, y, shimmer ? accent : marble);
       }
-      // Pine trees
       [cx - 18, cx + 10, cx + 20].forEach((tx) => {
-        for (let y = FLOOR - 12; y <= FLOOR - 3; y++) {
-          const w = Math.floor((y - (FLOOR - 12)) / 2);
+        for (let y = FLOOR - 14; y <= FLOOR - 3; y++) {
+          const w = Math.floor((y - (FLOOR - 14)) / 2);
           for (let dx = -w; dx <= w; dx++) put(tx + dx, y, "#15803d");
         }
         for (let y = FLOOR - 2; y <= FLOOR; y++) put(tx, y, sandstone);
       });
-      // Trail signpost
       for (let y = FLOOR - 7; y <= FLOOR; y++) put(cx + 3, y, sandstone);
       put(cx + 4, FLOOR - 6, gold);
       put(cx + 5, FLOOR - 6, gold);
@@ -848,22 +931,20 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
 
     case "camping": {
       drawStars(26);
-      // Pine forest silhouette
+      drawMoonOrSun(cx - 24, 14, false);
       [cx - 22, cx - 15, cx + 18, cx + 25].forEach((tx) => {
-        for (let y = FLOOR - 11; y <= FLOOR; y++) {
-          const w = Math.floor((y - (FLOOR - 11)) / 3);
+        for (let y = FLOOR - 13; y <= FLOOR; y++) {
+          const w = Math.floor((y - (FLOOR - 13)) / 3);
           for (let dx = -w; dx <= w; dx++) put(tx + dx, y, "#166534");
         }
       });
-      // Glowing pitched tent
-      for (let y = 0; y < 11; y++) {
+      for (let y = 0; y < 12; y++) {
         const half = y;
         for (let dx = -half; dx <= half; dx++) {
-          const isDoor = Math.abs(dx) <= 2 && y >= 5;
-          put(cx - 4 + dx, FLOOR - 10 + y, isDoor ? "#fde047" : "#0ea5e9");
+          const isDoor = Math.abs(dx) <= 2 && y >= 6;
+          put(cx - 4 + dx, FLOOR - 11 + y, isDoor ? "#fde047" : "#0ea5e9");
         }
       }
-      // Crackling campfire + rising embers
       put(cx + 9, FLOOR, sandstone);
       put(cx + 10, FLOOR, sandstone);
       put(cx + 11, FLOOR, sandstone);
@@ -871,23 +952,21 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
       put(cx + 10, FLOOR - 1, saffron);
       put(cx + 10, FLOOR - 2, flame ? "#fde047" : saffron);
       if (move) {
-        const emberY = FLOOR - 4 - (Math.floor(time * 3) % 8);
+        const emberY = FLOOR - 4 - (Math.floor(time * 3) % 10);
         put(cx + 10 + (Math.floor(time * 2) % 2), emberY, "#fde047");
       }
       break;
     }
 
     case "safari": {
-      // Jungle canopy & acacia trees
-      const green = "#16a34a";
-      const darkGreen = "#14532d";
-      for (let y = FLOOR - 16; y <= FLOOR; y++) put(cx - 16, y, sandstone);
-      for (let dx = -9; dx <= 9; dx++) {
-        put(cx - 16 + dx, FLOOR - 17, green);
-        put(cx - 16 + dx, FLOOR - 16, darkGreen);
+      drawMoonOrSun(cx + 22, 14, true);
+      drawClouds();
+      for (let y = FLOOR - 18; y <= FLOOR; y++) put(cx - 16, y, sandstone);
+      for (let dx = -10; dx <= 10; dx++) {
+        put(cx - 16 + dx, FLOOR - 19, green);
+        put(cx - 16 + dx, FLOOR - 18, "#14532d");
       }
-      // Giraffe silhouette walking/grazing on right
-      const gx = cx + 8 + (move ? Math.round(Math.sin(time * 0.8) * 3) : 0);
+      const gx = cx + 6 + (move ? Math.round(Math.sin(time * 0.8) * 4) : 0);
       for (let y = FLOOR - 6; y <= FLOOR; y++) {
         put(gx - 2, y, gold);
         put(gx + 2, y, gold);
@@ -896,35 +975,28 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
         put(gx + dx, FLOOR - 7, gold);
         put(gx + dx, FLOOR - 8, saffron);
       }
-      // Long neck & head
-      for (let y = FLOOR - 17; y <= FLOOR - 8; y++) put(gx + 3, y, gold);
-      put(gx + 4, FLOOR - 17, gold);
-      put(gx + 5, FLOOR - 17, gold);
-      // Flitting fireflies / butterflies
-      for (let i = 0; i < 10; i++) {
+      for (let y = FLOOR - 18; y <= FLOOR - 8; y++) put(gx + 3, y, gold);
+      put(gx + 4, FLOOR - 18, gold);
+      put(gx + 5, FLOOR - 18, gold);
+      for (let i = 0; i < 12; i++) {
         const fx = (cx - 24 + i * 6 + (move ? Math.round(Math.sin(time * 3 + i) * 2) : 0)) % cols;
-        const fy = FLOOR - 5 - ((i * 3 + (move ? Math.floor(time * 2) : 0)) % 14);
+        const fy = FLOOR - 5 - ((i * 3 + (move ? Math.floor(time * 2) : 0)) % 16);
         put(fx, fy, i % 2 === 0 ? "#fde047" : accent);
       }
       break;
     }
 
     case "beach": {
+      drawClouds();
+      drawBirds();
       drawWater(5);
-      // Setting sun over ocean
-      const sunX = cx - 8;
-      for (let dy = -3; dy <= 1; dy++) {
-        for (let dx = -3; dx <= 3; dx++) {
-          if (dx * dx + dy * dy <= 10) put(sunX + dx, FLOOR - 7 + dy, "#fb923c");
-        }
-      }
-      // Swaying palm tree on the right
+      drawMoonOrSun(cx - 8, FLOOR - 9, true);
       const sway = move && Math.sin(time * 1.8) > 0 ? 1 : 0;
-      for (let y = FLOOR - 18; y <= FLOOR; y++) {
-        put(cx + 8 + Math.floor((FLOOR - y) / 6), y, sandstone);
+      for (let y = FLOOR - 20; y <= FLOOR; y++) {
+        put(cx + 10 + Math.floor((FLOOR - y) / 6), y, sandstone);
       }
-      const topX = cx + 11 + sway;
-      const topY = FLOOR - 19;
+      const topX = cx + 13 + sway;
+      const topY = FLOOR - 21;
       [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].forEach((dx) => {
         put(topX + dx, topY + Math.floor(Math.abs(dx) / 2), "#22c55e");
       });
@@ -938,7 +1010,7 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
         const sy = move ? FLOOR - 4 - (Math.floor(time * 2.4 + i * 7) % (FLOOR - 10)) : 18 + ((i * 3) % 40);
         put(sx, sy, i % 3 === 0 ? accent : skyDot);
       }
-      const satX = move ? Math.floor(time * 4) % cols : 65;
+      const satX = move ? Math.floor(time * 4) % cols : cx;
       const satY = 14 + (move ? Math.round(Math.sin(time * 2) * 3) : 0);
       for (let dx = 0; dx < 2; dx++) {
         put((satX + dx) % cols, satY, accent);
