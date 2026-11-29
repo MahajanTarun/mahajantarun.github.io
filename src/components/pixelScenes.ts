@@ -280,7 +280,8 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
     }
   };
 
-  const cx = Math.floor(cols * 0.68);
+  // Place focal monument/landscape in the open center stage (between character on left and chat clouds on right)
+  const cx = cols < 110 ? Math.floor(cols * 0.65) : Math.floor(cols * 0.41);
 
   switch (scene) {
     case "taj": {
@@ -315,8 +316,8 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
       // Himalayan peaks behind + falling snow
       for (let x = 0; x < cols; x++) {
         const h = Math.max(
-          Math.max(0, 26 - Math.abs(x - Math.floor(cols * 0.52))),
-          Math.max(0, 22 - Math.abs(x - Math.floor(cols * 0.82)))
+          Math.max(0, 26 - Math.abs(x - (cx - 12))),
+          Math.max(0, 24 - Math.abs(x - (cx + 12)))
         );
         for (let y = FLOOR - h; y <= FLOOR; y++) {
           put(x, y, y < FLOOR - h + 5 ? marble : hillFar);
@@ -621,7 +622,7 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
     }
 
     case "desert": {
-      const sunX = Math.floor(cols * 0.78);
+      const sunX = Math.max(10, cx - 18);
       for (let dy = -3; dy <= 3; dy++) {
         for (let dx = -3; dx <= 3; dx++) {
           if (dx * dx + dy * dy <= 10) put(sunX + dx, 15 + dy, "#fb923c");
@@ -629,9 +630,9 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
       }
       const pyColor = dark ? "rgba(217,119,6,0.42)" : "rgba(217,119,6,0.35)";
       [
-        [Math.floor(cols * 0.56), 16],
-        [Math.floor(cols * 0.72), 21],
-        [Math.floor(cols * 0.86), 13],
+        [cx - 12, 16],
+        [cx + 2, 21],
+        [cx + 15, 13],
       ].forEach(([px, ph]) => {
         for (let y = 0; y < ph; y++) {
           const half = ph - y;
@@ -658,15 +659,15 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
       });
       for (let x = 0; x < cols; x++) {
         const h = Math.max(
-          Math.max(0, 22 - Math.abs(x - Math.floor(cols * 0.15))),
-          Math.max(0, 28 - Math.abs(x - Math.floor(cols * 0.48))),
-          Math.max(0, 20 - Math.abs(x - Math.floor(cols * 0.82)))
+          Math.max(0, 22 - Math.abs(x - Math.floor(cols * 0.12))),
+          Math.max(0, 28 - Math.abs(x - cx)),
+          Math.max(0, 20 - Math.abs(x - (cx + 18)))
         );
         for (let y = FLOOR - h; y <= FLOOR; y++) {
           put(x, y, y < FLOOR - h + 4 ? marble : hillNear);
         }
       }
-      const gx = Math.floor(cols * 0.72);
+      const gx = cx + 6;
       for (let y = FLOOR - 9; y <= FLOOR; y++) {
         put(gx - 3, y, "#ef4444");
         put(gx + 3, y, "#ef4444");
@@ -678,14 +679,14 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
 
     case "harbor": {
       drawWater(5);
-      const ox = Math.floor(cols * 0.68);
+      const ox = cx - 4;
       [0, 7, 13].forEach((offset, idx) => {
         const sh = 10 - idx * 2;
         for (let y = 0; y < sh; y++) {
           for (let x = 0; x <= sh - y; x++) put(ox + offset + x, FLOOR - 6 - y, marble);
         }
       });
-      const boatX = move ? (Math.floor(time * 2.5) % (cols - 16)) + 4 : 60;
+      const boatX = move ? (Math.floor(time * 2.5) % Math.max(20, cols - 16)) + 4 : cx - 16;
       const bob = move && Math.sin(time * 3) > 0 ? 0 : 1;
       for (let dx = 0; dx < 8; dx++) put(boatX + dx, FLOOR - 6 + bob, accent);
       break;
@@ -750,7 +751,7 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
       }
       // Snowy fjords
       for (let x = 0; x < cols; x++) {
-        const h = Math.max(0, 14 - Math.abs(x - Math.floor(cols * 0.72)));
+        const h = Math.max(0, 16 - Math.abs(x - cx));
         for (let y = FLOOR - h; y <= FLOOR; y++) put(x, y, y < FLOOR - h + 3 ? marble : hillNear);
       }
       break;
@@ -911,7 +912,7 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
     case "beach": {
       drawWater(5);
       // Setting sun over ocean
-      const sunX = Math.floor(cols * 0.56);
+      const sunX = cx - 8;
       for (let dy = -3; dy <= 1; dy++) {
         for (let dx = -3; dx <= 3; dx++) {
           if (dx * dx + dy * dy <= 10) put(sunX + dx, FLOOR - 7 + dy, "#fb923c");
@@ -920,9 +921,9 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
       // Swaying palm tree on the right
       const sway = move && Math.sin(time * 1.8) > 0 ? 1 : 0;
       for (let y = FLOOR - 18; y <= FLOOR; y++) {
-        put(cx + 12 + Math.floor((FLOOR - y) / 6), y, sandstone);
+        put(cx + 8 + Math.floor((FLOOR - y) / 6), y, sandstone);
       }
-      const topX = cx + 15 + sway;
+      const topX = cx + 11 + sway;
       const topY = FLOOR - 19;
       [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].forEach((dx) => {
         put(topX + dx, topY + Math.floor(Math.abs(dx) / 2), "#22c55e");

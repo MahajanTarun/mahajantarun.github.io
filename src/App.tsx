@@ -361,7 +361,7 @@ export function App() {
             </header>
 
             {/* Right-aligned Floating Cloud Conversation + Input */}
-            <div className="flex-1 min-h-0 flex flex-col justify-end lg:ml-auto lg:w-[56%] xl:w-[54%] w-full pt-3">
+            <div className="flex-1 min-h-0 flex flex-col justify-end lg:ml-auto lg:w-[46%] xl:w-[44%] w-full pt-3">
               {/* Scrollable Cloud Messages */}
               <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 pointer-events-auto pb-3">
                 <div className="mt-auto" />

@@ -370,7 +370,7 @@ export function PixelWorldCanvas({
       }
 
       const isNarrow = cols < 110;
-      const CX = isNarrow ? Math.floor(cols * 0.28) : Math.floor(cols * 0.22);
+      const CX = isNarrow ? Math.floor(cols * 0.22) : Math.floor(cols * 0.14);
       const FLOOR = rows - 12;
       const HEAD_TOP = FLOOR + 1 - LEGS.length - BODY.length - HEAD.length;
       const BODY_TOP = HEAD_TOP + HEAD.length;
@@ -592,7 +592,7 @@ export function PixelWorldCanvas({
       const prop = PROPS[propKey];
       const propActive = move && prop.busy.includes(curState);
       const propRows = prop.frames[propActive ? Math.floor(time * 2.5) % prop.frames.length : 0];
-      const propX = CX + 19;
+      const propX = CX + 16;
       propRows.forEach((letters, y) => {
         [...letters].forEach((letter, x) => {
           if (letter !== ".") {
