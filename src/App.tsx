@@ -491,8 +491,16 @@ export function App() {
                     <LockOutlined className="mr-1" /> KB Studio
                   </Button>
                 </div>
-                <TabsContent value="chat" className="flex-1 min-h-0 mt-0">
-                  {chatPanel}
+                <TabsContent value="chat" className="flex-1 min-h-0 mt-0 flex flex-col gap-2">
+                  <div className="shrink-0">
+                    <PixelStage
+                      state={botState}
+                      greetTrigger={greetTrigger}
+                      darkMode={darkMode}
+                      activeTopic={activeTopic}
+                    />
+                  </div>
+                  <div className="flex-1 min-h-0">{chatPanel}</div>
                 </TabsContent>
                 <TabsContent value="profile" className="flex-1 overflow-y-auto mt-0">
                   {profileSidebar}
