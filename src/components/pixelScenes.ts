@@ -1,5 +1,4 @@
 export type PixelScene =
-  | "taj"
   | "kedarnath"
   | "ram_mandir"
   | "kashi"
@@ -39,11 +38,6 @@ export interface SceneMeta {
 }
 
 export const SCENE_META: Record<PixelScene, SceneMeta> = {
-  taj: {
-    label: "Taj Mahal · India",
-    dark: "bg-gradient-to-b from-slate-950 via-purple-950/60 to-slate-900",
-    light: "bg-gradient-to-b from-rose-50 via-amber-50/60 to-sky-50",
-  },
   kedarnath: {
     label: "Kedarnath Temple · India",
     dark: "bg-gradient-to-b from-slate-950 via-sky-950/60 to-slate-900",
@@ -223,7 +217,6 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
   const sandstone = dark ? "rgba(217,119,6,0.58)" : "rgba(180,83,9,0.52)";
   const sandstoneLight = dark ? "rgba(245,158,11,0.42)" : "rgba(217,119,6,0.38)";
   const marble = dark ? "rgba(226,232,240,0.62)" : "rgba(255,255,255,0.92)";
-  const marbleShade = dark ? "rgba(148,163,184,0.38)" : "rgba(148,163,184,0.48)";
   const saffron = "#f97316";
   const gold = "#fbbf24";
   const green = "#16a34a";
@@ -348,55 +341,6 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
   };
 
   switch (scene) {
-    case "taj": {
-      drawStars(16);
-      drawMoonOrSun(cx - 26, 13, false);
-      drawClouds();
-      drawTrees([cx - 27, cx + 27]);
-      for (let x = cx - 25; x <= cx + 25; x++) {
-        put(x, FLOOR, marble);
-        put(x, FLOOR - 1, marbleShade);
-      }
-      // Reflecting pool with symmetry shimmer
-      for (let y = FLOOR + 2; y <= FLOOR + 5; y++) {
-        for (let x = cx - 14; x <= cx + 14; x++) {
-          put(x, y, move && Math.sin(time * 2.5 + x * 0.5 + y) > 0.5 ? accent : "rgba(56,189,248,0.35)");
-        }
-      }
-      // 4 Minarets
-      [-23, -16, 16, 23].forEach((dx) => {
-        const mh = Math.abs(dx) === 23 ? 19 : 16;
-        for (let y = FLOOR - mh; y < FLOOR - 1; y++) {
-          put(cx + dx, y, marble);
-          put(cx + dx + 1, y, marbleShade);
-        }
-        put(cx + dx, FLOOR - mh - 1, gold);
-      });
-      // Main mausoleum + iwan arches
-      for (let y = FLOOR - 13; y < FLOOR - 1; y++) {
-        for (let x = cx - 12; x <= cx + 12; x++) {
-          const isMainArch = Math.abs(x - cx) <= 3 && y >= FLOOR - 10;
-          const isSideArch = (Math.abs(x - (cx - 7)) <= 1 || Math.abs(x - (cx + 7)) <= 1) && y >= FLOOR - 8;
-          put(x, y, isMainArch || isSideArch ? hillNear : marble);
-        }
-      }
-      // Grand onion dome + finial
-      for (let dy = 0; dy <= 10; dy++) {
-        const halfW = dy < 2 ? 3 : dy < 6 ? 6 : dy < 8 ? 5 : 2;
-        for (let dx = -halfW; dx <= halfW; dx++) put(cx + dx, FLOOR - 14 - dy, marble);
-      }
-      put(cx, FLOOR - 25, gold);
-      put(cx, FLOOR - 26, gold);
-      [-8, 8].forEach((dx) => {
-        for (let x = cx + dx - 2; x <= cx + dx + 2; x++) {
-          put(x, FLOOR - 14, marble);
-          put(x, FLOOR - 15, marbleShade);
-        }
-        put(cx + dx, FLOOR - 16, gold);
-      });
-      break;
-    }
-
     case "kedarnath": {
       drawMoonOrSun(cx + 22, 13, false);
       for (let x = Math.max(0, cx - 36); x < Math.min(cols, cx + 36); x++) {

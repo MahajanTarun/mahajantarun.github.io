@@ -66,7 +66,7 @@ export function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
   });
-  const [scene, setScene] = useState<PixelScene>("taj");
+  const [scene, setScene] = useState<PixelScene>("kedarnath");
   const [autoScene, setAutoScene] = useState<boolean>(true);
   const [showTrace, setShowTrace] = useState<boolean>(false);
   const [studioOpen, setStudioOpen] = useState<boolean>(() => window.location.hash === "#admin");
