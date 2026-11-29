@@ -31,6 +31,8 @@ export type RichCard =
   | {
       type: "contact";
       email: string;
+      phone?: string;
+      linkedin?: string;
       github: string;
       website: string;
       resumeUrl: string;
@@ -335,6 +337,10 @@ function runModules(
   {
     const expKeywords = [
       ...(syn.experience ?? []),
+      "eminent",
+      "molecular",
+      "infomize",
+      "hubbroker",
       "geeky bee",
       "techno samarthyam",
       "hupp",
@@ -443,6 +449,8 @@ function runModules(
           {
             type: "contact",
             email: kb.profile.email,
+            phone: kb.profile.phone,
+            linkedin: kb.profile.linkedin,
             github: kb.profile.github,
             website: kb.profile.website,
             resumeUrl: kb.profile.resumeUrl,

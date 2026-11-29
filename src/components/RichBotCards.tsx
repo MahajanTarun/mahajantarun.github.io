@@ -4,7 +4,9 @@ import {
   EnvironmentOutlined,
   GithubOutlined,
   GlobalOutlined,
+  LinkedinOutlined,
   MailOutlined,
+  PhoneOutlined,
   TrophyOutlined,
 } from "@ant-design/icons";
 import { Progress, Space, Tag, Timeline } from "antd";
@@ -41,7 +43,7 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                           {proj.category}
                         </CardDescription>
                       </div>
-                      {proj.repoUrl && (
+                      {proj.repoUrl ? (
                         <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
                           <a href={proj.repoUrl} target="_blank" rel="noreferrer">
                             <GithubOutlined className="mr-1" />
@@ -49,7 +51,15 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                             <ExternalLink className="ml-1 size-3" />
                           </a>
                         </Button>
-                      )}
+                      ) : proj.demoUrl ? (
+                        <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
+                          <a href={proj.demoUrl} target="_blank" rel="noreferrer">
+                            <GlobalOutlined className="mr-1" />
+                            Website
+                            <ExternalLink className="ml-1 size-3" />
+                          </a>
+                        </Button>
+                      ) : null}
                     </div>
                   </CardHeader>
                   <CardContent className="px-4 pb-3 pt-0 flex flex-col gap-2">
@@ -202,6 +212,22 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                       {card.email}
                     </a>
                   </Button>
+                  {card.phone && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={`tel:${card.phone.replace(/\s+/g, "")}`}>
+                        <PhoneOutlined className="mr-1.5" />
+                        {card.phone}
+                      </a>
+                    </Button>
+                  )}
+                  {card.linkedin && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={card.linkedin} target="_blank" rel="noreferrer">
+                        <LinkedinOutlined className="mr-1.5" />
+                        LinkedIn
+                      </a>
+                    </Button>
+                  )}
                   <Button variant="outline" size="sm" asChild>
                     <a href={card.github} target="_blank" rel="noreferrer">
                       <GithubOutlined className="mr-1.5" />

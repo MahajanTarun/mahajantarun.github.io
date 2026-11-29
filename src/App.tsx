@@ -5,6 +5,8 @@ import {
   DownloadOutlined,
   EnvironmentOutlined,
   GithubOutlined,
+  GlobalOutlined,
+  LinkedinOutlined,
   LockOutlined,
   MailOutlined,
   RobotOutlined,
@@ -189,11 +191,25 @@ export function App() {
           <p className="text-xs text-muted-foreground leading-relaxed">{kb.profile.bio}</p>
 
           <div className="flex flex-wrap gap-1.5 pt-1">
+            {kb.profile.linkedin && (
+              <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
+                <a href={kb.profile.linkedin} target="_blank" rel="noreferrer">
+                  <LinkedinOutlined className="mr-1" /> LinkedIn
+                </a>
+              </Button>
+            )}
             <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
               <a href={kb.profile.github} target="_blank" rel="noreferrer">
                 <GithubOutlined className="mr-1" /> GitHub
               </a>
             </Button>
+            {kb.profile.companyWebsite && (
+              <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
+                <a href={kb.profile.companyWebsite} target="_blank" rel="noreferrer">
+                  <GlobalOutlined className="mr-1" /> Eminent AI
+                </a>
+              </Button>
+            )}
             <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
               <a href={`mailto:${kb.profile.email}`}>
                 <MailOutlined className="mr-1" /> Email
@@ -201,7 +217,7 @@ export function App() {
             </Button>
             <Button variant="default" size="sm" asChild className="h-7 px-2.5 text-xs">
               <a href={kb.profile.resumeUrl} target="_blank" rel="noreferrer">
-                <DownloadOutlined className="mr-1" /> CV
+                <DownloadOutlined className="mr-1" /> CV 2026
               </a>
             </Button>
           </div>

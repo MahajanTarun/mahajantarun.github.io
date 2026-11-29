@@ -6,6 +6,11 @@ export interface ProfileInfo {
   bio: string;
   location: string;
   email: string;
+  phone?: string;
+  linkedin?: string;
+  companyName?: string;
+  companyWebsite?: string;
+  companyLinkedin?: string;
   website: string;
   github: string;
   resumeUrl: string;
@@ -34,6 +39,8 @@ export interface ExperienceEntry {
   summary: string;
   highlights: string[];
   tech: string[];
+  website?: string;
+  linkedin?: string;
 }
 
 export interface SkillGroup {

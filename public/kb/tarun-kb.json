@@ -1,24 +1,29 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "lastUpdated": "2026-11-29",
   "profile": {
     "name": "Tarun Mahajan",
     "handle": "MahajanTarun",
-    "headline": "AI/ML Engineer, Full-Stack Developer & Systems Tinkerer",
+    "headline": "Founder & CTO at Eminent AI Labs | AI/ML Consultant | Data Scientist | Machine Learning Engineer",
     "tagline": "Addicted to challenges, discovering and experiencing new technologies. Always looking for the best way to solve a problem.",
-    "bio": "I am Tarun Mahajan — a builder passionate about machines, computer vision, AI agents, and full-stack software. Half programmer, half hardware hobbyist: from training mobile pose-estimation models and building self-hosted remote desktop tools to crafting deterministic rule-based bots and spatial AI canvases.",
-    "location": "India (Ahmedabad)",
+    "bio": "Founder & CTO at Eminent AI Labs Private Limited and results-driven AI/ML Consultant & Machine Learning Engineer with 6+ years of hands-on experience building and deploying end-to-end ML solutions across Generative AI & RAG, NLP, Computer Vision, Demand Forecasting, Semantic Search, and MLOps on Databricks, Azure, and AWS.",
+    "location": "India (Bengaluru / Ahmedabad)",
     "email": "tarunm201412@gmail.com",
+    "phone": "+91 9601151703",
+    "linkedin": "https://www.linkedin.com/in/tarunmahajan2017",
+    "companyName": "Eminent AI Labs Private Limited",
+    "companyWebsite": "https://www.eminentailabs.com",
+    "companyLinkedin": "https://www.linkedin.com/company/eminent-ai-labs",
     "website": "https://mahajantarun.github.io/",
     "github": "https://github.com/MahajanTarun",
-    "resumeUrl": "/CV_Tarun_Mahajan_Sep19.pdf",
+    "resumeUrl": "/Tarun_Mahajan_CV_2026.pdf",
     "avatarUrl": "https://avatars.githubusercontent.com/u/16756577?v=4",
-    "availability": "Open to interesting engineering challenges, AI/systems collaborations, and tech conversations.",
+    "availability": "Founder & CTO at Eminent AI Labs Private Limited · Open to AI/ML consulting, architecture leadership, and challenging engineering collaborations.",
     "highlights": [
-      "B.E. in Computer Science & Engineering (GTU, 7.8/10 CGPA)",
-      "48+ public GitHub repositories spanning AI/ML, Computer Vision, Systems, Web & Mobile, and Hardware/IoT",
-      "Built PyBot, RDP-Link, PenEcho, Voice-Bot-App, Orbit Habit Tracker, and macOS CUPS drivers",
-      "Hands-on with TensorFlow, PyTorch, OpenCV, React/Angular, Node.js, Python, Java, C++, and Embedded IoT"
+      "Founder & CTO at Eminent AI Labs Private Limited (eminentailabs.com)",
+      "6+ years building production AI/ML across RAG LLMs, NLP, Computer Vision, Forecasting, and Semantic Search",
+      "Deep expertise in Databricks (PySpark, MLflow, Delta Lake), AzureML, AWS, FastAPI, and CI/CD MLOps",
+      "48+ public GitHub repositories including PyBot, RDP-Link, PenEcho, Voice-Bot-App, and Orbit Habit Tracker"
     ]
   },
   "education": [
@@ -37,42 +42,77 @@
   ],
   "experience": [
     {
+      "id": "eminent-ai-labs",
+      "company": "Eminent AI Labs Private Limited",
+      "role": "Founder & CTO",
+      "period": "Present",
+      "location": "India",
+      "summary": "Leading technology vision, AI/ML architecture, and product engineering at Eminent AI Labs Private Limited.",
+      "highlights": [
+        "Spearheading AI/ML strategy, agentic systems, RAG architectures, and scalable production AI solutions.",
+        "Building and delivering end-to-end applied AI products and consulting engagements."
+      ],
+      "tech": ["Generative AI", "Agentic AI", "RAG", "LLMs", "MLOps", "Python", "Cloud Architecture"],
+      "website": "https://www.eminentailabs.com",
+      "linkedin": "https://www.linkedin.com/company/eminent-ai-labs"
+    },
+    {
+      "id": "molecular-connections",
+      "company": "Molecular Connections PVT LTD",
+      "role": "Machine Learning Engineer",
+      "period": "July 2021 – Present",
+      "location": "Bengaluru, India",
+      "summary": "Built and deployed end-to-end RAG LLM apps, demand forecasting, semantic search, custom NER, computer vision, and Databricks MLOps for life sciences.",
+      "highlights": [
+        "Built end-to-end RAG LLM Applications on Databricks for pharmaceutical journals, clinical research papers, and patent repositories (intelligent QnA, summarization, agent-based workflows, automated report generation).",
+        "Developed and deployed Demand Forecasting models on Databricks (PySpark, MLflow, Delta Lake) using ARIMA, Prophet, XGBoost, and LSTM evaluated via RMSE, MAPE, and WAPE.",
+        "Designed Semantic Search Engines on Databricks using transformer embeddings, vector databases, and PySpark indexing pipelines across millions of documents.",
+        "Created custom NER and Span Categorization pipelines (SpaCy & transformers) for drug names, chemical compounds, clinical entities, and regulatory terms, plus domain expert review tools.",
+        "Delivered Computer Vision solutions for Compound Image Analysis, image splitting, figure extraction, and caption mapping in research papers.",
+        "Implemented AI-Generated Text Detection, LLM passive/active sentence conversion tools with rule-based validation, and patent infringement detection & sensitive info masking.",
+        "Managed end-to-end MLOps on Databricks (MLflow tracking/registry, Databricks Jobs & Workflows, CI/CD) and large-scale PDF parsing."
+      ],
+      "tech": ["Databricks", "PySpark", "MLflow", "Delta Lake", "RAG", "LLMs", "SpaCy", "Transformers", "Vector DBs", "ARIMA", "Prophet", "XGBoost", "LSTM", "Computer Vision"]
+    },
+    {
+      "id": "infomize-hubbroker",
+      "company": "Infomize Technologies – HubBroker ApS",
+      "role": "ML Engineer & Team Leader",
+      "period": "Dec 2019 – Jul 2021",
+      "location": "Ahmedabad, India",
+      "summary": "Led ML engineering, document automation (PDF 3.0), PySpark forecasting, MMDetection CV, and Azure/AWS MLDevOps pipelines.",
+      "highlights": [
+        "Developed Digital Document Process Automation (PDF 3.0) for high-accuracy entity and data extraction from multilingual, multi-format PDFs using deep learning and NLP.",
+        "Built demand and supply forecasting pipelines using PySpark on Databricks with large-scale EDA and time-series validation.",
+        "Deployed and managed ML models on Databricks and AzureML; configured end-to-end MLDevOps pipelines (CT/CI/CD) across Azure and AWS using Delta Lake.",
+        "Applied MMDetection (PyTorch: FasterRCNN, RetinaNet, CascadedRCNN) on 30,000+ PDF images and SpaCy for NLP classification and NER.",
+        "Set up production-grade web servers using Nginx, Gunicorn, and Uvicorn with FastAPI and Flask backends.",
+        "Led large-scale annotation efforts (LabelImg, VoTT, SuperAnnotate), mentored junior engineers, and participated in AI recruitment."
+      ],
+      "tech": ["PyTorch", "MMDetection", "SpaCy", "Databricks", "PySpark", "AzureML", "AWS", "FastAPI", "Flask", "Nginx", "Gunicorn", "Uvicorn"]
+    },
+    {
       "id": "geeky-bee-ai",
       "company": "Geeky Bee AI PVT LTD",
       "role": "Software Developer (Machine Learning)",
-      "period": "July 2018 – Sep 2019 (per CV)",
+      "period": "April 2018 – Nov 2019",
       "location": "Ahmedabad, India",
-      "summary": "Built production computer vision, mobile deep learning, and sensor-based human activity classification systems.",
+      "summary": "Built production computer vision, mobile deep learning (TFLite / MobileNet), and sensor-based human activity classification systems.",
       "highlights": [
-        "Developed computer vision-based exercise classification and counting software using Pose Estimation on desktop and mobile devices.",
-        "Built real-time vehicle licence plate detection via smartphone camera: plate localization, image pre-processing, OCR, and symbol recognition.",
-        "Created a Snapchat-like facial landmark detection app using Google's Mobile Vision APIs.",
-        "Trained and optimized multiple object detection & localization models (MobileNet SSD) for fast mobile inference.",
-        "Implemented real-time Human Activity Classification using accelerometer & gyroscope readings converted into IMU units with a 3D volumetric representation."
+        "Built computer vision-based exercise classification and real-time vehicle license plate detection (localization, OCR, symbol recognition).",
+        "Developed mobile object detection using MobileNet SSD and human activity classification using accelerometer/gyroscope sensor data.",
+        "Created Snapchat-like facial landmark detection application using Google Mobile Vision APIs.",
+        "Developed Android application for real-time body pose detection using MobileNet V2-CPM via TensorFlow Lite with audio guidance."
       ],
-      "tech": ["Python", "TensorFlow", "MobileNet SSD", "OpenCV", "Pose Estimation", "OCR", "Google Mobile Vision", "Android"]
-    },
-    {
-      "id": "techno-samarthyam",
-      "company": "Techno Samarthyam",
-      "role": "Software Developer (Machine Learning)",
-      "period": "April 2018 – July 2018",
-      "location": "Ahmedabad, India",
-      "summary": "Developed an Android pose estimation and real-time audio-guided posture correction app.",
-      "highlights": [
-        "Built an Android application for detecting and localizing human body keypoints using Deep Learning Pose Estimation.",
-        "Used TensorFlow APIs to build a MobileNet V2 – CPM model and converted it to TensorFlow Lite for on-device Android inference.",
-        "Implemented real-time body pose correction with an audio guidance system."
-      ],
-      "tech": ["TensorFlow", "TensorFlow Lite", "MobileNet V2 - CPM", "Android", "Deep Learning", "Pose Estimation"]
+      "tech": ["Python", "TensorFlow", "TensorFlow Lite", "MobileNet SSD", "MobileNet V2-CPM", "OpenCV", "OCR", "Google Mobile Vision", "Android"]
     },
     {
       "id": "hupp-technologies",
       "company": "HUPP Technologies",
-      "role": "Jr. JavaScript Developer (IT, Full Stack)",
+      "role": "Jr. JavaScript Developer (Full Stack)",
       "period": "May 2017 – Nov 2017",
       "location": "Ahmedabad, India",
-      "summary": "Built full-stack web and hybrid mobile applications for global clients.",
+      "summary": "Built full-stack web and hybrid mobile applications for international clients.",
       "highlights": [
         "Developed web and mobile applications using JavaScript, Angular 4, Node.js, Ionic, and Firebase for clients across the globe."
       ],
@@ -81,35 +121,64 @@
   ],
   "skills": [
     {
-      "id": "ai-ml-cv",
-      "category": "Machine Learning, Deep Learning & Computer Vision",
-      "proficiency": 85,
-      "items": ["TensorFlow", "TensorFlow Lite", "PyTorch", "Keras", "OpenCV", "MediaPipe", "Scikit-learn", "NLTK", "NumPy", "Matplotlib", "Pose Estimation", "Object Detection (MobileNet SSD)", "OCR", "FACENET"],
-      "description": "Strong background in real-time computer vision, mobile deep learning optimization, and AI agent/bot architectures."
+      "id": "genai-llms",
+      "category": "Generative AI, LLMs & Agentic Systems",
+      "proficiency": 95,
+      "items": ["RAG Applications", "Agentic AI Systems", "LLM Fine-tuning", "Prompt Engineering", "Chatbots & QnA Systems", "Summarization", "Document Generation", "LLM Evaluation", "Rule-based Bots (PyBot)"],
+      "description": "Production RAG pipelines, multi-agent workflows, evaluation, and deterministic rule-based assistants."
     },
     {
-      "id": "web-fullstack",
-      "category": "Full-Stack Web & Mobile Development",
-      "proficiency": 85,
-      "items": ["TypeScript", "JavaScript", "React", "Angular (JS / 2 / 4)", "Node.js", "Ionic", "React Native", "Android", "Firebase", "AWS", "Tailwind CSS", "shadcn/ui", "Ant Design"],
-      "description": "End-to-end web, PWA, and cross-platform mobile application development."
+      "id": "ml-ai",
+      "category": "Machine Learning & Forecasting",
+      "proficiency": 92,
+      "items": ["Scikit-Learn", "TensorFlow", "PyTorch", "Keras", "ARIMA", "Prophet", "LSTM", "XGBoost", "LightGBM", "Time-Series Analysis", "Backtesting", "Feature Engineering"],
+      "description": "Classical ML, deep learning, and large-scale demand & supply forecasting."
     },
     {
-      "id": "languages",
-      "category": "Programming Languages",
-      "proficiency": 85,
-      "items": ["Python", "JavaScript", "TypeScript", "Java", "C++"],
-      "description": "Polyglot engineer choosing the best language and framework for each problem."
+      "id": "nlp-cv",
+      "category": "NLP & Computer Vision",
+      "proficiency": 90,
+      "items": ["SpaCy", "NLTK", "Transformers", "NER & Span Categorization", "Semantic Search", "Vector Databases", "OpenCV", "MMDetection (FasterRCNN, RetinaNet, CascadedRCNN)", "MediaPipe", "OCR", "Pose Estimation"],
+      "description": "Scientific & pharmaceutical NER, semantic search, document layout detection, and real-time mobile CV."
     },
     {
-      "id": "systems-iot",
-      "category": "Systems, Hardware & IoT",
-      "proficiency": 75,
-      "items": ["Arduino", "NodeMCU-ESP8266", "Raspberry Pi", "RepRap & Marlin", "Autodesk Fusion 360", "CUPS Drivers (macOS)", "Self-hosted Remote Desktop / Relays"],
-      "description": "Hardware tinkerer and systems builder — from 3D printers and robotic arms to macOS printer drivers and cross-platform RDP tools."
+      "id": "databricks-mlops",
+      "category": "Databricks, Big Data & Cloud MLOps",
+      "proficiency": 90,
+      "items": ["Databricks", "PySpark", "MLflow", "Delta Lake", "AzureML", "Azure", "AWS", "CI/CD (CT/CD)", "ZenML", "Docker", "Model Serving"],
+      "description": "End-to-end MLOps, distributed batch ingestion across millions of documents, and cloud deployments."
+    },
+    {
+      "id": "web-backend-mobile",
+      "category": "Languages, Web, Backend & Edge/Mobile",
+      "proficiency": 88,
+      "items": ["Python", "SQL", "JavaScript", "TypeScript", "Java", "C++", "FastAPI", "Flask", "Node.js", "React", "Angular (JS/2/4)", "Nginx", "Gunicorn", "Uvicorn", "Android", "TensorFlow Lite", "Ionic", "React Native"],
+      "description": "Production AI APIs, full-stack web apps, and on-device mobile AI."
+    },
+    {
+      "id": "data-hardware",
+      "category": "Data Annotation, Systems & Hardware/IoT",
+      "proficiency": 80,
+      "items": ["LabelImg", "VoTT", "SuperAnnotate", "Arduino", "NodeMCU-ESP8266", "Raspberry Pi", "RepRap & Marlin", "Autodesk Fusion 360", "macOS CUPS Drivers", "Self-hosted RDP Relays"],
+      "description": "Large-scale dataset curation, systems tooling, and DIY robotics/IoT."
     }
   ],
   "projects": [
+    {
+      "id": "eminent-ai-labs-venture",
+      "name": "Eminent AI Labs Private Limited",
+      "year": "Present",
+      "category": "AI & Agents",
+      "featured": true,
+      "summary": "AI startup founded by Tarun Mahajan (Founder & CTO), focused on applied AI, RAG systems, agentic workflows, and scalable ML products.",
+      "details": [
+        "Website: https://www.eminentailabs.com",
+        "LinkedIn: https://www.linkedin.com/company/eminent-ai-labs"
+      ],
+      "tech": ["Generative AI", "RAG", "Agentic AI", "MLOps", "Enterprise AI"],
+      "demoUrl": "https://www.eminentailabs.com",
+      "aliases": ["eminent", "eminent ai", "eminent ai labs", "startup", "company"]
+    },
     {
       "id": "pybot",
       "name": "PyBot",
@@ -119,8 +188,7 @@
       "summary": "A chatbot written in pure Python by a swarm of agents — no weights, no training, just rules, understanding modules, memory, and an arbiter.",
       "details": [
         "Inspired this very profile website's zero-LLM chat engine!",
-        "Uses a multi-phase turn pipeline: observe (memory), respond (candidate modules), and arbiter (candidate selection).",
-        "Demonstrates how far structured knowledge bases, text normalization, and rule-based modules can go without neural weights."
+        "Uses a multi-phase turn pipeline: observe (memory), respond (candidate modules), and arbiter (candidate selection)."
       ],
       "tech": ["Python", "Rule Engine", "Knowledge Base", "Multi-Agent Swarm"],
       "repoUrl": "https://github.com/MahajanTarun/pybot",
@@ -246,7 +314,7 @@
       "featured": false,
       "summary": "Home automation system using Arduino, NodeMCU-ESP8266, and Raspberry Pi 2 with touch, voice/audio commands, and a real-time mobile analytics app.",
       "details": [
-        "Connected physical home electrical boards and appliances to a computer and mobile app."
+        "Connected physical home electrical boards and appliances to a computer and mobile dashboard."
       ],
       "tech": ["Arduino", "NodeMCU-ESP8266", "Raspberry Pi 2", "IoT", "Mobile App"],
       "aliases": ["smart house", "iot", "home automation", "esp8266", "arduino"]
@@ -284,7 +352,7 @@
       "id": "coursera-dl",
       "title": "Deep Learning Specialization",
       "issuer": "Coursera (deeplearning.ai) — Andrew Ng",
-      "period": "Feb 2018 – July 2019"
+      "period": "Feb 2018 – Jul 2019"
     },
     {
       "id": "stanford-ml",
@@ -294,15 +362,15 @@
     },
     {
       "id": "topper-java",
-      "title": "TOPPER of TOPs in Java Technologies",
-      "issuer": "TOPs Inc.",
+      "title": "Top Performer in JAVA Technologies",
+      "issuer": "TOPS Inc.",
       "period": "2016–2018"
     },
     {
       "id": "codevita",
       "title": "TCS CodeVita Participant",
       "issuer": "Tata Consultancy Services",
-      "period": "Team of 3"
+      "period": "Three-member team"
     }
   ],
   "customQA": [
@@ -321,6 +389,19 @@
       "followUps": ["Tell me about PyBot", "Show recent 2026 projects", "Who is Tarun?"]
     },
     {
+      "id": "eminent-ai-labs-qa",
+      "topic": "company",
+      "questions": [
+        "what is eminent ai labs",
+        "tell me about eminent ai labs",
+        "is tarun a founder",
+        "is tarun cto"
+      ],
+      "keywords": ["eminent", "eminent ai labs", "founder", "cto", "startup", "company"],
+      "answer": "Tarun Mahajan is the **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com | LinkedIn: https://www.linkedin.com/company/eminent-ai-labs), where he leads AI/ML architecture, RAG & agentic AI systems, and scalable applied AI solutions.",
+      "followUps": ["Show work experience", "How can I contact Tarun?", "Show featured projects"]
+    },
+    {
       "id": "why-hire-tarun",
       "topic": "hiring",
       "questions": [
@@ -329,8 +410,8 @@
         "what is tarun good at",
         "strengths"
       ],
-      "keywords": ["hire", "strength", "unique", "why tarun", "good at", "freelance", "collaborate"],
-      "answer": "Tarun combines deep-tech AI/Computer Vision experience (TensorFlow Lite on mobile, Pose Estimation, OCR, Voice & Agentic AI) with practical Full-Stack & Systems engineering (React/TypeScript, Node.js, cross-platform RDP networking, macOS CUPS drivers, and even 3D-printed robotics). He loves tackling hard, unfamiliar problems and shipping end-to-end solutions.",
+      "keywords": ["hire", "strength", "unique", "why tarun", "good at", "freelance", "collaborate", "consult", "consultant"],
+      "answer": "Tarun is a Founder & CTO and 6+ year AI/ML Engineer who delivers end-to-end production AI: RAG & Agentic LLM apps on Databricks, large-scale PySpark demand forecasting, Semantic Search, custom SpaCy/Transformer NER, PyTorch/MMDetection Computer Vision, and full CI/CD MLOps on Azure & AWS — plus full-stack systems engineering (FastAPI, React, RDP-Link, macOS drivers, and hardware/IoT).",
       "followUps": ["Show work experience", "Show featured projects", "How to contact Tarun?"]
     },
     {
@@ -343,25 +424,25 @@
         "outside work"
       ],
       "keywords": ["hobby", "hobbies", "diy", "tinker", "free time", "interests", "maker"],
-      "answer": "Tarun describes himself as 'half programmer, half hobbyist.' Outside of software, he loves building machines — from 3D printers (RepRap/Marlin) and Fusion 360 robotic arms to Arduino/ESP8266 smart home IoT setups and line-following robots.",
-      "followUps": ["Tell me about 3D Printer & Robotic Arm", "Tell me about Smart House IoT"]
+      "answer": "Tarun describes himself as 'half programmer, half hobbyist.' Outside of production AI/ML, he loves building machines and systems tools — from 3D printers (RepRap/Marlin) and Fusion 360 robotic arms to Arduino/ESP8266 smart home IoT, macOS CUPS printer drivers, and self-hosted remote desktop software.",
+      "followUps": ["Tell me about 3D Printer & Robotic Arm", "Tell me about RDP-Link"]
     }
   ],
   "synonyms": {
-    "experience": ["work", "job", "jobs", "career", "company", "companies", "employment", "intern", "internship", "resume", "cv", "worked"],
+    "experience": ["work", "job", "jobs", "career", "company", "companies", "employment", "intern", "internship", "resume", "cv", "worked", "molecular", "infomize", "hubbroker", "eminent"],
     "projects": ["project", "built", "build", "portfolio", "repos", "repositories", "github", "apps", "created", "made"],
-    "skills": ["skill", "tech", "stack", "technologies", "languages", "frameworks", "tools", "know", "expertise"],
+    "skills": ["skill", "tech", "stack", "technologies", "languages", "frameworks", "tools", "know", "expertise", "databricks", "rag", "llm"],
     "education": ["study", "studied", "college", "university", "degree", "gtu", "cgpa", "school", "graduated"],
-    "contact": ["email", "mail", "reach", "hire", "connect", "message", "linkedin", "website"],
+    "contact": ["email", "mail", "reach", "hire", "connect", "message", "linkedin", "website", "phone", "call", "number"],
     "bio": ["who", "about", "tarun", "intro", "introduction", "yourself", "summary", "profile"],
     "certifications": ["cert", "certs", "certificate", "certificates", "coursera", "stanford", "award", "awards", "andrew ng"]
   },
   "suggestedPrompts": [
     "Who is Tarun Mahajan?",
-    "Show me his 2025–2026 projects",
+    "Tell me about Eminent AI Labs",
     "What is his work experience?",
+    "Show me his 2025–2026 projects",
     "What tech stack & skills does he have?",
-    "How does this no-LLM bot work?",
     "How can I contact Tarun?"
   ]
 }
