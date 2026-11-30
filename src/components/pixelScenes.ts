@@ -217,7 +217,9 @@ export const SCENE_ORDER = Object.keys(SCENE_META) as PixelScene[];
 
 interface SceneContext {
   cols: number;
+  rows?: number;
   FLOOR: number;
+  cx?: number;
   time: number;
   move: boolean;
   dark: boolean;
@@ -229,6 +231,7 @@ interface SceneContext {
 
 export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
   const { cols, FLOOR, time, move, dark, ink, accent, put } = ctx;
+  const rows = ctx.rows ?? Math.round(FLOOR + 18);
   const skyDot = dark ? "rgba(148,163,184,0.32)" : "rgba(100,116,139,0.24)";
   const hillFar = dark ? "rgba(30,41,59,0.72)" : "rgba(148,163,184,0.34)";
   const hillNear = dark ? "rgba(15,23,42,0.88)" : "rgba(100,116,139,0.26)";
@@ -239,14 +242,19 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
   const gold = "#fbbf24";
   const green = "#16a34a";
 
-  // Central open stage between character (left) and chat clouds (right)
-  const cx = cols < 110 ? Math.floor(cols * 0.62) : Math.floor(cols * 0.43);
+  // Central monument positioning — centered horizontally on screen
+  const cx = ctx.cx ?? Math.floor(cols / 2);
 
-  // Horizon floor & ground texture
+  // Horizon floor & ground texture extending across full width & down to bottom
   for (let x = 0; x < cols; x++) {
-    put(x, FLOOR + 1, dark ? "rgba(148,163,184,0.35)" : "rgba(71,85,105,0.3)");
-    if (x % 3 === 0) put(x, FLOOR + 3, skyDot);
-    if (x % 7 === 0) put(x, FLOOR + 6, skyDot);
+    put(x, FLOOR + 1, dark ? "rgba(148,163,184,0.40)" : "rgba(71,85,105,0.35)");
+    put(x, FLOOR + 2, dark ? "rgba(148,163,184,0.22)" : "rgba(71,85,105,0.20)");
+  }
+  for (let y = FLOOR + 3; y < rows; y += 3) {
+    const step = ((y - FLOOR) % 6 === 0) ? 3 : 5;
+    for (let x = (y % 2 === 0 ? 0 : 2); x < cols; x += step) {
+      put(x, y, skyDot);
+    }
   }
 
   const drawStars = (count = 22) => {
@@ -270,21 +278,23 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
   const drawMoonOrSun = (ox: number, oy: number, isSun = false) => {
     const core = isSun ? "#fb923c" : dark ? "#fde047" : "#f59e0b";
     const halo = isSun ? "rgba(251,146,60,0.24)" : "rgba(253,224,71,0.2)";
+    const targetY = oy < FLOOR - 24 ? oy : Math.max(6, FLOOR - 36);
     for (let dy = -4; dy <= 4; dy++) {
       for (let dx = -4; dx <= 4; dx++) {
         const d2 = dx * dx + dy * dy;
-        if (d2 <= 7) put(ox + dx, oy + dy, core);
-        else if (d2 <= 16) put(ox + dx, oy + dy, halo);
+        if (d2 <= 7) put(ox + dx, targetY + dy, core);
+        else if (d2 <= 16) put(ox + dx, targetY + dy, halo);
       }
     }
   };
 
   const drawClouds = () => {
     const drift = move ? Math.floor(time * 1.3) % cols : 0;
+    const baseCloudY = Math.max(8, FLOOR - 38);
     [
-      [cx - 26, 14],
-      [cx + 10, 10],
-      [cx + 34, 16],
+      [cx - 26, baseCloudY + 2],
+      [cx + 10, baseCloudY - 2],
+      [cx + 34, baseCloudY + 4],
     ].forEach(([cx0, cy0]) => {
       const x0 = (cx0 + drift + cols) % cols;
       for (let i = 0; i < 11; i++) put((x0 + i) % cols, cy0, skyDot);
@@ -296,10 +306,11 @@ export function drawGlobalScene(scene: PixelScene, ctx: SceneContext): void {
   const drawBirds = () => {
     const bx0 = move ? Math.floor(time * 3.2) % cols : cx;
     const flap = move && Math.floor(time * 4) % 2 === 0 ? -1 : 1;
+    const birdY = Math.max(10, FLOOR - 34);
     [
-      [bx0, 17],
-      [(bx0 + 7) % cols, 20],
-      [(bx0 + 13) % cols, 16],
+      [bx0, birdY],
+      [(bx0 + 7) % cols, birdY + 3],
+      [(bx0 + 13) % cols, birdY - 1],
     ].forEach(([bx, by]) => {
       put(bx, by, ink);
       put((bx + 1) % cols, by + flap, ink);

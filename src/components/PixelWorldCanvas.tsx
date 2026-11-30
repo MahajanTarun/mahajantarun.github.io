@@ -265,12 +265,22 @@ export function PixelWorldCanvas({
     const handleResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const dpr = w < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
-      rows = w < 768 ? 88 : 92;
-      cell = canvas.height / rows;
-      cols = Math.max(80, Math.ceil(canvas.width / cell));
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+
+      // Dynamically auto-adaptive scaling across all viewports
+      const isMobile = w < 768;
+      const idealCellCss = Math.min(w / (isMobile ? 74 : 110), h / (isMobile ? 70 : 66));
+      const cellCss = isMobile
+        ? Math.max(4.2, Math.min(idealCellCss, 7.2))
+        : Math.max(5.8, Math.min(idealCellCss, 9.6));
+
+      cell = cellCss * dpr;
+      cols = Math.floor(canvas.width / cell);
+      rows = Math.floor(canvas.height / cell);
       lastPicture = "";
     };
 
@@ -369,12 +379,26 @@ export function PixelWorldCanvas({
         }
       }
 
-      const isNarrow = cols < 110;
-      const CX = isNarrow ? Math.floor(cols * 0.22) : Math.floor(cols * 0.14);
-      const FLOOR = rows - 12;
+      // Centering to the whole screen:
+      // Horizontal center: cx = center column of the canvas
+      const cx = Math.floor(cols / 2);
+
+      // Vertical center:
+      // Active visual height of monument & character is ~36-40 rows.
+      // Setting FLOOR = rows / 2 + 18 centers the visual midpoint (FLOOR - 18) at rows / 2.
+      const FLOOR = Math.round(rows / 2 + 18);
       const HEAD_TOP = FLOOR + 1 - LEGS.length - BODY.length - HEAD.length;
       const BODY_TOP = HEAD_TOP + HEAD.length;
       const LEGS_TOP = BODY_TOP + BODY.length;
+
+      // Character positioning:
+      // On wide screens (desktop/tablet), position character to the left of the centered monument.
+      // On mobile portrait, position character comfortably so cup fits on the left and monument on the right.
+      const isNarrow = cols < 95;
+      const CX = isNarrow
+        ? Math.max(21, Math.floor(cx - 16))
+        : Math.max(24, Math.min(cx - 32, Math.floor(cols * 0.20)));
+
       const HEAD_LEFT = CX - 11;
       const BODY_LEFT = CX - 13;
       const SHOULDER: [number, number] = [CX + 10, BODY_TOP + 3];
@@ -421,10 +445,12 @@ export function PixelWorldCanvas({
         rArr.forEach((letters, i) => row(CX - Math.floor(letters.length / 2), top + i + shift, letters));
       };
 
-      // 1. Live Dynamic Global Landscapes & Monuments
+      // 1. Live Dynamic Global Landscapes & Monuments (Centered)
       drawGlobalScene(curScene, {
         cols,
+        rows,
         FLOOR,
+        cx,
         time,
         move,
         dark,
@@ -434,11 +460,23 @@ export function PixelWorldCanvas({
         row,
       });
 
-      // 2. Status word above character
+      // 2. Status word below person animator in the bottom space
       const word = greeting ? "HELLO" : STATE_WORDS[curState];
       const wordCols = word.length * 4 - 1;
       const wordLeft = Math.max(2, CX - Math.floor(wordCols / 2));
-      const wordTop = Math.max(10, HEAD_TOP - 9);
+      const wordTop = Math.min(rows - 7, FLOOR + 4);
+
+      // Subtle backing in bottom space for high contrast & crisp readability
+      for (let dy = -1; dy <= 5; dy++) {
+        for (let dx = -2; dx <= wordCols + 1; dx++) {
+          put(
+            wordLeft + dx,
+            wordTop + dy,
+            dark ? "rgba(15, 23, 42, 0.60)" : "rgba(255, 255, 255, 0.70)"
+          );
+        }
+      }
+
       [...word].forEach((letter, index) => {
         const glyph = FONT[letter] || FONT[" "];
         [...glyph].forEach((bit, i) => {
@@ -582,7 +620,7 @@ export function PixelWorldCanvas({
         stamp(hand[0], hand[1], 1, "s");
       }
 
-      // 5. Topic-reactive prop
+      // 5. Topic-reactive prop (positioned on left side of the person animator)
       const propKey =
         topicRef.current === "projects" || topicRef.current === "experience"
           ? "laptop"
@@ -592,7 +630,8 @@ export function PixelWorldCanvas({
       const prop = PROPS[propKey];
       const propActive = move && prop.busy.includes(curState);
       const propRows = prop.frames[propActive ? Math.floor(time * 2.5) % prop.frames.length : 0];
-      const propX = CX + 16;
+      const propWidth = propRows[0].length;
+      const propX = Math.max(1, CX - 12 - propWidth);
       propRows.forEach((letters, y) => {
         [...letters].forEach((letter, x) => {
           if (letter !== ".") {
