@@ -17,7 +17,17 @@ import {
   Tag,
   theme as antTheme,
 } from "antd";
-import { Moon, Sparkles, Sun, Terminal, User } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  MessageSquare,
+  Minimize2,
+  Moon,
+  Sparkles,
+  Sun,
+  Terminal,
+  User,
+} from "lucide-react";
 const OwnerKbStudio = lazy(() =>
   import("@/components/OwnerKbStudio").then((m) => ({ default: m.OwnerKbStudio }))
 );
@@ -85,6 +95,10 @@ export function App() {
   const [autoScene, setAutoScene] = useState<boolean>(true);
   const [showTrace, setShowTrace] = useState<boolean>(false);
   const [studioOpen, setStudioOpen] = useState<boolean>(() => window.location.hash === "#admin");
+  // Collapsed by default on mobile, open by default on desktop
+  const [chatExpanded, setChatExpanded] = useState<boolean>(() => {
+    return typeof window !== "undefined" ? window.innerWidth >= 1024 : false;
+  });
 
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
@@ -158,6 +172,9 @@ export function App() {
   const handleSend = (overrideText?: string) => {
     const query = (overrideText ?? input).trim();
     if (!query || !kb) return;
+
+    // Ensure chat is expanded so user sees the response
+    setChatExpanded(true);
 
     if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
     if (speakTimerRef.current) window.clearTimeout(speakTimerRef.current);
@@ -371,119 +388,416 @@ export function App() {
               </div>
             </div>
 
-            {/* Right-aligned Floating Cloud Conversation + Input */}
-            <main className="flex-1 min-h-0 flex flex-col justify-end lg:ml-auto lg:w-[46%] xl:w-[44%] w-full pt-3">
-              {/* Scrollable Cloud Messages */}
-              <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 pointer-events-auto pb-3">
-                <div className="mt-auto" />
-                {messages.map((msg, idx) => {
-                  const isUser = msg.role === "user";
-                  const isLatestBot = !isUser && idx === messages.length - 1;
+            {/* Mobile Collapsed Bar (when collapsed on mobile) */}
+            <div className="lg:hidden pointer-events-auto w-full max-w-lg mx-auto flex flex-col gap-2 pb-1">
+              {!chatExpanded && (
+                <>
+                  {/* Scene quick indicator pill */}
+                  <div className="flex items-center justify-between px-1">
+                    <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-card/75 backdrop-blur-md border text-muted-foreground">
+                      Scene: {SCENE_META[scene].label}
+                    </span>
+                    <span className="text-[10px] text-muted-foreground/80">
+                      Tap chat to expand
+                    </span>
+                  </div>
 
-                  return (
-                    <div
-                      key={msg.id}
-                      className={`flex gap-2 ${isUser ? "justify-end" : "justify-start"}`}
-                    >
-                      <div
-                        className={`flex flex-col max-w-[92%] md:max-w-[84%] ${
-                          isUser ? "items-end" : "items-start"
-                        }`}
+                  {/* Quick Prompts Carousel */}
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5">
+                    {DEFAULT_KB.suggestedPrompts.slice(0, 6).map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => {
+                          setChatExpanded(true);
+                          handleSend(prompt);
+                        }}
+                        className="shrink-0 flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-card/85 backdrop-blur-md border border-border/80 shadow-xs hover:bg-card active:scale-95 transition-all text-foreground"
                       >
-                        {/* Floating Speech Cloud */}
+                        <Sparkles className="size-3 text-amber-500 shrink-0" />
+                        <span className="whitespace-nowrap font-medium">{prompt}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Collapsed Chat Floating Pill Bar */}
+                  <div
+                    onClick={() => setChatExpanded(true)}
+                    className="cursor-pointer group rounded-full border border-border/80 bg-card/90 backdrop-blur-md p-1.5 pl-3 pr-2 flex items-center justify-between gap-2.5 shadow-xl hover:bg-card active:scale-[0.99] transition-all"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="relative shrink-0">
+                        <Avatar className="size-8 border border-border/80">
+                          <AvatarImage src={kb.profile.avatarUrl} alt={kb.profile.name} />
+                          <AvatarFallback>TM</AvatarFallback>
+                        </Avatar>
+                        <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-background" />
+                      </div>
+                      <div className="min-w-0 pr-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-bold truncate">{kb.profile.name}'s PyBot</span>
+                          <Tag color="green" className="m-0 text-[8px] leading-3 px-1 rounded-full">
+                            Zero-LLM
+                          </Tag>
+                        </div>
+                        <p className="text-[11px] text-muted-foreground truncate">
+                          {messages.length > 1
+                            ? messages[messages.length - 1].text.slice(0, 42) + "..."
+                            : "Tap to ask about projects, experience & AI"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Button
+                      size="sm"
+                      className="h-8 px-3 rounded-full shrink-0 text-xs gap-1 shadow-sm font-medium"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setChatExpanded(true);
+                      }}
+                    >
+                      <MessageSquare className="size-3.5" />
+                      <span>Chat</span>
+                      <ChevronUp className="size-3.5" />
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* Mobile Expanded Bottom Sheet (when expanded on mobile) */}
+            {chatExpanded && (
+              <div className="lg:hidden fixed inset-0 z-30 pointer-events-auto flex flex-col justify-end">
+                {/* Backdrop click to minimize */}
+                <div
+                  className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
+                  onClick={() => setChatExpanded(false)}
+                  title="Tap to minimize chat and view background"
+                />
+
+                {/* Bottom Sheet Drawer */}
+                <div className="relative z-10 w-full h-[84vh] max-h-[88vh] rounded-t-3xl border-t border-x border-border/80 bg-background/95 backdrop-blur-2xl shadow-2xl flex flex-col p-3 pb-safe transition-transform duration-300 ease-out">
+                  {/* Drawer Header */}
+                  <div className="flex flex-col gap-1 pb-2 border-b shrink-0">
+                    <div
+                      className="w-12 h-1 rounded-full bg-muted-foreground/30 mx-auto cursor-pointer mb-1"
+                      onClick={() => setChatExpanded(false)}
+                      title="Minimize to view background"
+                    />
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Avatar className="size-7 border">
+                          <AvatarImage src={kb.profile.avatarUrl} alt={kb.profile.name} />
+                          <AvatarFallback>TM</AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs font-bold">{kb.profile.name}</span>
+                            <Tag color="green" className="m-0 text-[8px] leading-3 px-1 rounded-full">
+                              PyBot
+                            </Tag>
+                          </div>
+                          <p className="text-[10px] text-muted-foreground">Zero-LLM Local Engine</p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={handleReset}
+                          className="h-7 px-2 text-xs rounded-full text-muted-foreground hover:text-foreground"
+                        >
+                          <ClearOutlined className="mr-1" /> Reset
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => setChatExpanded(false)}
+                          className="h-7 px-2.5 text-xs rounded-full gap-1 font-medium shadow-xs"
+                          title="Minimize chat to view background"
+                        >
+                          <ChevronDown className="size-3.5" />
+                          <span>Minimize</span>
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Scrollable Messages */}
+                  <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 pointer-events-auto py-3">
+                    <div className="mt-auto" />
+                    {messages.map((msg, idx) => {
+                      const isUser = msg.role === "user";
+                      const isLatestBot = !isUser && idx === messages.length - 1;
+
+                      return (
                         <div
-                          className={`rounded-3xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line backdrop-blur-md shadow-sm border ${
-                            isUser
-                              ? "bg-primary/90 text-primary-foreground border-primary/20 rounded-br-md"
-                              : "bg-card/80 text-foreground border-border/70 rounded-bl-md"
+                          key={msg.id}
+                          className={`flex gap-2 ${isUser ? "justify-end" : "justify-start"}`}
+                        >
+                          <div
+                            className={`flex flex-col max-w-[92%] md:max-w-[84%] ${
+                              isUser ? "items-end" : "items-start"
+                            }`}
+                          >
+                            <div
+                              className={`rounded-3xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line backdrop-blur-md shadow-sm border ${
+                                isUser
+                                  ? "bg-primary/90 text-primary-foreground border-primary/20 rounded-br-md"
+                                  : "bg-card/80 text-foreground border-border/70 rounded-bl-md"
+                              }`}
+                            >
+                              {isUser ? msg.text : renderFormattedText(msg.text)}
+                            </div>
+
+                            {!isUser && msg.turn?.cards && msg.turn.cards.length > 0 && (
+                              <div className="w-full rounded-2xl bg-card/80 backdrop-blur-md p-2 mt-2 border border-border/60 shadow-sm">
+                                <RichBotCards
+                                  cards={msg.turn.cards}
+                                  onQuickAsk={(p) => handleSend(p)}
+                                />
+                              </div>
+                            )}
+
+                            {!isUser && showTrace && msg.turn && msg.turn.module !== "welcome" && (
+                              <div className="flex flex-wrap items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-full bg-card/70 backdrop-blur-sm border text-[10px] text-muted-foreground">
+                                <span className="font-mono">module: {msg.turn.module}</span>
+                                <span>·</span>
+                                <span className="font-mono">score: {msg.turn.score.toFixed(2)}</span>
+                              </div>
+                            )}
+
+                            {isLatestBot && msg.turn?.followUps && msg.turn.followUps.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5 mt-2">
+                                {msg.turn.followUps.map((prompt) => (
+                                  <Button
+                                    key={prompt}
+                                    variant="secondary"
+                                    size="sm"
+                                    className="h-7 px-3 text-xs rounded-full bg-card/80 backdrop-blur-md border hover:bg-accent shadow-sm"
+                                    onClick={() => handleSend(prompt)}
+                                  >
+                                    <Sparkles className="size-3 mr-1 text-amber-500" />
+                                    {prompt}
+                                  </Button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          {isUser && (
+                            <div className="size-7 mt-1 shrink-0 rounded-full bg-card/80 backdrop-blur-md border flex items-center justify-center text-foreground">
+                              <User className="size-3.5" />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                    <div ref={bottomRef} />
+                  </div>
+
+                  {/* Input Form */}
+                  <form
+                    className="pointer-events-auto rounded-full border bg-card/85 backdrop-blur-md p-1.5 pl-4 flex items-center gap-2 shadow-lg shrink-0"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      handleSend();
+                    }}
+                  >
+                    <Input
+                      value={input}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setInput(val);
+                        if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+                        if (val.trim().length > 0) {
+                          setBotState("listening");
+                          typingTimerRef.current = window.setTimeout(() => {
+                            setBotState((cur) => (cur === "listening" ? "idle" : cur));
+                          }, 1500);
+                        } else {
+                          setBotState("idle");
+                        }
+                      }}
+                      placeholder="Ask Tarun about Eminent AI, projects, skills..."
+                      className="flex-1 border-0 bg-transparent shadow-none focus-visible:ring-0 h-9 px-0 text-sm"
+                    />
+                    <Button
+                      type="submit"
+                      size="sm"
+                      disabled={!input.trim()}
+                      className="h-9 px-4 rounded-full"
+                    >
+                      <SendOutlined className="mr-1.5" />
+                      Ask
+                    </Button>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* Desktop View (lg: screens) */}
+            {chatExpanded ? (
+              <main className="hidden lg:flex flex-1 min-h-0 flex-col justify-end ml-auto w-[46%] xl:w-[44%] pt-3">
+                {/* Desktop Chat Header Controls */}
+                <div className="flex items-center justify-between pb-1.5 px-2 pointer-events-auto">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[11px] text-muted-foreground font-mono">
+                      PyBot Rule Engine (100% Local)
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleReset}
+                      className="h-6 px-2 text-[11px] rounded-full text-muted-foreground hover:text-foreground"
+                    >
+                      <ClearOutlined className="mr-1" /> Reset
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setChatExpanded(false)}
+                      className="h-6 px-2 text-[11px] rounded-full text-muted-foreground hover:text-foreground gap-1"
+                      title="Collapse chat to view full landscape"
+                    >
+                      <Minimize2 className="size-3" />
+                      <span>Hide Chat</span>
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Scrollable Cloud Messages */}
+                <div className="flex-1 overflow-y-auto pr-1 flex flex-col gap-3 pointer-events-auto pb-3">
+                  <div className="mt-auto" />
+                  {messages.map((msg, idx) => {
+                    const isUser = msg.role === "user";
+                    const isLatestBot = !isUser && idx === messages.length - 1;
+
+                    return (
+                      <div
+                        key={msg.id}
+                        className={`flex gap-2 ${isUser ? "justify-end" : "justify-start"}`}
+                      >
+                        <div
+                          className={`flex flex-col max-w-[92%] md:max-w-[84%] ${
+                            isUser ? "items-end" : "items-start"
                           }`}
                         >
-                          {isUser ? msg.text : renderFormattedText(msg.text)}
+                          {/* Floating Speech Cloud */}
+                          <div
+                            className={`rounded-3xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line backdrop-blur-md shadow-sm border ${
+                              isUser
+                                ? "bg-primary/90 text-primary-foreground border-primary/20 rounded-br-md"
+                                : "bg-card/80 text-foreground border-border/70 rounded-bl-md"
+                            }`}
+                          >
+                            {isUser ? msg.text : renderFormattedText(msg.text)}
+                          </div>
+
+                          {!isUser && msg.turn?.cards && msg.turn.cards.length > 0 && (
+                            <div className="w-full rounded-2xl bg-card/80 backdrop-blur-md p-2 mt-2 border border-border/60 shadow-sm">
+                              <RichBotCards
+                                cards={msg.turn.cards}
+                                onQuickAsk={(p) => handleSend(p)}
+                              />
+                            </div>
+                          )}
+
+                          {!isUser && showTrace && msg.turn && msg.turn.module !== "welcome" && (
+                            <div className="flex flex-wrap items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-full bg-card/70 backdrop-blur-sm border text-[10px] text-muted-foreground">
+                              <span className="font-mono">module: {msg.turn.module}</span>
+                              <span>·</span>
+                              <span className="font-mono">score: {msg.turn.score.toFixed(2)}</span>
+                            </div>
+                          )}
+
+                          {isLatestBot && msg.turn?.followUps && msg.turn.followUps.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 mt-2">
+                              {msg.turn.followUps.map((prompt) => (
+                                <Button
+                                  key={prompt}
+                                  variant="secondary"
+                                  size="sm"
+                                  className="h-7 px-3 text-xs rounded-full bg-card/80 backdrop-blur-md border hover:bg-accent shadow-sm"
+                                  onClick={() => handleSend(prompt)}
+                                >
+                                  <Sparkles className="size-3 mr-1 text-amber-500" />
+                                  {prompt}
+                                </Button>
+                              ))}
+                            </div>
+                          )}
                         </div>
 
-                        {!isUser && msg.turn?.cards && msg.turn.cards.length > 0 && (
-                          <div className="w-full rounded-2xl bg-card/80 backdrop-blur-md p-2 mt-2 border border-border/60 shadow-sm">
-                            <RichBotCards
-                              cards={msg.turn.cards}
-                              onQuickAsk={(p) => handleSend(p)}
-                            />
-                          </div>
-                        )}
-
-                        {!isUser && showTrace && msg.turn && msg.turn.module !== "welcome" && (
-                          <div className="flex flex-wrap items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-full bg-card/70 backdrop-blur-sm border text-[10px] text-muted-foreground">
-                            <span className="font-mono">module: {msg.turn.module}</span>
-                            <span>·</span>
-                            <span className="font-mono">score: {msg.turn.score.toFixed(2)}</span>
-                          </div>
-                        )}
-
-                        {isLatestBot && msg.turn?.followUps && msg.turn.followUps.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 mt-2">
-                            {msg.turn.followUps.map((prompt) => (
-                              <Button
-                                key={prompt}
-                                variant="secondary"
-                                size="sm"
-                                className="h-7 px-3 text-xs rounded-full bg-card/80 backdrop-blur-md border hover:bg-accent shadow-sm"
-                                onClick={() => handleSend(prompt)}
-                              >
-                                <Sparkles className="size-3 mr-1 text-amber-500" />
-                                {prompt}
-                              </Button>
-                            ))}
+                        {isUser && (
+                          <div className="size-7 mt-1 shrink-0 rounded-full bg-card/80 backdrop-blur-md border flex items-center justify-center text-foreground">
+                            <User className="size-3.5" />
                           </div>
                         )}
                       </div>
+                    );
+                  })}
+                  <div ref={bottomRef} />
+                </div>
 
-                      {isUser && (
-                        <div className="size-7 mt-1 shrink-0 rounded-full bg-card/80 backdrop-blur-md border flex items-center justify-center text-foreground">
-                          <User className="size-3.5" />
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-                <div ref={bottomRef} />
-              </div>
-
-              {/* Floating Chat Input Pill */}
-              <form
-                className="pointer-events-auto rounded-full border bg-card/85 backdrop-blur-md p-1.5 pl-4 flex items-center gap-2 shadow-lg"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleSend();
-                }}
-              >
-                <Input
-                  value={input}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setInput(val);
-                    if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
-                    if (val.trim().length > 0) {
-                      setBotState("listening");
-                      typingTimerRef.current = window.setTimeout(() => {
-                        setBotState((cur) => (cur === "listening" ? "idle" : cur));
-                      }, 1500);
-                    } else {
-                      setBotState("idle");
-                    }
+                {/* Floating Chat Input Pill */}
+                <form
+                  className="pointer-events-auto rounded-full border bg-card/85 backdrop-blur-md p-1.5 pl-4 flex items-center gap-2 shadow-lg"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleSend();
                   }}
-                  placeholder="Ask Tarun about Eminent AI Labs, projects, AI/ML, or contact..."
-                  className="flex-1 border-0 bg-transparent shadow-none focus-visible:ring-0 h-9 px-0 text-sm"
-                />
-                <Button
-                  type="submit"
-                  size="sm"
-                  disabled={!input.trim()}
-                  className="h-9 px-4 rounded-full"
                 >
-                  <SendOutlined className="mr-1.5" />
-                  Ask
+                  <Input
+                    value={input}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setInput(val);
+                      if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
+                      if (val.trim().length > 0) {
+                        setBotState("listening");
+                        typingTimerRef.current = window.setTimeout(() => {
+                          setBotState((cur) => (cur === "listening" ? "idle" : cur));
+                        }, 1500);
+                      } else {
+                        setBotState("idle");
+                      }
+                    }}
+                    placeholder="Ask Tarun about Eminent AI Labs, projects, AI/ML, or contact..."
+                    className="flex-1 border-0 bg-transparent shadow-none focus-visible:ring-0 h-9 px-0 text-sm"
+                  />
+                  <Button
+                    type="submit"
+                    size="sm"
+                    disabled={!input.trim()}
+                    className="h-9 px-4 rounded-full"
+                  >
+                    <SendOutlined className="mr-1.5" />
+                    Ask
+                  </Button>
+                </form>
+              </main>
+            ) : (
+              /* Desktop Collapsed Floating Trigger */
+              <div className="hidden lg:flex fixed bottom-5 right-5 z-20 pointer-events-auto">
+                <Button
+                  size="default"
+                  onClick={() => setChatExpanded(true)}
+                  className="h-10 px-4 rounded-full shadow-xl bg-card/90 backdrop-blur-md border border-border/80 hover:bg-card text-foreground gap-2 font-medium"
+                >
+                  <Avatar className="size-6 border">
+                    <AvatarImage src={kb.profile.avatarUrl} alt={kb.profile.name} />
+                    <AvatarFallback>TM</AvatarFallback>
+                  </Avatar>
+                  <MessageSquare className="size-4 text-primary" />
+                  <span>Open PyBot Chat</span>
+                  <ChevronUp className="size-4" />
                 </Button>
-              </form>
-            </main>
+              </div>
+            )}
           </div>
 
           {studioOpen && (

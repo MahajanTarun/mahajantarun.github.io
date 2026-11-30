@@ -80,18 +80,21 @@ const CHAT_SPEAK: Record<string, string> = {
   "ty": "thank you",
   "repo": "repository",
   "repos": "repositories",
-  "cv": "resume",
-  "ml": "machine learning",
   "dl": "deep learning",
-  "cv2": "computer vision",
-  "ai": "artificial intelligence",
 };
+
+const STOP_WORDS = new Set([
+  "a", "an", "the", "and", "or", "of", "to", "in", "for", "on", "with", "at", "by",
+  "from", "is", "am", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+  "do", "does", "did", "what", "which", "who", "whom", "where", "when", "why", "how",
+  "you", "your", "me", "my", "i", "he", "she", "it", "we", "they", "this", "that", "these", "those"
+]);
 
 export function normalizeText(raw: string): string {
   const lower = raw.toLowerCase().trim();
   const cleaned = lower
     .replace(/['’]/g, "'")
-    .replace(/[^\w\s'.-]/g, " ")
+    .replace(/[^a-z0-9\s'._+-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -111,11 +114,19 @@ export function tokenize(normalized: string): string[] {
 function countKeywordHits(normalized: string, tokens: string[], keywords: string[]): number {
   let hits = 0;
   for (const kw of keywords) {
-    const k = kw.toLowerCase();
+    const k = kw.toLowerCase().trim();
+    if (!k) continue;
     if (k.includes(" ")) {
       if (normalized.includes(k)) hits += 2;
-    } else if (tokens.includes(k) || normalized.includes(k)) {
-      hits += 1;
+    } else {
+      if (tokens.includes(k)) {
+        hits += 1;
+      } else {
+        const regex = new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+        if (regex.test(normalized)) {
+          hits += 1;
+        }
+      }
     }
   }
   return hits;
@@ -134,13 +145,12 @@ function observe(raw: string, normalized: string, memory: BotMemory): void {
   const nameMatch = raw.match(
     /(?:^|\b)(?:my name is|i am|i'm|call me)\s+([A-Z]?[a-z]{2,20})\b/i
   );
-  if (nameMatch && !["asking", "looking", "curious", "trying", "here"].includes(nameMatch[1].toLowerCase())) {
+  if (nameMatch && !["asking", "looking", "curious", "trying", "here", "tarun"].includes(nameMatch[1].toLowerCase())) {
     const candidateName = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
     memory.userName = candidateName;
   }
 
-  // Remember if user explicitly mentions a project
-  if (normalized.includes("reset")) {
+  if (normalized.includes("reset") || normalized.includes("clear memory")) {
     memory.activeEntity = undefined;
     memory.activeTopic = undefined;
   }
@@ -157,63 +167,235 @@ function runModules(
 ): BotCandidate[] {
   const candidates: BotCandidate[] = [];
   const syn = kb.synonyms ?? {};
+  const meaningfulTokens = tokens.filter((t) => !STOP_WORDS.has(t));
 
-  // 1. Memory & Greetings module
-  {
-    if (/^(hi|hello|hey|hola|namaste|yo|good morning|good afternoon|good evening)\b/.test(normalized) && tokens.length <= 6) {
-      const greeting = memory.userName
-        ? `Hey ${memory.userName}! Good to see you again. Ask me anything about ${kb.profile.name} — his projects, AI/ML experience, skills, or how this no-LLM bot works.`
-        : `Hi there! I'm Tarun's Knowledge Base assistant (powered by a PyBot-style rule engine — no LLMs). Ask me about Tarun's projects, work experience, tech stack, education, or how to reach him!`;
-      candidates.push({
-        module: "greetings",
-        priority: 90,
-        score: 0.92,
-        reply: greeting,
-        followUps: kb.suggestedPrompts.slice(0, 4),
-      });
-    }
+  // -------------------------------------------------------------
+  // 1. Direct High-Precision Contact Handlers
+  // -------------------------------------------------------------
+  const asksPhone = /\b(phone|mobile|cell|call|whatsapp|contact number|telephone)\b/.test(normalized);
+  const asksEmail = /\b(email|mail|e-mail|email address|gmail)\b/.test(normalized);
+  const asksLocation = /\b(where (are you|do you|is tarun)|location|based in|city|live|living|country)\b/.test(normalized);
+  const asksLinkedIn = /\b(linkedin|linked in)\b/.test(normalized);
+  const asksGitHub = /\b(github|git hub|repo url|github profile|repositories)\b/.test(normalized) &&
+    !/\b(pybot|rdp|splandesk|orbit|voice|hp|pdf|rubik|cv mini)\b/.test(normalized);
+  const asksResume = /\b(cv|resume|pdf download|download cv|download resume|curriculum vitae)\b/.test(normalized) &&
+    !/\b(computer vision|opencv|cv2|mini projects|cv projects)\b/.test(normalized);
+  const asksWebsite = /\b(personal website|portfolio website|official website|site link)\b/.test(normalized);
+  const asksContactGeneral = /\b(how can i contact|get in touch|reach tarun|contact details|contact tarun|how to contact)\b/.test(normalized);
 
-    if (/\b(what is my name|who am i|remember my name)\b/.test(normalized)) {
-      candidates.push({
-        module: "memory",
-        priority: 95,
-        score: 0.98,
-        reply: memory.userName
-          ? `You're ${memory.userName}! I keep track of our conversation in local turn memory.`
-          : `You haven't told me your name yet! Say "I'm <your name>" and I'll remember it for this session.`,
-      });
-    }
-
-    if (/^(thanks|thank you|thx|cool|awesome|nice|great|bye|goodbye)\b/.test(normalized) && tokens.length <= 5) {
-      const bye = /\b(bye|goodbye)\b/.test(normalized);
-      candidates.push({
-        module: "smalltalk",
-        priority: 85,
-        score: 0.88,
-        reply: bye
-          ? `Bye${memory.userName ? `, ${memory.userName}` : ""}! Feel free to reach out to Tarun at ${kb.profile.email} or on GitHub anytime.`
-          : `You're welcome${memory.userName ? `, ${memory.userName}` : ""}! Let me know if you want to explore Tarun's projects, experience, or skills next.`,
-        followUps: ["Show featured projects", "Contact Tarun"],
-      });
-    }
+  if (asksPhone) {
+    candidates.push({
+      module: "contact_phone",
+      priority: 96,
+      score: 0.99,
+      reply: `Tarun's contact phone number is **${kb.profile.phone}**. You can also reach him via email at **${kb.profile.email}** or connect on LinkedIn.`,
+      cards: [{
+        type: "contact",
+        email: kb.profile.email,
+        phone: kb.profile.phone,
+        linkedin: kb.profile.linkedin,
+        github: kb.profile.github,
+        website: kb.profile.website,
+        resumeUrl: kb.profile.resumeUrl,
+        location: kb.profile.location,
+      }],
+      followUps: ["What is your email address?", "Where are you based?", "Download CV"],
+      memoryPatch: { activeTopic: "contact" },
+    });
   }
 
-  // 2. Custom Q&A module
+  if (asksEmail) {
+    candidates.push({
+      module: "contact_email",
+      priority: 96,
+      score: 0.99,
+      reply: `Tarun's primary email address is **${kb.profile.email}**. He is open to AI/ML consulting, architecture leadership, and engineering collaborations.`,
+      cards: [{
+        type: "contact",
+        email: kb.profile.email,
+        phone: kb.profile.phone,
+        linkedin: kb.profile.linkedin,
+        github: kb.profile.github,
+        website: kb.profile.website,
+        resumeUrl: kb.profile.resumeUrl,
+        location: kb.profile.location,
+      }],
+      followUps: ["What is your phone number?", "Where are you based?", "Can I hire Tarun?"],
+      memoryPatch: { activeTopic: "contact" },
+    });
+  }
+
+  if (asksLocation) {
+    candidates.push({
+      module: "contact_location",
+      priority: 96,
+      score: 0.99,
+      reply: `Tarun is based in **${kb.profile.location}** (India - Bengaluru / Ahmedabad), and collaborates remotely with clients and engineering teams worldwide.`,
+      cards: [{
+        type: "contact",
+        email: kb.profile.email,
+        phone: kb.profile.phone,
+        linkedin: kb.profile.linkedin,
+        github: kb.profile.github,
+        website: kb.profile.website,
+        resumeUrl: kb.profile.resumeUrl,
+        location: kb.profile.location,
+      }],
+      followUps: ["How can I contact Tarun?", "Can I hire Tarun?", "What is your work experience?"],
+      memoryPatch: { activeTopic: "contact" },
+    });
+  }
+
+  if (asksLinkedIn) {
+    candidates.push({
+      module: "contact_linkedin",
+      priority: 96,
+      score: 0.99,
+      reply: `You can connect with Tarun on LinkedIn at: **${kb.profile.linkedin}** and follow Eminent AI Labs at **${kb.profile.companyLinkedin}**.`,
+      followUps: ["What is your GitHub profile?", "What is your email address?", "Show work experience"],
+      memoryPatch: { activeTopic: "contact" },
+    });
+  }
+
+  if (asksGitHub) {
+    candidates.push({
+      module: "contact_github",
+      priority: 96,
+      score: 0.99,
+      reply: `You can explore Tarun's GitHub profile and 48+ public repositories at: **${kb.profile.github}** (handle: **${kb.profile.handle}**).`,
+      followUps: ["Show featured projects", "Tell me about PyBot", "Tell me about RDP-Link"],
+      memoryPatch: { activeTopic: "projects" },
+    });
+  }
+
+  if (asksResume) {
+    candidates.push({
+      module: "contact_resume",
+      priority: 96,
+      score: 0.99,
+      reply: `You can download Tarun's complete 2026 CV / resume here: **[Download CV (PDF)](${kb.profile.resumeUrl})**.\n\n*${kb.profile.headline}*`,
+      cards: [{
+        type: "contact",
+        email: kb.profile.email,
+        phone: kb.profile.phone,
+        linkedin: kb.profile.linkedin,
+        github: kb.profile.github,
+        website: kb.profile.website,
+        resumeUrl: kb.profile.resumeUrl,
+        location: kb.profile.location,
+      }],
+      followUps: ["What is your work experience?", "What skills do you have?", "Show featured projects"],
+      memoryPatch: { activeTopic: "contact" },
+    });
+  }
+
+  if (asksWebsite) {
+    candidates.push({
+      module: "contact_website",
+      priority: 96,
+      score: 0.99,
+      reply: `Tarun's official profile website is: **${kb.profile.website}** and Eminent AI Labs is at **${kb.profile.companyWebsite}**.`,
+      followUps: ["Tell me about Eminent AI Labs", "What projects have you built?", "Contact Tarun"],
+      memoryPatch: { activeTopic: "contact" },
+    });
+  }
+
+  if (asksContactGeneral) {
+    candidates.push({
+      module: "contact_general",
+      priority: 95,
+      score: 0.98,
+      reply: `You can reach **${kb.profile.name}** at:\n• **Email:** ${kb.profile.email}\n• **Phone:** ${kb.profile.phone}\n• **Location:** ${kb.profile.location}\n• **LinkedIn:** ${kb.profile.linkedin}\n• **GitHub:** ${kb.profile.github}\n\n*${kb.profile.availability}*`,
+      cards: [{
+        type: "contact",
+        email: kb.profile.email,
+        phone: kb.profile.phone,
+        linkedin: kb.profile.linkedin,
+        github: kb.profile.github,
+        website: kb.profile.website,
+        resumeUrl: kb.profile.resumeUrl,
+        location: kb.profile.location,
+      }],
+      followUps: ["Download resume PDF", "Who is Tarun?", "Show featured projects"],
+      memoryPatch: { activeTopic: "contact" },
+    });
+  }
+
+  // -------------------------------------------------------------
+  // 2. Greetings, Small Talk & Conversation Memory
+  // -------------------------------------------------------------
+  if (/^(hi|hello|hey|hola|namaste|yo|good morning|good afternoon|good evening)\b/.test(normalized) && tokens.length <= 6) {
+    const greeting = memory.userName
+      ? `Hey ${memory.userName}! Good to see you again. Ask me anything about **${kb.profile.name}** — his projects, AI/ML experience, skills, or Eminent AI Labs.`
+      : `Hi there! I'm **${kb.profile.name}'s** Knowledge Base assistant (powered by a PyBot-style rule engine — zero LLMs). Ask me about Tarun's projects, work experience, tech stack, education, or how to reach him!`;
+    candidates.push({
+      module: "greetings",
+      priority: 92,
+      score: 0.96,
+      reply: greeting,
+      followUps: kb.suggestedPrompts.slice(0, 4),
+    });
+  }
+
+  if (/\b(what is my name|who am i|remember my name)\b/.test(normalized)) {
+    candidates.push({
+      module: "memory",
+      priority: 95,
+      score: 0.98,
+      reply: memory.userName
+        ? `You're **${memory.userName}**! I keep track of our conversation in local turn memory.`
+        : `You haven't told me your name yet! Say "My name is <your name>" and I'll remember it for this session.`,
+    });
+  }
+
+  if (/^(thanks|thank you|thx|cool|awesome|nice|great|bye|goodbye)\b/.test(normalized) && tokens.length <= 5) {
+    const bye = /\b(bye|goodbye)\b/.test(normalized);
+    candidates.push({
+      module: "smalltalk",
+      priority: 88,
+      score: 0.90,
+      reply: bye
+        ? `Bye${memory.userName ? `, ${memory.userName}` : ""}! Feel free to reach out to Tarun at **${kb.profile.email}** or on GitHub anytime.`
+        : `You're welcome${memory.userName ? `, ${memory.userName}` : ""}! Let me know if you want to explore Tarun's projects, experience, or skills next.`,
+      followUps: ["Show featured projects", "Contact Tarun"],
+    });
+  }
+
+  // -------------------------------------------------------------
+  // 3. Custom Q&A Module (Curated queries with stopword filtering)
+  // -------------------------------------------------------------
   for (const qa of kb.customQA) {
     let score = 0;
-    for (const q of qa.questions) {
-      const nq = normalizeText(q);
-      if (normalized === nq) score = Math.max(score, 1.0);
-      else if (normalized.includes(nq) || nq.includes(normalized)) score = Math.max(score, 0.85);
+    const nQuestions = qa.questions.map((q) => normalizeText(q));
+
+    for (const nq of nQuestions) {
+      if (normalized === nq) {
+        score = Math.max(score, 1.0);
+      } else if (normalized.includes(nq) || nq.includes(normalized)) {
+        score = Math.max(score, 0.94);
+      } else {
+        const qTokens = tokenize(nq).filter((t) => !STOP_WORDS.has(t));
+        if (qTokens.length > 0 && meaningfulTokens.length > 0) {
+          const commonTokens = qTokens.filter((t) => meaningfulTokens.includes(t));
+          const tokenRatio = commonTokens.length / qTokens.length;
+          if (tokenRatio >= 0.8 && (commonTokens.length >= 2 || (commonTokens.length === 1 && qTokens.length === 1))) {
+            score = Math.max(score, 0.92);
+          } else if (tokenRatio >= 0.66 && commonTokens.length >= 2) {
+            score = Math.max(score, 0.80);
+          }
+        }
+      }
     }
+
     const kwHits = countKeywordHits(normalized, tokens, qa.keywords);
     if (kwHits > 0) {
-      score = Math.max(score, Math.min(0.92, 0.45 + kwHits * 0.2));
+      score = Math.max(score, Math.min(0.96, 0.60 + kwHits * 0.18));
     }
-    if (score >= 0.55) {
+
+    if (score >= 0.65) {
       candidates.push({
         module: `custom_qa:${qa.id}`,
-        priority: 82,
+        priority: 87,
         score,
         reply: qa.answer,
         followUps: qa.followUps,
@@ -222,38 +404,56 @@ function runModules(
     }
   }
 
-  // 3. Specific Project & Follow-up module
+  // -------------------------------------------------------------
+  // 4. Specific Project & Follow-up module
+  // -------------------------------------------------------------
   {
+    const isAskingAboutBotEngine = /\b(this bot|chatbot running|how does pybot|are you using an llm|chatgpt)\b/.test(normalized);
+
     const scoredProjects = kb.projects
       .map((proj) => {
         let s = 0;
         const nameLower = proj.name.toLowerCase();
         if (normalized.includes(nameLower)) s += 0.95;
         for (const alias of proj.aliases) {
-          if (normalized.includes(alias.toLowerCase())) s += 0.85;
+          const a = alias.toLowerCase();
+          if (a === "chatbot" && isAskingAboutBotEngine) {
+            continue;
+          }
+          if (a.includes(" ")) {
+            if (normalized.includes(a)) s += 0.90;
+          } else if (tokens.includes(a)) {
+            s += 0.88;
+          }
         }
         for (const t of proj.tech) {
-          if (tokens.includes(t.toLowerCase()) || normalized.includes(t.toLowerCase())) s += 0.25;
+          const tl = t.toLowerCase();
+          if (tl.includes(" ")) {
+            if (normalized.includes(tl)) s += 0.20;
+          } else if (tokens.includes(tl)) {
+            s += 0.20;
+          }
         }
-        if (normalized.includes(proj.year)) s += 0.35;
+        if (normalized.includes(proj.year)) s += 0.25;
         return { proj, score: Math.min(1, s) };
       })
-      .filter((x) => x.score >= 0.45)
+      .filter((x) => x.score >= 0.65)
       .sort((a, b) => b.score - a.score);
 
     if (scoredProjects.length > 0) {
       const top = scoredProjects[0];
       const matchedList = scoredProjects.slice(0, 3).map((x) => x.proj);
-      const isSingle = top.score >= 0.8 || matchedList.length === 1;
+      const isSingle = top.score >= 0.85 || matchedList.length === 1;
 
       if (isSingle) {
         const p = top.proj;
         const detailsText = p.details.length > 0 ? ` ${p.details.join(" ")}` : "";
+        const repoText = p.repoUrl ? `\n\n**GitHub:** ${p.repoUrl}` : (p.demoUrl ? `\n\n**Website:** ${p.demoUrl}` : "");
         candidates.push({
           module: "project_detail",
-          priority: 88,
+          priority: 89,
           score: top.score,
-          reply: `**${p.name}** (${p.year} · ${p.category}): ${p.summary}${detailsText}`,
+          reply: `**${p.name}** (${p.year} · ${p.category}): ${p.summary}${detailsText}${repoText}`,
           cards: [{ type: "projects", items: [p] }],
           followUps: [
             `What tech stack does ${p.name} use?`,
@@ -268,7 +468,7 @@ function runModules(
       } else {
         candidates.push({
           module: "projects_match",
-          priority: 76,
+          priority: 80,
           score: top.score,
           reply: `Here are the projects matching your query:`,
           cards: [{ type: "projects", items: matchedList }],
@@ -291,12 +491,12 @@ function runModules(
         } else if (asksLink) {
           reply = activeProj.repoUrl
             ? `You can check out **${activeProj.name}** on GitHub: ${activeProj.repoUrl}`
-            : `**${activeProj.name}** is part of Tarun's portfolio (${activeProj.year}).`;
+            : (activeProj.demoUrl ? `Website: ${activeProj.demoUrl}` : `**${activeProj.name}** is part of Tarun's portfolio (${activeProj.year}).`);
         }
         candidates.push({
           module: "project_followup",
-          priority: 84,
-          score: 0.86,
+          priority: 88,
+          score: 0.90,
           reply,
           cards: [{ type: "projects", items: [activeProj] }],
           followUps: ["Show all featured projects", "What are Tarun's skills?"],
@@ -305,179 +505,376 @@ function runModules(
     }
   }
 
-  // 4. General Projects Overview module
+  // -------------------------------------------------------------
+  // 5. General Projects Overview module
+  // -------------------------------------------------------------
   {
-    const projKeywords = [...(syn.projects ?? []), "featured", "2026", "2025", "recent", "latest"];
+    const projKeywords = [
+      ...(syn.projects ?? []),
+      "featured",
+      "recent",
+      "latest",
+      "portfolio",
+    ];
     const hits = countKeywordHits(normalized, tokens, projKeywords);
-    if (hits > 0) {
+    const asksProjectsDirect = /\b(projects|project|repos|repositories|portfolio|what have you built|what did you build|recent projects|2026 projects)\b/.test(normalized);
+
+    if (hits > 0 || asksProjectsDirect) {
       const wantsRecent = /\b(2026|2025|recent|latest|new)\b/.test(normalized);
       const items = wantsRecent
         ? kb.projects.filter((p) => p.year.includes("2026") || p.year.includes("2025"))
         : kb.projects.filter((p) => p.featured);
       const list = items.length > 0 ? items : kb.projects.slice(0, 5);
+
+      const introText = wantsRecent
+        ? `Here are Tarun's recent **2025–2026 projects**:\n• **PyBot** (2026 · AI & Agents) — pure Python rule engine with zero weights/LLMs\n• **RDP-Link** (2026 · Systems) — self-hosted cross-platform remote desktop\n• **Splandesk Canvas** (2026 · AI) — shared canvas for spatial AI reasoning\n• **Orbit Habit Tracker** (2026) — offline-first daily habit PWA\n• **Voice-Bot-App** (2026) — conversational voice bot for lead qualification\n\nTarun has **48+ public repositories** on GitHub at **${kb.profile.github}**!`
+        : `Here are Tarun's **featured projects**:\n• **PyBot** (AI & Agents) — zero-LLM browser chatbot engine inspired by his Python repo\n• **RDP-Link** (Systems & Tools) — lightweight self-hosted cross-platform remote desktop\n• **Splandesk Canvas** (AI & Agents) — think with AI beyond the chat box\n• **Orbit Habit & Task Tracker** (Web & Mobile) — modern offline-capable PWA\n• **Voice-Bot-App** (Voice AI) — loan eligibility & lead qualification voice assistant\n• **3D Printer & Robotic Arm** (Hardware) — custom hardware fabricated with Fusion 360, RepRap & Marlin\n\nExplore all 48+ public repositories on GitHub: **${kb.profile.github}**!`;
+
       candidates.push({
         module: "projects_overview",
-        priority: 72,
-        score: Math.min(0.88, 0.5 + hits * 0.15),
-        reply: wantsRecent
-          ? `Here are Tarun's recent 2025–2026 projects across AI agents, systems tools, and web apps:`
-          : `Here are Tarun's featured projects (he has 48+ public repos on GitHub):`,
+        priority: 76,
+        score: Math.min(0.92, 0.65 + hits * 0.12),
+        reply: introText,
         cards: [{ type: "projects", items: list }],
         followUps: [
           "Tell me about PyBot",
           "Tell me about RDP-Link",
           "Tell me about Splandesk Canvas",
+          "What is your work experience?",
         ],
         memoryPatch: { activeTopic: "projects" },
       });
     }
   }
 
-  // 5. Work Experience module
+  // -------------------------------------------------------------
+  // 6. Work Experience & Career History module
+  // -------------------------------------------------------------
   {
     const expKeywords = [
       ...(syn.experience ?? []),
-      "eminent",
+      "work",
+      "job",
+      "career",
+      "history",
       "molecular",
       "infomize",
       "hubbroker",
-      "geeky bee",
-      "techno samarthyam",
+      "geeky",
       "hupp",
-      "software developer",
+      "company",
+      "companies",
     ];
     const hits = countKeywordHits(normalized, tokens, expKeywords);
-    if (hits > 0) {
-      const specific = kb.experience.find((e) =>
-        normalized.includes(e.company.toLowerCase().split(" ")[0])
-      );
-      const items = specific ? [specific] : kb.experience;
+
+    let specificCompany: ExperienceEntry | undefined;
+    if (normalized.includes("molecular")) {
+      specificCompany = kb.experience.find((e) => e.id === "molecular-connections");
+    } else if (normalized.includes("infomize") || normalized.includes("hubbroker")) {
+      specificCompany = kb.experience.find((e) => e.id === "infomize-hubbroker");
+    } else if (normalized.includes("geeky") || normalized.includes("geeky bee")) {
+      specificCompany = kb.experience.find((e) => e.id === "geeky-bee-ai");
+    } else if (normalized.includes("hupp")) {
+      specificCompany = kb.experience.find((e) => e.id === "hupp-technologies");
+    } else if (normalized.includes("eminent") && (normalized.includes("work") || normalized.includes("experience") || normalized.includes("role") || normalized.includes("career"))) {
+      specificCompany = kb.experience.find((e) => e.id === "eminent-ai-labs");
+    }
+
+    if (specificCompany) {
+      const hText = specificCompany.highlights.map((h) => `• ${h}`).join("\n");
       candidates.push({
-        module: "experience",
-        priority: 75,
-        score: specific ? 0.9 : Math.min(0.88, 0.5 + hits * 0.16),
-        reply: specific
-          ? `At **${specific.company}** (${specific.period}), Tarun worked as **${specific.role}**: ${specific.summary}`
-          : `Tarun's documented work experience spans ML/Computer Vision engineering and full-stack development:`,
-        cards: [{ type: "experience", items }],
-        followUps: ["What skills does Tarun have?", "Show featured projects", "Download resume PDF"],
+        module: "experience_company",
+        priority: 91,
+        score: 0.96,
+        reply: `At **${specificCompany.company}** (${specificCompany.period}, ${specificCompany.location}), Tarun worked as **${specificCompany.role}**:\n\n${specificCompany.summary}\n\n**Key Highlights:**\n${hText}\n\n**Tech Stack:** ${specificCompany.tech.join(", ")}`,
+        cards: [{ type: "experience", items: [specificCompany] }],
+        followUps: ["What skills does Tarun have?", "Show featured projects", "Download CV"],
         memoryPatch: {
           activeTopic: "experience",
-          activeEntity: specific
-            ? { type: "experience", id: specific.id, label: specific.company }
-            : undefined,
+          activeEntity: { type: "experience", id: specificCompany.id, label: specificCompany.company },
         },
+      });
+    } else if (hits > 0 || /\b(work experience|career history|where have you worked|companies worked|employment history)\b/.test(normalized)) {
+      const summaryText = `Tarun has **6+ years** of hands-on professional experience across AI/ML engineering, computer vision, and systems architecture:\n\n1. **Eminent AI Labs Private Limited** (Founder & CTO, Present)\n   Leading AI/ML architecture, RAG systems, and agentic solutions.\n2. **Molecular Connections PVT LTD** (Machine Learning Engineer, 2021–Present)\n   End-to-end RAG LLM apps, Databricks PySpark demand forecasting, semantic search, and MLOps.\n3. **Infomize Technologies – HubBroker ApS** (ML Engineer & Team Leader, 2019–2021)\n   Digital document automation (PDF 3.0), PySpark forecasting, MMDetection object detection, and cloud MLDevOps.\n4. **Geeky Bee AI PVT LTD** (Software Developer - ML, 2018–2019)\n   Computer vision, MobileNet SSD, TensorFlow Lite on Android, and license plate OCR.\n5. **HUPP Technologies** (Jr. JavaScript Developer, 2017)\n   Full-stack web and mobile apps with JavaScript, Angular 4, Node.js, and Firebase.`;
+
+      candidates.push({
+        module: "experience",
+        priority: 78,
+        score: Math.min(0.92, 0.65 + hits * 0.12),
+        reply: summaryText,
+        cards: [{ type: "experience", items: kb.experience }],
+        followUps: [
+          "What did you do at Molecular Connections?",
+          "What did you do at Infomize / HubBroker?",
+          "What skills do you have?",
+          "Download resume PDF",
+        ],
+        memoryPatch: { activeTopic: "experience" },
       });
     }
   }
 
-  // 6. Skills & Tech Stack module
+  // -------------------------------------------------------------
+  // 7. Skills & Specific Technology Matching
+  // -------------------------------------------------------------
   {
-    const skillKeywords = [...(syn.skills ?? []), "python", "tensorflow", "pytorch", "opencv", "react", "angular", "java", "node", "iot", "arduino", "docker"];
-    const hits = countKeywordHits(normalized, tokens, skillKeywords);
-    if (hits > 0) {
-      const matchedTech = kb.skills.flatMap((g) =>
-        g.items.filter((item) => normalized.includes(item.toLowerCase()))
-      );
+    interface TechProfile {
+      names: string[];
+      response: string;
+      category: string;
+    }
+
+    const TECH_PROFILES: TechProfile[] = [
+      {
+        names: ["python"],
+        response: `Yes! **Python** is Tarun's primary programming language with 6+ years of daily production use across AI/ML, PySpark, PyTorch, TensorFlow, FastAPI, Flask, and rule-based bots (like PyBot).`,
+        category: "Languages",
+      },
+      {
+        names: ["databricks"],
+        response: `Yes! Tarun has deep production expertise in **Databricks**. At Molecular Connections and Infomize, he architected RAG LLM applications, distributed demand forecasting pipelines, semantic search engines, and automated MLOps using **PySpark, MLflow, and Delta Lake**.`,
+        category: "Big Data & Cloud",
+      },
+      {
+        names: ["pyspark", "spark"],
+        response: `Yes! Tarun has extensive experience with **PySpark** on Databricks, building distributed data ingestion pipelines, large-scale time-series demand and supply forecasting, and transformer vector indexing across millions of documents.`,
+        category: "Big Data & Cloud",
+      },
+      {
+        names: ["mlflow"],
+        response: `Yes! Tarun uses **MLflow** for experiment tracking, model registry, artifact management, and automated deployment pipelines within Databricks and cloud MLOps environments.`,
+        category: "MLOps",
+      },
+      {
+        names: ["delta lake"],
+        response: `Yes! Tarun utilizes **Delta Lake** on Databricks for reliable ACID transactions, time-travel, and scalable lakehouse storage feeding ML training and forecasting models.`,
+        category: "Big Data",
+      },
+      {
+        names: ["pytorch"],
+        response: `Yes! Tarun has extensive deep learning experience with **PyTorch**, including **MMDetection** (FasterRCNN, RetinaNet, CascadedRCNN) on 30,000+ document images at Infomize/HubBroker, and custom neural architectures.`,
+        category: "Deep Learning",
+      },
+      {
+        names: ["tensorflow", "tflite", "tensorflow lite"],
+        response: `Yes! Tarun has used **TensorFlow** and **TensorFlow Lite** extensively, including mobile on-device object detection with MobileNet SSD and pose estimation (MobileNet V2-CPM) with audio guidance at Geeky Bee AI.`,
+        category: "Deep Learning",
+      },
+      {
+        names: ["opencv", "cv2"],
+        response: `Yes! Tarun has deep expertise in **OpenCV** across computer vision projects: real-time license plate detection and OCR, document compound image splitting, pose estimation, and camera mouse gesture tracking.`,
+        category: "Computer Vision",
+      },
+      {
+        names: ["scikit-learn", "sklearn"],
+        response: `Yes! Tarun uses **Scikit-Learn** for classical machine learning, feature engineering, classification, clustering, regression, and model evaluation metrics.`,
+        category: "Machine Learning",
+      },
+      {
+        names: ["docker"],
+        response: `Yes! Tarun uses **Docker** containerization for deploying ML services, FastAPI/Flask applications, and reproducible MLOps environments.`,
+        category: "Cloud & DevOps",
+      },
+      {
+        names: ["aws"],
+        response: `Yes! Tarun has architected and deployed ML solutions and CT/CI/CD pipelines on **AWS**, managing containerized model serving and data workflows.`,
+        category: "Cloud",
+      },
+      {
+        names: ["azure", "azureml"],
+        response: `Yes! Tarun has deployed production ML models and configured end-to-end MLDevOps pipelines on **Azure** and **AzureML** using Delta Lake and automated CI/CD.`,
+        category: "Cloud",
+      },
+      {
+        names: ["fastapi", "backend frameworks", "backend"],
+        response: `Yes! Tarun uses **FastAPI**, **Flask**, and **Node.js** with Nginx, Gunicorn, and Uvicorn to build high-performance production AI microservices, RAG backends, and REST APIs.`,
+        category: "Backend",
+      },
+      {
+        names: ["flask"],
+        response: `Yes! Tarun has built and deployed backend web services and API endpoints using **Flask** and **FastAPI** for document processing and ML serving.`,
+        category: "Backend",
+      },
+      {
+        names: ["react"],
+        response: `Yes! Tarun has full-stack proficiency with **React** and modern frontend tooling — including this very profile web application and dynamic UI components.`,
+        category: "Frontend",
+      },
+      {
+        names: ["angular"],
+        response: `Yes! Tarun worked with **Angular** (JS/2/4) at HUPP Technologies, building full-stack web and hybrid mobile applications integrated with Node.js and Firebase.`,
+        category: "Frontend",
+      },
+      {
+        names: ["java"],
+        response: `Yes! Tarun is proficient in **Java** — he was awarded **Top Performer in JAVA Technologies** by TOPS Inc., and developed an interactive 3D Rubik's Cube game in JavaFX.`,
+        category: "Languages",
+      },
+      {
+        names: ["c++", "cpp"],
+        response: `Yes! Tarun knows **C++** for systems programming, hardware/embedded control (Arduino/IoT), and high-performance computation.`,
+        category: "Languages",
+      },
+      {
+        names: ["sql"],
+        response: `Yes! Tarun writes advanced **SQL** for relational database querying, PySpark SparkSQL data transformations, and data lake pipelines.`,
+        category: "Languages & Data",
+      },
+      {
+        names: ["spacy", "nlp", "transformers", "nltk"],
+        response: `Yes! Tarun specializes in **NLP**: using **SpaCy**, **Transformers**, and **NLTK** for custom NER, span categorization on pharmaceutical/clinical terms, semantic search, and document classification.`,
+        category: "NLP",
+      },
+      {
+        names: ["computer vision", "mmdetection", "mediapipe", "ocr"],
+        response: `Yes! Tarun has extensive **Computer Vision** experience: MMDetection (FasterRCNN, RetinaNet, CascadedRCNN), MediaPipe pose estimation, OpenCV image processing, and real-time OCR.`,
+        category: "Computer Vision",
+      },
+      {
+        names: ["vector databases", "vector db", "embeddings"],
+        response: `Yes! Tarun designs semantic search and RAG architectures utilizing **vector databases** and transformer embeddings indexed across millions of documents.`,
+        category: "Vector Search",
+      },
+      {
+        names: ["mlops", "ci/cd", "zenml"],
+        response: `Yes! Tarun implements comprehensive **MLOps**: experiment tracking with **MLflow**, automated workflows via **Databricks Jobs**, **CI/CD** (CT/CD), **ZenML**, and containerized model serving with **Docker**.`,
+        category: "MLOps",
+      },
+    ];
+
+    const matchedProfile = TECH_PROFILES.find((tp) =>
+      tp.names.some((n) => {
+        if (n.includes(" ")) {
+          return normalized.includes(n);
+        }
+        return tokens.includes(n) || normalized.includes(n);
+      })
+    );
+
+    const isAskingBroadSkills = /\b(skills|skill|tech stack|technologies|tools|languages|frameworks|what do you know|expertise|what skills)\b/.test(normalized);
+
+    if (matchedProfile && (!isAskingBroadSkills || matchedProfile.names.some((n: string) => normalized.includes(n)))) {
+      candidates.push({
+        module: `skills_tech_${matchedProfile.names[0].replace(/[^a-z0-9]/g, "_")}`,
+        priority: 90,
+        score: 0.95,
+        reply: matchedProfile.response,
+        cards: [{ type: "skills", items: kb.skills }],
+        followUps: ["Show all technical skills", "Show featured projects", "What is your work experience?"],
+        memoryPatch: { activeTopic: "skills" },
+      });
+    } else if (isAskingBroadSkills || countKeywordHits(normalized, tokens, syn.skills ?? []) > 0) {
+      const skillsSummary = `Tarun is a polyglot AI/ML engineer and full-stack systems builder with 6+ years of experience:\n\n• **Generative AI & LLMs**: RAG Applications on Databricks, Agentic AI Systems, Prompt Engineering, Rule-based assistants (PyBot)\n• **Machine Learning & Forecasting**: Scikit-Learn, PyTorch, TensorFlow, PySpark, ARIMA, Prophet, XGBoost, LSTM\n• **NLP & Computer Vision**: SpaCy, Transformers, Vector DBs, Semantic Search, OpenCV, MMDetection (FasterRCNN, RetinaNet), MediaPipe\n• **Databricks, Cloud & MLOps**: Databricks (PySpark, MLflow, Delta Lake), AzureML, AWS, Docker, CI/CD, ZenML\n• **Languages & Full-Stack**: Python, SQL, JavaScript, TypeScript, Java, C++, FastAPI, Flask, React, Angular, Node.js\n• **Hardware & IoT**: Arduino, ESP8266, Raspberry Pi, RepRap/Marlin 3D printing, macOS CUPS drivers`;
+
       candidates.push({
         module: "skills",
-        priority: 74,
-        score: Math.min(0.88, 0.48 + hits * 0.16),
-        reply:
-          matchedTech.length > 0
-            ? `Yes! Tarun works with **${matchedTech.join(", ")}**. Here is his full technical skill breakdown:`
-            : `Tarun is a polyglot engineer spanning AI/Computer Vision, Full-Stack Web/Mobile, and Systems/IoT:`,
+        priority: 77,
+        score: 0.90,
+        reply: skillsSummary,
         cards: [{ type: "skills", items: kb.skills }],
-        followUps: ["Show AI & Agent projects", "What is his work experience?"],
+        followUps: ["Show AI & Agent projects", "What is his work experience?", "Tell me about Databricks"],
         memoryPatch: { activeTopic: "skills" },
       });
     }
   }
 
-  // 7. Education module
+  // -------------------------------------------------------------
+  // 8. Education & Academics module
+  // -------------------------------------------------------------
   {
-    const eduHits = countKeywordHits(normalized, tokens, syn.education ?? ["education", "college", "degree", "gtu"]);
-    if (eduHits > 0) {
+    const eduKeywords = [
+      ...(syn.education ?? []),
+      "education",
+      "study",
+      "studied",
+      "college",
+      "university",
+      "degree",
+      "gtu",
+      "cgpa",
+      "grade",
+      "graduation",
+      "graduate",
+      "school",
+      "academics",
+    ];
+    const hits = countKeywordHits(normalized, tokens, eduKeywords);
+    if (hits > 0 || /\b(education|where did you study|which college|what degree|cgpa|when did you graduate)\b/.test(normalized)) {
       const ed = kb.education[0];
       candidates.push({
         module: "education",
-        priority: 74,
-        score: Math.min(0.9, 0.55 + eduHits * 0.18),
-        reply: ed
-          ? `Tarun completed his **${ed.degree}** at **${ed.institution}** (${ed.period}, ${ed.location}) with **${ed.score ?? "strong academic standing"}**.`
-          : `Education details are available in Tarun's Knowledge Base.`,
+        priority: 88,
+        score: Math.min(0.96, 0.70 + hits * 0.12),
+        reply: `Tarun completed his **${ed.degree}** at **${ed.institution}** (${ed.period}, ${ed.location}) with **${ed.score ?? "strong academic standing"}**.\n\nHe actively participated in tech and robotics events by the GTU Innovation Council and CIC3.`,
         cards: [{ type: "education", items: kb.education }],
-        followUps: ["Show certifications & awards", "What is his work experience?"],
+        followUps: ["Show certifications & awards", "What is his work experience?", "What skills does he have?"],
         memoryPatch: { activeTopic: "education" },
       });
     }
   }
 
-  // 8. Certifications & Awards module
+  // -------------------------------------------------------------
+  // 9. Certifications & Honors module
+  // -------------------------------------------------------------
   {
-    const certHits = countKeywordHits(normalized, tokens, syn.certifications ?? ["certifications", "awards", "coursera", "stanford"]);
-    if (certHits > 0) {
+    const certKeywords = [
+      ...(syn.certifications ?? []),
+      "certification",
+      "certifications",
+      "cert",
+      "certs",
+      "certificate",
+      "certificates",
+      "coursera",
+      "stanford",
+      "award",
+      "awards",
+      "andrew ng",
+      "deeplearning.ai",
+      "honors",
+    ];
+    const hits = countKeywordHits(normalized, tokens, certKeywords);
+    if (hits > 0 || /\b(certifications|certificates|andrew ng|stanford cert|deep learning specialization|what awards)\b/.test(normalized)) {
+      const certSummary = `Tarun holds multiple prestigious certifications and competitive honors:\n\n1. **Deep Learning Specialization** — Coursera (deeplearning.ai) by **Andrew Ng** (Feb 2018 – Jul 2019)\n2. **Machine Learning Certification** — Stanford Online by **Andrew Ng** (Sep 2018 – Jan 2019)\n3. **Top Performer in JAVA Technologies** — Awarded by TOPS Inc. (2016–2018)\n4. **TCS CodeVita Participant** — Three-member team competitive coding by Tata Consultancy Services`;
+
       candidates.push({
         module: "certifications",
-        priority: 73,
-        score: Math.min(0.88, 0.52 + certHits * 0.18),
-        reply: `Here are Tarun's certifications and competition highlights:`,
+        priority: 86,
+        score: Math.min(0.96, 0.70 + hits * 0.12),
+        reply: certSummary,
         cards: [{ type: "certifications", items: kb.certifications }],
-        followUps: ["Show skills", "Show projects"],
+        followUps: ["What skills does Tarun have?", "Show featured projects", "What is his education?"],
         memoryPatch: { activeTopic: "certifications" },
       });
     }
   }
 
-  // 9. Contact & Resume module
-  {
-    const contactHits = countKeywordHits(normalized, tokens, [
-      ...(syn.contact ?? []),
-      "resume",
-      "cv",
-      "pdf",
-      "location",
-      "where",
-    ]);
-    if (contactHits > 0) {
-      candidates.push({
-        module: "contact",
-        priority: 78,
-        score: Math.min(0.92, 0.52 + contactHits * 0.18),
-        reply: `You can reach **${kb.profile.name}** at **${kb.profile.email}** or connect on GitHub (**${kb.profile.handle}**). ${kb.profile.availability}`,
-        cards: [
-          {
-            type: "contact",
-            email: kb.profile.email,
-            phone: kb.profile.phone,
-            linkedin: kb.profile.linkedin,
-            github: kb.profile.github,
-            website: kb.profile.website,
-            resumeUrl: kb.profile.resumeUrl,
-            location: kb.profile.location,
-          },
-        ],
-        followUps: ["Who is Tarun?", "Show featured projects"],
-        memoryPatch: { activeTopic: "contact" },
-      });
-    }
-  }
-
+  // -------------------------------------------------------------
   // 10. Bio / Who is Tarun module
+  // -------------------------------------------------------------
   {
-    const bioHits = countKeywordHits(normalized, tokens, [
+    const bioKeywords = [
       ...(syn.bio ?? []),
-      "tell me about",
+      "who is",
+      "tell me about yourself",
       "introduce",
       "background",
-    ]);
-    if (bioHits > 0) {
+      "summary",
+      "profile",
+    ];
+    const hits = countKeywordHits(normalized, tokens, bioKeywords);
+    const asksBioDirect = /\b(who is tarun|tell me about yourself|introduce yourself|who are you|about tarun|profile summary|what is your background)\b/.test(normalized);
+
+    if (hits > 0 || asksBioDirect) {
+      const bioText = `I'm the Knowledge Base assistant for **${kb.profile.name}** — Founder & CTO at **Eminent AI Labs Private Limited** and an AI/ML Consultant & Machine Learning Engineer with **6+ years** of hands-on experience.\n\nHe specializes in building and deploying end-to-end production solutions across **Generative AI & RAG, NLP, Computer Vision, Demand Forecasting, Semantic Search, and Cloud MLOps** on Databricks, Azure, and AWS.\n\n**Tagline:** "${kb.profile.tagline}"`;
+
       candidates.push({
         module: "bio",
-        priority: 70,
-        score: Math.min(0.86, 0.45 + bioHits * 0.15),
-        reply: `${kb.profile.bio}\n\n**Tagline:** "${kb.profile.tagline}"`,
+        priority: 84,
+        score: Math.min(0.96, 0.70 + hits * 0.12),
+        reply: bioText,
         followUps: [
+          "Tell me about Eminent AI Labs",
           "Show me his 2025–2026 projects",
           "What is his work experience?",
           "What tech stack & skills does he have?",
@@ -533,7 +930,7 @@ export function runBotTurn(
     };
   }
 
-  const fallbackReply = `I didn't find a direct rule or KB match for "${rawInput}" (remember, I run 100% locally without an LLM!). Try asking about Tarun's **projects** (like PyBot, RDP-Link, Splandesk Canvas), **work experience**, **skills**, **education**, or **contact info**.`;
+  const fallbackReply = `I didn't find a direct rule or KB match for "${rawInput}" (remember, I run 100% locally without an LLM!). Try asking about Tarun's **projects** (like PyBot, RDP-Link, Splandesk Canvas), **work experience** (Eminent AI Labs, Molecular Connections), **skills**, **education**, or **contact info**.`;
   memory.turns.push({ user: rawInput, bot: fallbackReply, module: "fallback" });
 
   return {

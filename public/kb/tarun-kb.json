@@ -173,7 +173,8 @@
       "summary": "AI startup founded by Tarun Mahajan (Founder & CTO), focused on applied AI, RAG systems, agentic workflows, and scalable ML products.",
       "details": [
         "Website: https://www.eminentailabs.com",
-        "LinkedIn: https://www.linkedin.com/company/eminent-ai-labs"
+        "LinkedIn: https://www.linkedin.com/company/eminent-ai-labs",
+        "For consulting, partnerships, and engineering collaborations, contact Tarun at: tarunm201412@gmail.com"
       ],
       "tech": ["Generative AI", "RAG", "Agentic AI", "MLOps", "Enterprise AI"],
       "demoUrl": "https://www.eminentailabs.com",
@@ -343,7 +344,7 @@
       ],
       "tech": ["OpenCV", "MediaPipe", "FaceNet", "TensorFlow", "Ionic"],
       "repoUrl": "https://github.com/MahajanTarun?tab=repositories",
-      "aliases": ["opencv", "mediapipe", "face swap", "draggan", "table extraction", "imannotate", "facenet", "computer vision"]
+      "aliases": ["computer vision projects", "cv projects", "cv mini projects", "opencv", "mediapipe", "face swap", "draggan", "table extraction", "imannotate", "facenet", "computer vision"]
     }
   ],
   "certifications": [
@@ -380,12 +381,136 @@
         "how does this bot work",
         "are you using an llm",
         "is this chatgpt",
+        "are you chatgpt",
         "what powers this chat",
-        "how does pybot work"
+        "how does pybot work",
+        "is this chatbot running an llm"
       ],
-      "keywords": ["llm", "gpt", "pybot", "architecture", "no llm", "how do you work", "powered", "rule based", "knowledge base"],
-      "answer": "Zero LLMs, zero API keys, and zero neural weights! This chat interface runs 100% in your browser using a deterministic, rule-and-KB engine inspired by Tarun's PyBot repository. Every message goes through four stages: (1) Understanding & Normalization (expanding synonyms and resolving follow-up references like 'it'), (2) Conversation Memory, (3) Specialized Responder Modules (Bio, Experience, Projects, Skills, Education, Contact, Custom Q&A), and (4) an Arbiter that scores and picks the best response.",
+      "keywords": ["how does this bot work", "are you using an llm", "is this chatgpt", "what powers this chat", "how does pybot work", "is this chatbot running an llm", "zero llm", "deterministic bot"],
+      "answer": "Zero LLMs, zero API keys, and zero neural weights! This chat interface runs 100% locally in your browser using a deterministic, rule-and-KB engine inspired by Tarun's PyBot repository. Every message goes through four stages: (1) Understanding & Normalization, (2) Turn Memory, (3) Specialized Responder Modules, and (4) an Arbiter that scores and picks the best response.",
       "followUps": ["Tell me about PyBot", "Show recent 2026 projects", "Who is Tarun?"]
+    },
+    {
+      "id": "years-of-experience",
+      "topic": "bio",
+      "questions": [
+        "how many years of experience do you have",
+        "total experience",
+        "how long have you been working",
+        "years of experience"
+      ],
+      "keywords": ["how many years", "years of experience", "total experience", "how long working", "duration of experience"],
+      "answer": "Tarun has **6+ years** of hands-on industry experience (since graduating in 2018) architecting and deploying production AI/ML, Generative AI & RAG, Computer Vision, Demand Forecasting, and Cloud MLOps across life sciences, document automation, and enterprise AI.",
+      "followUps": ["What is your work experience?", "Show featured projects", "What skills do you have?"]
+    },
+    {
+      "id": "current-role-qa",
+      "topic": "bio",
+      "questions": [
+        "what is your current role",
+        "what is your current job",
+        "what is your current position",
+        "where do you work currently",
+        "what do you do currently",
+        "what is your current company"
+      ],
+      "keywords": ["current role", "current job", "current position", "where do you work currently", "what do you do currently", "current company"],
+      "answer": "Tarun is currently **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com), leading applied AI and RAG/agent architectures, and consults as a Senior AI/ML Consultant.",
+      "followUps": ["What is Eminent AI Labs?", "Show work experience", "How can I contact Tarun?"]
+    },
+    {
+      "id": "headline-tagline-qa",
+      "topic": "bio",
+      "questions": [
+        "what is your headline",
+        "what is your tagline",
+        "tagline",
+        "headline",
+        "motto"
+      ],
+      "keywords": ["tagline", "headline", "motto", "slogan"],
+      "answer": "• **Headline:** Founder & CTO at Eminent AI Labs | AI/ML Consultant | Data Scientist | Machine Learning Engineer\n• **Tagline:** \"Addicted to challenges, discovering and experiencing new technologies. Always looking for the best way to solve a problem.\"",
+      "followUps": ["Who is Tarun Mahajan?", "What is your work experience?", "Show featured projects"]
+    },
+    {
+      "id": "location-qa",
+      "topic": "contact",
+      "questions": [
+        "where are you based",
+        "where do you live",
+        "what is your location",
+        "which city do you live in",
+        "where is tarun located"
+      ],
+      "keywords": ["where are you based", "where do you live", "what is your location", "which city", "where is tarun located", "located in", "based in"],
+      "answer": "Tarun is based in **India (Bengaluru / Ahmedabad)**, and collaborates remotely with clients and engineering teams worldwide.",
+      "followUps": ["How can I contact Tarun?", "Can I hire Tarun?", "What is your work experience?"]
+    },
+    {
+      "id": "genai-experience-qa",
+      "topic": "skills",
+      "questions": [
+        "what is your experience in genai",
+        "what llm models and tools do you use",
+        "tell me about your rag applications",
+        "have you built agentic ai systems",
+        "what is your approach to prompt engineering"
+      ],
+      "keywords": ["experience in genai", "experience with genai", "llm models and tools", "rag applications", "agentic ai systems", "prompt engineering", "generative ai experience"],
+      "answer": "Tarun has deep hands-on expertise in **Generative AI, LLMs & Agentic Systems**:\n• **RAG LLM Applications**: Built end-to-end production RAG on Databricks for pharmaceutical journals, clinical research papers, and patent databases.\n• **Agentic AI**: Architected multi-agent workflows and autonomous agent swarms (at Eminent AI Labs and open-source PyBot).\n• **Transformers & Prompt Engineering**: Rigorous evaluation pipelines with transformers, passive/active conversions, and domain-tuned guardrails.\n• **Semantic Search & Vector DBs**: Designed transformer embeddings and vector search pipelines indexing millions of documents.",
+      "followUps": ["Tell me about Eminent AI Labs", "Show featured projects", "What is your tech stack?"]
+    },
+    {
+      "id": "leadership-qa",
+      "topic": "experience",
+      "questions": [
+        "have you led a team before",
+        "team leader",
+        "leadership experience",
+        "did you mentor engineers"
+      ],
+      "keywords": ["led a team", "team leader", "leadership experience", "mentor engineers", "mentored"],
+      "answer": "Yes! At Infomize Technologies – HubBroker ApS, Tarun served as **ML Engineer & Team Leader**, where he led ML engineering initiatives, mentored junior engineers, coordinated large-scale dataset annotation efforts, and participated in technical recruitment.",
+      "followUps": ["What did you do at HubBroker?", "What is your work experience?", "Show skills"]
+    },
+    {
+      "id": "life-sciences-qa",
+      "topic": "experience",
+      "questions": [
+        "what life sciences experience do you have",
+        "pharmaceutical ai",
+        "healthcare ai",
+        "clinical research ai"
+      ],
+      "keywords": ["life sciences experience", "pharmaceutical", "clinical research", "pharma ai"],
+      "answer": "At **Molecular Connections PVT LTD**, Tarun spent years applying AI/ML to the life sciences domain: building RAG LLM apps for pharmaceutical journals and clinical papers, custom SpaCy & transformer NER pipelines for drug names and chemical compounds, and computer vision for compound image analysis and figure extraction.",
+      "followUps": ["What did you do at Molecular Connections?", "Tell me about RAG applications", "Show skills"]
+    },
+    {
+      "id": "demand-forecasting-qa",
+      "topic": "skills",
+      "questions": [
+        "what experience do you have with demand forecasting",
+        "time series forecasting",
+        "supply forecasting",
+        "forecasting models"
+      ],
+      "keywords": ["demand forecasting", "supply forecasting", "time series forecasting", "forecasting models", "arima", "prophet"],
+      "answer": "Tarun has extensive experience in large-scale **Demand Forecasting** (and demand & supply forecasting): designing time-series forecasting pipelines using **ARIMA, Prophet, XGBoost, and LSTM** on Databricks with PySpark, Delta Lake, and MLflow, evaluated rigorously with RMSE, MAPE, and WAPE metrics.",
+      "followUps": ["Show work experience", "What experience do you have with PySpark?", "What skills do you have?"]
+    },
+    {
+      "id": "open-source-qa",
+      "topic": "projects",
+      "questions": [
+        "do you have open source repositories on github",
+        "github repos",
+        "public projects",
+        "open source repositories"
+      ],
+      "keywords": ["open source repositories", "github repos", "public projects", "open source repos"],
+      "answer": "Yes! Tarun has **48+ public repositories** on GitHub at **https://github.com/MahajanTarun** spanning AI agents (PyBot, Voice-Bot-App), systems tools (RDP-Link, PDF Unlocker, HP 1020 CUPS driver), and web apps (Orbit Habit Tracker, Splandesk Canvas).",
+      "followUps": ["Show me your projects", "Tell me about PyBot", "Tell me about RDP-Link"]
     },
     {
       "id": "eminent-ai-labs-qa",
@@ -394,10 +519,13 @@
         "what is eminent ai labs",
         "tell me about eminent ai labs",
         "is tarun a founder",
-        "is tarun cto"
+        "is tarun cto",
+        "what does eminent ai labs do",
+        "what is the website for eminent ai labs",
+        "eminent ai linkedin"
       ],
-      "keywords": ["eminent", "eminent ai labs", "founder", "cto", "startup", "company"],
-      "answer": "Tarun Mahajan is the **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com | LinkedIn: https://www.linkedin.com/company/eminent-ai-labs), where he leads AI/ML architecture, RAG & agentic AI systems, and scalable applied AI solutions.",
+      "keywords": ["eminent", "eminent ai labs", "eminentailabs", "founder", "cto", "startup", "company"],
+      "answer": "Tarun Mahajan is the **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com | LinkedIn: https://www.linkedin.com/company/eminent-ai-labs). Eminent AI Labs focuses on applied AI, RAG architectures, agentic workflows, and delivering scalable enterprise AI products.",
       "followUps": ["Show work experience", "How can I contact Tarun?", "Show featured projects"]
     },
     {
@@ -405,36 +533,54 @@
       "topic": "hiring",
       "questions": [
         "why hire tarun",
+        "why should someone hire tarun",
         "what makes tarun unique",
+        "what are your core strengths",
         "what is tarun good at",
         "strengths"
       ],
-      "keywords": ["hire", "strength", "unique", "why tarun", "good at", "freelance", "collaborate", "consult", "consultant"],
+      "keywords": ["why hire tarun", "why should someone hire tarun", "what makes tarun unique", "core strengths", "strengths", "good at"],
       "answer": "Tarun is a Founder & CTO and 6+ year AI/ML Engineer who delivers end-to-end production AI: RAG & Agentic LLM apps on Databricks, large-scale PySpark demand forecasting, Semantic Search, custom SpaCy/Transformer NER, PyTorch/MMDetection Computer Vision, and full CI/CD MLOps on Azure & AWS — plus full-stack systems engineering (FastAPI, React, RDP-Link, macOS drivers, and hardware/IoT).",
       "followUps": ["Show work experience", "Show featured projects", "How to contact Tarun?"]
+    },
+    {
+      "id": "freelance-consulting-qa",
+      "topic": "hiring",
+      "questions": [
+        "can i hire tarun",
+        "are you available for consulting or freelance",
+        "how can we collaborate with eminent ai labs",
+        "open for consulting"
+      ],
+      "keywords": ["can i hire tarun", "available for consulting", "freelance", "collaborate with eminent", "open to consulting"],
+      "answer": "Yes! Tarun is Founder & CTO at Eminent AI Labs Private Limited and his current availability is: **open to AI/ML consulting, architecture leadership, and challenging engineering collaborations**. You can reach him directly at **tarunm201412@gmail.com** or via **https://www.eminentailabs.com**.",
+      "followUps": ["What is your work experience?", "Show featured projects", "What is your email address?"]
     },
     {
       "id": "hobbies",
       "topic": "hobbies",
       "questions": [
         "what are tarun's hobbies",
+        "what are your hobbies",
+        "what do you do outside work",
+        "do you build hardware or diy electronics",
         "diy",
         "hardware",
         "outside work"
       ],
-      "keywords": ["hobby", "hobbies", "diy", "tinker", "free time", "interests", "maker"],
-      "answer": "Tarun describes himself as 'half programmer, half hobbyist.' Outside of production AI/ML, he loves building machines and systems tools — from 3D printers (RepRap/Marlin) and Fusion 360 robotic arms to Arduino/ESP8266 smart home IoT, macOS CUPS printer drivers, and self-hosted remote desktop software.",
+      "keywords": ["hobby", "hobbies", "diy", "tinker", "outside work", "free time", "interests", "maker", "hardware electronics", "diy electronics"],
+      "answer": "Tarun describes himself as 'half programmer, half hobbyist.' Outside of production AI/ML, he loves building hardware, machines, and systems tools — from 3D printers (RepRap/Marlin) and Fusion 360 robotic arms to Arduino/ESP8266 smart home IoT, macOS CUPS printer drivers, and self-hosted remote desktop software.",
       "followUps": ["Tell me about 3D Printer & Robotic Arm", "Tell me about RDP-Link"]
     }
   ],
   "synonyms": {
-    "experience": ["work", "job", "jobs", "career", "company", "companies", "employment", "intern", "internship", "resume", "cv", "worked", "molecular", "infomize", "hubbroker", "eminent"],
-    "projects": ["project", "built", "build", "portfolio", "repos", "repositories", "github", "apps", "created", "made"],
-    "skills": ["skill", "tech", "stack", "technologies", "languages", "frameworks", "tools", "know", "expertise", "databricks", "rag", "llm"],
-    "education": ["study", "studied", "college", "university", "degree", "gtu", "cgpa", "school", "graduated"],
-    "contact": ["email", "mail", "reach", "hire", "connect", "message", "linkedin", "website", "phone", "call", "number"],
-    "bio": ["who", "about", "tarun", "intro", "introduction", "yourself", "summary", "profile"],
-    "certifications": ["cert", "certs", "certificate", "certificates", "coursera", "stanford", "award", "awards", "andrew ng"]
+    "experience": ["experience", "experiences", "work", "job", "jobs", "career", "history", "company", "companies", "employment", "intern", "internship", "worked", "molecular", "infomize", "hubbroker", "eminent", "geeky", "hupp"],
+    "projects": ["project", "projects", "built", "build", "portfolio", "repos", "repositories", "github", "apps", "created", "made"],
+    "skills": ["skill", "skills", "tech", "stack", "technologies", "languages", "frameworks", "tools", "know", "expertise", "databricks", "python", "pytorch", "fastapi"],
+    "education": ["education", "study", "studied", "college", "university", "degree", "gtu", "cgpa", "school", "graduated", "academics", "qualification"],
+    "certifications": ["certification", "certifications", "cert", "certs", "certificate", "certificates", "coursera", "stanford", "award", "awards", "andrew ng", "codevita"],
+    "contact": ["contact", "reach", "email", "mail", "phone", "call", "number", "mobile", "linkedin", "github", "website", "resume", "cv", "pdf", "location", "address", "city", "where"],
+    "bio": ["who", "about", "tarun", "intro", "introduction", "yourself", "summary", "profile", "background", "bio"]
   },
   "suggestedPrompts": [
     "Who is Tarun Mahajan?",
