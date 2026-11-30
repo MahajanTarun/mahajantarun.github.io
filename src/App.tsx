@@ -130,6 +130,12 @@ export function App() {
   }, [darkMode]);
 
   useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setChatExpanded(false);
+    }
+  }, []);
+
+  useEffect(() => {
     if (!autoScene) return;
     // 22s interval: long enough to enjoy each scene & read replies, dynamic enough to feel alive
     const timer = window.setInterval(() => {
