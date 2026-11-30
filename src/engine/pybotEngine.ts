@@ -71,9 +71,13 @@ const CHAT_SPEAK: Record<string, string> = {
   "u": "you",
   "abt": "about",
   "exp": "experience",
+  "experiance": "experience",
   "proj": "project",
   "projs": "projects",
+  "projets": "projects",
+  "projct": "project",
   "edu": "education",
+  "eduation": "education",
   "pls": "please",
   "plz": "please",
   "thx": "thanks",
@@ -81,6 +85,26 @@ const CHAT_SPEAK: Record<string, string> = {
   "repo": "repository",
   "repos": "repositories",
   "dl": "deep learning",
+  "pytoch": "pytorch",
+  "pytrch": "pytorch",
+  "databrcks": "databricks",
+  "databrick": "databricks",
+  "eminet": "eminent",
+  "forecsting": "forecasting",
+  "forecsts": "forecasting",
+  "certifcate": "certificate",
+  "certifcates": "certificates",
+  "resme": "resume",
+  "resum": "resume",
+  "contct": "contact",
+  "conatct": "contact",
+  "tel": "tell",
+  "skils": "skills",
+  "skil": "skill",
+  "technolgy": "technology",
+  "technolgies": "technologies",
+  "docment": "document",
+  "pharma": "pharmaceutical",
 };
 
 const STOP_WORDS = new Set([
@@ -90,11 +114,44 @@ const STOP_WORDS = new Set([
   "you", "your", "me", "my", "i", "he", "she", "it", "we", "they", "this", "that", "these", "those"
 ]);
 
+export function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (a.length === 0) return b.length;
+  if (b.length === 0) return a.length;
+  if (Math.abs(a.length - b.length) > 2) return 99;
+
+  const row: number[] = [];
+  for (let i = 0; i <= b.length; i++) row[i] = i;
+
+  for (let i = 1; i <= a.length; i++) {
+    let prev = i;
+    for (let j = 1; j <= b.length; j++) {
+      let val: number;
+      if (a[i - 1] === b[j - 1]) {
+        val = row[j - 1];
+      } else {
+        val = Math.min(row[j - 1] + 1, prev + 1, row[j] + 1);
+      }
+      row[j - 1] = prev;
+      prev = val;
+    }
+    row[b.length] = prev;
+  }
+  return row[b.length];
+}
+
+export function fuzzyMatchToken(token: string, target: string): boolean {
+  if (token === target) return true;
+  if (target.length <= 4) return false;
+  const dist = levenshtein(token, target);
+  return dist <= 1 || (target.length >= 7 && dist <= 2);
+}
+
 export function normalizeText(raw: string): string {
   const lower = raw.toLowerCase().trim();
   const cleaned = lower
     .replace(/['’]/g, "'")
-    .replace(/[^a-z0-9\s'._+-]/g, " ")
+    .replace(/[^a-z0-9\s'._+-/]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -122,8 +179,11 @@ function countKeywordHits(normalized: string, tokens: string[], keywords: string
       if (tokens.includes(k)) {
         hits += 1;
       } else {
+        // Direct regex or fuzzy match
         const regex = new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
         if (regex.test(normalized)) {
+          hits += 1;
+        } else if (tokens.some((t) => fuzzyMatchToken(t, k))) {
           hits += 1;
         }
       }
@@ -133,7 +193,7 @@ function countKeywordHits(normalized: string, tokens: string[], keywords: string
 }
 
 function hasFollowUpPronoun(normalized: string): boolean {
-  return /\b(it|that|this|them|more|details|link|url|tech|stack|github|repo|repository)\b/.test(
+  return /\b(it|that|this|them|more|details|link|url|tech|stack|github|repo|repository|tell me more|what else)\b/.test(
     normalized
   );
 }
@@ -150,7 +210,7 @@ function observe(raw: string, normalized: string, memory: BotMemory): void {
     memory.userName = candidateName;
   }
 
-  if (normalized.includes("reset") || normalized.includes("clear memory")) {
+  if (normalized.includes("reset") || normalized.includes("clear memory") || normalized === "/reset") {
     memory.activeEntity = undefined;
     memory.activeTopic = undefined;
   }
@@ -170,6 +230,42 @@ function runModules(
   const meaningfulTokens = tokens.filter((t) => !STOP_WORDS.has(t));
 
   // -------------------------------------------------------------
+  // 0. Slash Commands & Quick Discovery Helpers
+  // -------------------------------------------------------------
+  if (/^(\/help|help|\/menu|what can i ask|what can you do)\b/.test(normalized)) {
+    candidates.push({
+      module: "help",
+      priority: 99,
+      score: 1.0,
+      reply: `I'm **PyBot**, Tarun Mahajan's Knowledge Base assistant! Everything runs **100% locally in your browser** with zero LLMs.\n\nHere are the areas you can explore:\n• **💼 Experience**: Eminent AI Labs, Molecular Connections, Infomize – HubBroker, Geeky Bee, HUPP\n• **🚀 Projects**: PyBot, RDP-Link, Splandesk Canvas, Orbit Habit Tracker, Voice-Bot-App, 3D Printer\n• **⚡ Skills**: Generative AI & RAG, Databricks, PyTorch, PySpark, MLOps, Computer Vision, FastAPI\n• **🎓 Academics**: GTU B.E. (CGPA 7.8), Andrew Ng Deep Learning Specialization, Stanford ML\n• **📬 Contact**: Email, Phone, Location, LinkedIn, GitHub, and Resume PDF download\n• **💡 Deep Dives**: RAG evaluation, Databricks MLOps, PDF 3.0, Compound Image Analysis, PyBot vs LLM`,
+      followUps: [
+        "Who is Tarun Mahajan?",
+        "Tell me about Eminent AI Labs",
+        "Show featured projects",
+        "What is his work experience?",
+      ],
+    });
+  }
+
+  if (/^(\/random|random|tell me a fact|fun fact|random fact)\b/.test(normalized)) {
+    const facts = [
+      `Outside of production AI/ML, Tarun built a **3D printer and robotic arm** from scratch using Autodesk Fusion 360, RepRap, and Marlin firmware!`,
+      `Tarun created a modern **macOS 2026 CUPS driver** to keep classic HP LaserJet 1020 printers printing on newer Apple Silicon and Intel macOS systems!`,
+      `Tarun was awarded **Top Performer in JAVA Technologies** by TOPS Inc. and built a fully interactive 3D Rubik's Cube game in JavaFX!`,
+      `Tarun developed an Android app for **real-time exercise posture correction** using MobileNet V2-CPM via TensorFlow Lite with live audio spoken guidance!`,
+      `Tarun has **48+ public repositories on GitHub** spanning AI agents, self-hosted remote desktop systems, and offline utility tools.`,
+    ];
+    const pickedFact = facts[Math.floor(Math.random() * facts.length)];
+    candidates.push({
+      module: "random_fact",
+      priority: 95,
+      score: 0.98,
+      reply: `💡 **Engineering Fact:**\n\n${pickedFact}`,
+      followUps: ["Tell me another fact", "Show featured projects", "Who is Tarun?"],
+    });
+  }
+
+  // -------------------------------------------------------------
   // 1. Direct High-Precision Contact Handlers
   // -------------------------------------------------------------
   const asksPhone = /\b(phone|mobile|cell|call|whatsapp|contact number|telephone)\b/.test(normalized);
@@ -181,7 +277,8 @@ function runModules(
   const asksResume = /\b(cv|resume|pdf download|download cv|download resume|curriculum vitae)\b/.test(normalized) &&
     !/\b(computer vision|opencv|cv2|mini projects|cv projects)\b/.test(normalized);
   const asksWebsite = /\b(personal website|portfolio website|official website|site link)\b/.test(normalized);
-  const asksContactGeneral = /\b(how can i contact|get in touch|reach tarun|contact details|contact tarun|how to contact)\b/.test(normalized);
+  const asksContactGeneral = /\b(how can i contact|get in touch|reach tarun|contact details|contact tarun|how to contact|\/contact)\b/.test(normalized) ||
+    normalized === "contact" || normalized === "/contact";
 
   if (asksPhone) {
     candidates.push({
@@ -376,7 +473,9 @@ function runModules(
       } else {
         const qTokens = tokenize(nq).filter((t) => !STOP_WORDS.has(t));
         if (qTokens.length > 0 && meaningfulTokens.length > 0) {
-          const commonTokens = qTokens.filter((t) => meaningfulTokens.includes(t));
+          const commonTokens = qTokens.filter((t) =>
+            meaningfulTokens.some((mt) => mt === t || fuzzyMatchToken(mt, t))
+          );
           const tokenRatio = commonTokens.length / qTokens.length;
           if (tokenRatio >= 0.8 && (commonTokens.length >= 2 || (commonTokens.length === 1 && qTokens.length === 1))) {
             score = Math.max(score, 0.92);
@@ -408,10 +507,12 @@ function runModules(
   // 4. Specific Project & Follow-up module
   // -------------------------------------------------------------
   {
-    const isAskingAboutBotEngine = /\b(this bot|chatbot running|how does pybot|are you using an llm|chatgpt)\b/.test(normalized);
+    const isAskingAboutBotEngine = /\b(this bot|chatbot running|how does pybot|are you using an llm|chatgpt|vs llm|pybot vs)\b/.test(normalized);
+    const isComparison = /\b(vs|versus|difference between)\b/.test(normalized);
 
     const scoredProjects = kb.projects
       .map((proj) => {
+        if (isComparison) return { proj, score: 0 };
         let s = 0;
         const nameLower = proj.name.toLowerCase();
         if (normalized.includes(nameLower)) s += 0.95;
@@ -422,7 +523,7 @@ function runModules(
           }
           if (a.includes(" ")) {
             if (normalized.includes(a)) s += 0.90;
-          } else if (tokens.includes(a)) {
+          } else if (tokens.includes(a) || tokens.some((t) => fuzzyMatchToken(t, a))) {
             s += 0.88;
           }
         }
@@ -430,7 +531,7 @@ function runModules(
           const tl = t.toLowerCase();
           if (tl.includes(" ")) {
             if (normalized.includes(tl)) s += 0.20;
-          } else if (tokens.includes(tl)) {
+          } else if (tokens.includes(tl) || tokens.some((tok) => fuzzyMatchToken(tok, tl))) {
             s += 0.20;
           }
         }
@@ -451,8 +552,8 @@ function runModules(
         const repoText = p.repoUrl ? `\n\n**GitHub:** ${p.repoUrl}` : (p.demoUrl ? `\n\n**Website:** ${p.demoUrl}` : "");
         candidates.push({
           module: "project_detail",
-          priority: 89,
-          score: top.score,
+          priority: 95,
+          score: Math.max(top.score, 0.95),
           reply: `**${p.name}** (${p.year} · ${p.category}): ${p.summary}${detailsText}${repoText}`,
           cards: [{ type: "projects", items: [p] }],
           followUps: [
@@ -468,7 +569,7 @@ function runModules(
       } else {
         candidates.push({
           module: "projects_match",
-          priority: 80,
+          priority: 85,
           score: top.score,
           reply: `Here are the projects matching your query:`,
           cards: [{ type: "projects", items: matchedList }],
@@ -517,9 +618,13 @@ function runModules(
       "portfolio",
     ];
     const hits = countKeywordHits(normalized, tokens, projKeywords);
-    const asksProjectsDirect = /\b(projects|project|repos|repositories|portfolio|what have you built|what did you build|recent projects|2026 projects)\b/.test(normalized);
+    const hasSpecificProject = candidates.some((c) => c.module === "project_detail");
+    const isGeneralProjectsDirect = !hasSpecificProject && (
+      /^(\/projects|projects|featured projects|recent projects|2026 projects|what have you built|what did you build|show projects|list projects|portfolio)\b/.test(normalized) ||
+      /\b(show all projects|list all projects|browse projects|what are your projects|tell me about your projects|all projects|open source repositories|public repositories|github repos)\b/.test(normalized)
+    );
 
-    if (hits > 0 || asksProjectsDirect) {
+    if ((hits > 0 || isGeneralProjectsDirect) && !hasSpecificProject) {
       const wantsRecent = /\b(2026|2025|recent|latest|new)\b/.test(normalized);
       const items = wantsRecent
         ? kb.projects.filter((p) => p.year.includes("2026") || p.year.includes("2025"))
@@ -532,8 +637,8 @@ function runModules(
 
       candidates.push({
         module: "projects_overview",
-        priority: 76,
-        score: Math.min(0.92, 0.65 + hits * 0.12),
+        priority: isGeneralProjectsDirect ? 91 : 76,
+        score: isGeneralProjectsDirect ? 0.98 : Math.min(0.92, 0.65 + hits * 0.12),
         reply: introText,
         cards: [{ type: "projects", items: list }],
         followUps: [
@@ -615,7 +720,7 @@ function runModules(
   }
 
   // -------------------------------------------------------------
-  // 7. Skills & Specific Technology Matching
+  // 7. Skills & Specific Technology Matching (with Fuzzy Matching)
   // -------------------------------------------------------------
   {
     interface TechProfile {
@@ -747,11 +852,11 @@ function runModules(
         if (n.includes(" ")) {
           return normalized.includes(n);
         }
-        return tokens.includes(n) || normalized.includes(n);
+        return tokens.includes(n) || tokens.some((t) => fuzzyMatchToken(t, n)) || normalized.includes(n);
       })
     );
 
-    const isAskingBroadSkills = /\b(skills|skill|tech stack|technologies|tools|languages|frameworks|what do you know|expertise|what skills)\b/.test(normalized);
+    const isAskingBroadSkills = /\b(skills|skill|tech stack|technologies|tools|languages|frameworks|what do you know|expertise|what skills|\/skills)\b/.test(normalized);
 
     if (matchedProfile && (!isAskingBroadSkills || matchedProfile.names.some((n: string) => normalized.includes(n)))) {
       candidates.push({
@@ -930,7 +1035,7 @@ export function runBotTurn(
     };
   }
 
-  const fallbackReply = `I didn't find a direct rule or KB match for "${rawInput}" (remember, I run 100% locally without an LLM!). Try asking about Tarun's **projects** (like PyBot, RDP-Link, Splandesk Canvas), **work experience** (Eminent AI Labs, Molecular Connections), **skills**, **education**, or **contact info**.`;
+  const fallbackReply = `I didn't find a direct rule or KB match for "${rawInput}" (remember, I run 100% locally without an LLM!). Try asking about Tarun's **projects** (like PyBot, RDP-Link, Splandesk Canvas), **work experience** (Eminent AI Labs, Molecular Connections), **skills**, **education**, or type **/help** to see all options.`;
   memory.turns.push({ user: rawInput, bot: fallbackReply, module: "fallback" });
 
   return {

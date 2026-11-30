@@ -149,7 +149,46 @@ const testCases: TestCase[] = [
   { id: 109, category: "Chat", query: "Hello there!", expectedKeywords: ["Hi", "Knowledge Base"] },
   { id: 110, category: "Chat", query: "Good morning", expectedKeywords: ["Hi", "Tarun"] },
   { id: 111, category: "Chat", query: "Thank you so much!", expectedKeywords: ["welcome"] },
-  { id: 112, category: "Chat", query: "Bye bye", expectedKeywords: ["Bye"] }
+  { id: 112, category: "Chat", query: "Bye bye", expectedKeywords: ["Bye"] },
+
+  // 14. Curated Technical Deep Dives
+  { id: 113, category: "Deep Dive", query: "How do you evaluate RAG applications?", expectedKeywords: ["MRR", "NDCG", "faithfulness", "ground-truth"] },
+  { id: 114, category: "Deep Dive", query: "How do you do MLOps on Databricks?", expectedKeywords: ["Delta Lake", "MLflow", "Databricks Jobs", "CI/CD"] },
+  { id: 115, category: "Deep Dive", query: "Tell me about PDF 3.0", expectedKeywords: ["PDF 3.0", "MMDetection", "SpaCy", "30,000+"] },
+  { id: 116, category: "Deep Dive", query: "How does compound image analysis work?", expectedKeywords: ["Compound Image Analysis", "OpenCV", "molecular structures", "caption"] },
+  { id: 117, category: "Deep Dive", query: "What is your demand forecasting methodology?", expectedKeywords: ["ARIMA", "Prophet", "XGBoost", "LSTM", "RMSE", "MAPE"] },
+  { id: 118, category: "Deep Dive", query: "Tell me about AI generated text detection", expectedKeywords: ["perplexity", "burstiness", "transformer"] },
+  { id: 119, category: "Deep Dive", query: "Tell me about sentence conversion", expectedKeywords: ["active", "passive", "SpaCy", "rule-based"] },
+  { id: 120, category: "Deep Dive", query: "How do you analyze patents with AI?", expectedKeywords: ["infringement", "prior-art", "masking"] },
+  { id: 121, category: "Deep Dive", query: "Tell me about vehicle license plate detection", expectedKeywords: ["license plates", "OpenCV", "OCR", "Geeky Bee"] },
+  { id: 122, category: "Deep Dive", query: "Tell me about pose estimation with audio guidance", expectedKeywords: ["MobileNet V2-CPM", "TensorFlow Lite", "posture correction", "audio"] },
+  { id: 123, category: "Deep Dive", query: "How does RDP-Link work under the hood?", expectedKeywords: ["RDP-Link", "self-hosted relay", "remote desktop", "LAN"] },
+  { id: 124, category: "Deep Dive", query: "What is Splandesk Canvas?", expectedKeywords: ["Splandesk Canvas", "shared infinite canvas", "equations", "diagrams"] },
+  { id: 125, category: "Deep Dive", query: "Tell me about HP 1020 Mac driver", expectedKeywords: ["HP LaserJet 1020", "CUPS", "macOS"] },
+  { id: 126, category: "Deep Dive", query: "Tell me about PDF Unlocker", expectedKeywords: ["PDF Unlocker App", "offline", "decrypt"] },
+  { id: 127, category: "Deep Dive", query: "Tell me about No 2 Hinglish", expectedKeywords: ["No_2_Hinglish", "Hinglish", "Arabic numerals"] },
+  { id: 128, category: "Deep Dive", query: "PyBot vs LLM", expectedKeywords: ["Zero Cost", "Zero Latency", "Zero Hallucinations", "100% Privacy"] },
+  { id: 129, category: "Deep Dive", query: "PyTorch vs TensorFlow", expectedKeywords: ["PyTorch", "MMDetection", "TensorFlow Lite"] },
+  { id: 130, category: "Deep Dive", query: "Why Databricks for ML?", expectedKeywords: ["unified lakehouse", "PySpark", "Delta Lake", "MLflow"] },
+  { id: 131, category: "Deep Dive", query: "What are your consulting engagement models?", expectedKeywords: ["Eminent AI Labs", "AI Architecture", "Fractional CTO"] },
+  { id: 132, category: "Deep Dive", query: "Can Tarun be our fractional CTO?", expectedKeywords: ["Fractional CTO", "Eminent AI Labs", "AI roadmap"] },
+  { id: 133, category: "Deep Dive", query: "Where can I see your code?", expectedKeywords: ["github.com/MahajanTarun", "48+ public repositories"] },
+  { id: 134, category: "Deep Dive", query: "What is your engineering philosophy?", expectedKeywords: ["Addicted to challenges", "simplest", "rigorous evaluation"] },
+
+  // 15. Typo Tolerance & Chat-speak
+  { id: 135, category: "Typo Tolerance", query: "tell me abt pytoch", expectedKeywords: ["PyTorch", "MMDetection"] },
+  { id: 136, category: "Typo Tolerance", query: "do u know databrcks", expectedKeywords: ["Databricks", "PySpark", "MLflow"] },
+  { id: 137, category: "Typo Tolerance", query: "tell me about eminet ai labs", expectedKeywords: ["Eminent AI Labs", "Founder & CTO"] },
+  { id: 138, category: "Typo Tolerance", query: "how to contct tarun", expectedKeywords: ["tarunm201412@gmail.com", "+91 9601151703"] },
+  { id: 139, category: "Typo Tolerance", query: "can i see ur resme", expectedKeywords: ["Tarun_Mahajan_CV_2026.pdf"] },
+  { id: 140, category: "Typo Tolerance", query: "what are his skils", expectedKeywords: ["Generative AI", "Databricks", "Python"] },
+
+  // 16. Slash Commands & Quick Helpers
+  { id: 141, category: "Commands", query: "/help", expectedKeywords: ["PyBot", "Experience", "Projects", "Skills", "Academics", "Contact"] },
+  { id: 142, category: "Commands", query: "what can i ask", expectedKeywords: ["PyBot", "Experience", "Projects", "Skills"] },
+  { id: 143, category: "Commands", query: "/random", expectedKeywords: ["Engineering Fact"] },
+  { id: 144, category: "Commands", query: "/projects", expectedKeywords: ["featured projects", "PyBot", "RDP-Link"] },
+  { id: 145, category: "Commands", query: "/contact", expectedKeywords: ["tarunm201412@gmail.com", "+91 9601151703"] }
 ];
 
 console.log(`Running benchmark on ${testCases.length} queries...`);
