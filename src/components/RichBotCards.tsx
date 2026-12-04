@@ -1,16 +1,14 @@
 import {
-  CalendarOutlined,
-  DownloadOutlined,
-  EnvironmentOutlined,
-  GithubOutlined,
-  GlobalOutlined,
-  LinkedinOutlined,
-  MailOutlined,
-  PhoneOutlined,
-  TrophyOutlined,
-} from "@ant-design/icons";
-import { Progress, Space, Tag, Timeline } from "antd";
-import { ExternalLink } from "lucide-react";
+  Calendar as CalendarIcon,
+  Download as DownloadIcon,
+  ExternalLink,
+  Globe as GlobeIcon,
+  Mail as MailIcon,
+  MapPin as MapPinIcon,
+  Phone as PhoneIcon,
+  Trophy as TrophyIcon,
+} from "lucide-react";
+import { GithubIcon, LinkedinIcon, ProgressBar, Tag } from "@/components/lite";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -47,7 +45,7 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                       {safeHref(proj.repoUrl) ? (
                         <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
                           <a href={safeHref(proj.repoUrl)} target="_blank" rel="noreferrer">
-                            <GithubOutlined className="mr-1" />
+                            <GithubIcon className="mr-1 size-3.5 inline-block align-[-2px]" />
                             Repo
                             <ExternalLink className="ml-1 size-3" />
                           </a>
@@ -55,7 +53,7 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                       ) : safeHref(proj.demoUrl) ? (
                         <Button variant="outline" size="sm" asChild className="h-7 px-2.5 text-xs">
                           <a href={safeHref(proj.demoUrl)} target="_blank" rel="noreferrer">
-                            <GlobalOutlined className="mr-1" />
+                            <GlobeIcon className="mr-1 size-3.5 inline-block align-[-2px]" />
                             Website
                             <ExternalLink className="ml-1 size-3" />
                           </a>
@@ -83,39 +81,39 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
           return (
             <Card key={idx} className="border-border/70 bg-background/70 shadow-none">
               <CardContent className="pt-4 pb-2 px-4">
-                <Timeline
-                  items={card.items.map((exp) => ({
-                    color: "blue",
-                    children: (
-                      <div className="flex flex-col gap-1 pb-2">
-                        <div className="flex flex-wrap items-center justify-between gap-1">
-                          <span className="font-semibold text-sm text-foreground">
-                            {exp.role} · {exp.company}
-                          </span>
-                          <Badge variant="outline" className="text-[11px]">
-                            <CalendarOutlined className="mr-1" />
-                            {exp.period}
-                          </Badge>
-                        </div>
-                        <span className="text-xs text-muted-foreground flex items-center gap-1">
-                          <EnvironmentOutlined /> {exp.location}
-                        </span>
-                        <ul className="list-disc pl-4 mt-1 flex flex-col gap-0.5 text-xs text-muted-foreground">
-                          {exp.highlights.map((h, i) => (
-                            <li key={i}>{h}</li>
-                          ))}
-                        </ul>
-                        <div className="flex flex-wrap gap-1 mt-1">
-                          {exp.tech.map((t) => (
-                            <Tag key={t} color="geekblue" className="m-0 text-[11px]">
-                              {t}
-                            </Tag>
-                          ))}
-                        </div>
-                      </div>
-                    ),
-                  }))}
-                />
+                <ol className="relative border-l border-sky-300/70 dark:border-sky-700 ml-1.5">
+                  {card.items.map((exp) => (
+                    <li key={exp.id} className="pl-4 pb-1 relative">
+                      <span className="absolute -left-[5px] top-1.5 size-2.5 rounded-full border-2 border-sky-500 bg-background" />
+                  <div className="flex flex-col gap-1 pb-2">
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                      <span className="font-semibold text-sm text-foreground">
+                        {exp.role} · {exp.company}
+                      </span>
+                      <Badge variant="outline" className="text-[11px]">
+                        <CalendarIcon className="mr-1 size-3.5 inline-block align-[-2px]" />
+                        {exp.period}
+                      </Badge>
+                    </div>
+                    <span className="text-xs text-muted-foreground flex items-center gap-1">
+                      <MapPinIcon className="size-3.5 inline-block align-[-2px]" /> {exp.location}
+                    </span>
+                    <ul className="list-disc pl-4 mt-1 flex flex-col gap-0.5 text-xs text-muted-foreground">
+                      {exp.highlights.map((h, i) => (
+                        <li key={i}>{h}</li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-wrap gap-1 mt-1">
+                      {exp.tech.map((t) => (
+                        <Tag key={t} color="geekblue" className="m-0 text-[11px]">
+                          {t}
+                        </Tag>
+                      ))}
+                    </div>
+                  </div>
+                    </li>
+                  ))}
+                </ol>
               </CardContent>
             </Card>
           );
@@ -131,7 +129,7 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                       <CardTitle className="text-xs font-semibold">{group.category}</CardTitle>
                       {typeof group.proficiency === "number" && (
                         <div className="w-24">
-                          <Progress percent={group.proficiency} size="small" showInfo={false} />
+                          <ProgressBar percent={group.proficiency} />
                         </div>
                       )}
                     </div>
@@ -186,7 +184,7 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                 {card.items.map((c) => (
                   <div key={c.id} className="flex items-start justify-between gap-2">
                     <div className="flex items-start gap-2">
-                      <TrophyOutlined className="mt-0.5 text-amber-500" />
+                      <TrophyIcon className="mt-0.5 text-amber-500 size-3.5 inline-block align-[-2px]" />
                       <div>
                         <div className="text-xs font-semibold">{c.title}</div>
                         <div className="text-xs text-muted-foreground">{c.issuer}</div>
@@ -206,17 +204,17 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
           return (
             <Card key={idx} className="border-border/70 bg-background/70 shadow-none">
               <CardContent className="p-4 flex flex-col gap-2">
-                <Space wrap size="small">
+                <div className="flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" asChild>
                     <a href={`mailto:${card.email}`}>
-                      <MailOutlined className="mr-1.5" />
+                      <MailIcon className="mr-1.5 size-3.5 inline-block align-[-2px]" />
                       {card.email}
                     </a>
                   </Button>
                   {card.phone && (
                     <Button variant="outline" size="sm" asChild>
                       <a href={`tel:${card.phone.replace(/\s+/g, "")}`}>
-                        <PhoneOutlined className="mr-1.5" />
+                        <PhoneIcon className="mr-1.5 size-3.5 inline-block align-[-2px]" />
                         {card.phone}
                       </a>
                     </Button>
@@ -224,30 +222,30 @@ export function RichBotCards({ cards, onQuickAsk }: RichBotCardsProps) {
                   {card.linkedin && (
                     <Button variant="outline" size="sm" asChild>
                       <a href={card.linkedin} target="_blank" rel="noreferrer">
-                        <LinkedinOutlined className="mr-1.5" />
+                        <LinkedinIcon className="mr-1.5 size-3.5 inline-block align-[-2px]" />
                         LinkedIn
                       </a>
                     </Button>
                   )}
                   <Button variant="outline" size="sm" asChild>
                     <a href={card.github} target="_blank" rel="noreferrer">
-                      <GithubOutlined className="mr-1.5" />
+                      <GithubIcon className="mr-1.5 size-3.5 inline-block align-[-2px]" />
                       GitHub
                     </a>
                   </Button>
                   <Button variant="outline" size="sm" asChild>
                     <a href={card.website} target="_blank" rel="noreferrer">
-                      <GlobalOutlined className="mr-1.5" />
+                      <GlobeIcon className="mr-1.5 size-3.5 inline-block align-[-2px]" />
                       Website
                     </a>
                   </Button>
                   <Button variant="default" size="sm" asChild>
                     <a href={card.resumeUrl} target="_blank" rel="noreferrer">
-                      <DownloadOutlined className="mr-1.5" />
+                      <DownloadIcon className="mr-1.5 size-3.5 inline-block align-[-2px]" />
                       Resume PDF
                     </a>
                   </Button>
-                </Space>
+                </div>
               </CardContent>
             </Card>
           );

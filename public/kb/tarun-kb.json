@@ -45,9 +45,9 @@
       "id": "eminent-ai-labs",
       "company": "Eminent AI Labs Private Limited",
       "role": "Founder & CTO",
-      "period": "Present",
+      "period": "Present (side venture)",
       "location": "India",
-      "summary": "Leading technology vision, AI/ML architecture, and product engineering at Eminent AI Labs Private Limited.",
+      "summary": "Leading technology vision, AI/ML architecture, and product engineering at Eminent AI Labs Private Limited. For now, Tarun manages Eminent AI Labs' operations on the side as its Founder & CTO, alongside his full-time Machine Learning Engineer role at Molecular Connections.",
       "highlights": [
         "Spearheading AI/ML strategy, agentic systems, RAG architectures, and scalable production AI solutions.",
         "Building and delivering end-to-end applied AI products and consulting engagements."
@@ -1080,7 +1080,7 @@
         "ai consultant",
         "current gig"
       ],
-      "answer": "Tarun is currently **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com), leading applied AI and RAG/agent architectures. He also works as an **AI/ML Consultant, Data Scientist and Machine Learning Engineer**.",
+      "answer": "Tarun is a **Machine Learning Engineer at Molecular Connections PVT LTD** (since July 2021), and he is also **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com), whose operations he currently manages on the side. He also works as an **AI/ML Consultant and Data Scientist**.",
       "followUps": [
         "What is Eminent AI Labs?",
         "Show work experience",
@@ -1325,7 +1325,7 @@
         "own company",
         "founded"
       ],
-      "answer": "Tarun Mahajan is the **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com | LinkedIn: https://www.linkedin.com/company/eminent-ai-labs). Eminent AI Labs focuses on applied AI, RAG architectures, agentic workflows, and delivering scalable enterprise AI products.",
+      "answer": "Tarun Mahajan is the **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com | LinkedIn: https://www.linkedin.com/company/eminent-ai-labs). Eminent AI Labs focuses on applied AI, RAG architectures, agentic workflows, and delivering scalable enterprise AI products. For now, Tarun manages Eminent AI Labs' operations on the side as its Founder & CTO, alongside his full-time Machine Learning Engineer role at Molecular Connections.",
       "followUps": [
         "Show work experience",
         "How can I contact Tarun?",
@@ -2308,6 +2308,36 @@
       "followUps": [
         "Who is Tarun Mahajan?",
         "What are his hobbies?"
+      ]
+    },
+    {
+      "id": "dual-role-qa",
+      "topic": "experience",
+      "questions": [
+        "is he still at molecular connections",
+        "does he work at molecular connections and eminent ai labs at the same time",
+        "is eminent ai labs his full time job",
+        "how does he manage both roles"
+      ],
+      "keywords": [
+        "both roles",
+        "two roles",
+        "two jobs",
+        "same time",
+        "overlap",
+        "full time",
+        "full-time",
+        "side venture",
+        "side business",
+        "still at molecular",
+        "still working at molecular",
+        "molecular and eminent",
+        "eminent and molecular"
+      ],
+      "answer": "Yes, the two roles overlap. Tarun works full-time as a **Machine Learning Engineer at Molecular Connections** (since July 2021). For now, he manages **Eminent AI Labs'** operations on the side as its **Founder & CTO**.",
+      "followUps": [
+        "What did you do at Molecular Connections?",
+        "Tell me about Eminent AI Labs"
       ]
     }
   ],

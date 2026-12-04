@@ -1,22 +1,14 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
-  ClearOutlined,
-  DownloadOutlined,
-  GithubOutlined,
-  GlobalOutlined,
-  LinkedinOutlined,
-  LockOutlined,
-  SendOutlined,
-  SettingOutlined,
-} from "@ant-design/icons";
-import {
-  ConfigProvider,
-  Popover,
-  Select,
-  Switch,
-  Tag,
-  theme as antTheme,
-} from "antd";
+  Download as DownloadIcon,
+  Eraser as EraserIcon,
+  Globe as GlobeIcon,
+  Lock as LockIcon,
+  Send as SendIcon,
+  Settings as SettingsIcon,
+} from "lucide-react";
+import { Popover as PopoverPrimitive } from "radix-ui";
+import { GithubIcon, LinkedinIcon, Switch, Tag } from "@/components/lite";
 import {
   ChevronDown,
   ChevronUp,
@@ -279,22 +271,24 @@ export function App() {
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-muted-foreground">Global Landscape</span>
           <span className="text-[11px] text-muted-foreground flex items-center gap-1">
-            Shuffle <Switch size="small" checked={autoScene} onChange={setAutoScene} />
+            Shuffle <Switch label="Shuffle landscapes" checked={autoScene} onChange={setAutoScene} />
           </span>
         </div>
-        <Select
-          size="small"
-          className="w-full"
+        <select
+          aria-label="Landscape scene"
+          className="w-full h-7 rounded-md border bg-background px-2 text-xs"
           value={scene}
-          onChange={(v) => {
+          onChange={(e) => {
             setAutoScene(false);
-            setScene(v as PixelScene);
+            setScene(e.target.value as PixelScene);
           }}
-          options={SCENE_ORDER.map((key) => ({
-            label: SCENE_META[key].label,
-            value: key,
-          }))}
-        />
+        >
+          {SCENE_ORDER.map((key) => (
+            <option key={key} value={key}>
+              {SCENE_META[key].label}
+            </option>
+          ))}
+        </select>
       </div>
 
       <Separator />
@@ -303,21 +297,21 @@ export function App() {
         <span className="flex items-center gap-1.5">
           <Terminal className="size-3.5" /> Engine Trace
         </span>
-        <Switch size="small" checked={showTrace} onChange={setShowTrace} />
+        <Switch label="Engine trace" checked={showTrace} onChange={setShowTrace} />
       </div>
 
       <div className="flex items-center justify-between text-xs">
         <span className="flex items-center gap-1.5">
           {darkMode ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />} Dark Mode
         </span>
-        <Switch size="small" checked={darkMode} onChange={setDarkMode} />
+        <Switch label="Dark mode" checked={darkMode} onChange={setDarkMode} />
       </div>
 
       <Separator />
 
       <div className="flex items-center justify-between gap-2">
         <Button variant="outline" size="sm" onClick={handleReset} className="flex-1 h-7 text-xs">
-          <ClearOutlined className="mr-1" /> Reset Chat
+          <EraserIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> Reset Chat
         </Button>
         <Button
           variant="outline"
@@ -325,18 +319,13 @@ export function App() {
           onClick={() => setStudioOpen(true)}
           className="flex-1 h-7 text-xs"
         >
-          <LockOutlined className="mr-1" /> KB Studio
+          <LockIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> KB Studio
         </Button>
       </div>
     </div>
   );
 
   return (
-    <ConfigProvider
-      theme={{
-        algorithm: darkMode ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm,
-      }}
-    >
       <TooltipProvider>
         <div className={`relative h-screen w-screen overflow-hidden transition-colors duration-1000 ${skyClass} text-foreground`}>
           {/* Full-Screen Pixel World */}
@@ -379,38 +368,45 @@ export function App() {
                 {kb.profile.linkedin && (
                   <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-xs rounded-full hidden sm:inline-flex">
                     <a href={kb.profile.linkedin} target="_blank" rel="noreferrer">
-                      <LinkedinOutlined className="mr-1" /> LinkedIn
+                      <LinkedinIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> LinkedIn
                     </a>
                   </Button>
                 )}
                 <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-xs rounded-full hidden sm:inline-flex">
                   <a href={kb.profile.github} target="_blank" rel="noreferrer">
-                    <GithubOutlined className="mr-1" /> GitHub
+                    <GithubIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> GitHub
                   </a>
                 </Button>
                 {kb.profile.companyWebsite && (
                   <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-xs rounded-full hidden md:inline-flex">
                     <a href={kb.profile.companyWebsite} target="_blank" rel="noreferrer">
-                      <GlobalOutlined className="mr-1" /> Eminent AI
+                      <GlobeIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> Eminent AI
                     </a>
                   </Button>
                 )}
                 <Button variant="ghost" size="sm" asChild className="h-7 px-2 text-xs rounded-full">
                   <a href={kb.profile.resumeUrl} target="_blank" rel="noreferrer">
-                    <DownloadOutlined className="mr-1" /> CV
+                    <DownloadIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> CV
                   </a>
                 </Button>
 
-                <Popover
-                  content={settingsContent}
-                  title="Stage & Chat Settings"
-                  trigger="click"
-                  placement="bottomRight"
-                >
-                  <Button variant="secondary" size="sm" className="h-7 px-2.5 text-xs rounded-full">
-                    <SettingOutlined className="mr-1" /> Settings
-                  </Button>
-                </Popover>
+                <PopoverPrimitive.Root>
+                  <PopoverPrimitive.Trigger asChild>
+                    <Button variant="secondary" size="sm" className="h-7 px-2.5 text-xs rounded-full">
+                      <SettingsIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> Settings
+                    </Button>
+                  </PopoverPrimitive.Trigger>
+                  <PopoverPrimitive.Portal>
+                    <PopoverPrimitive.Content
+                      align="end"
+                      sideOffset={8}
+                      className="z-50 rounded-xl border bg-popover text-popover-foreground p-3 shadow-lg outline-none"
+                    >
+                      <div className="text-xs font-semibold mb-2">Stage &amp; Chat Settings</div>
+                      {settingsContent}
+                    </PopoverPrimitive.Content>
+                  </PopoverPrimitive.Portal>
+                </PopoverPrimitive.Root>
               </div>
             </header>
 
@@ -542,7 +538,7 @@ export function App() {
                           onClick={handleReset}
                           className="h-7 px-2 text-xs rounded-full text-muted-foreground hover:text-foreground"
                         >
-                          <ClearOutlined className="mr-1" /> Reset
+                          <EraserIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> Reset
                         </Button>
                         <Button
                           variant="secondary"
@@ -663,7 +659,7 @@ export function App() {
                       disabled={!input.trim()}
                       className="h-9 px-4 rounded-full"
                     >
-                      <SendOutlined className="mr-1.5" />
+                      <SendIcon className="mr-1.5 size-3.5 inline-block align-[-2px]" />
                       Ask
                     </Button>
                   </form>
@@ -688,7 +684,7 @@ export function App() {
                       onClick={handleReset}
                       className="h-6 px-2 text-[11px] rounded-full text-muted-foreground hover:text-foreground"
                     >
-                      <ClearOutlined className="mr-1" /> Reset
+                      <EraserIcon className="mr-1 size-3.5 inline-block align-[-2px]" /> Reset
                     </Button>
                     <Button
                       variant="ghost"
@@ -809,7 +805,7 @@ export function App() {
                     disabled={!input.trim()}
                     className="h-9 px-4 rounded-full"
                   >
-                    <SendOutlined className="mr-1.5" />
+                    <SendIcon className="mr-1.5 size-3.5 inline-block align-[-2px]" />
                     Ask
                   </Button>
                 </form>
@@ -841,12 +837,12 @@ export function App() {
                 onClose={() => setStudioOpen(false)}
                 kb={kb}
                 onApplyKb={(nextKb) => setKb(nextKb)}
+                darkMode={darkMode}
               />
             </Suspense>
           )}
         </div>
       </TooltipProvider>
-    </ConfigProvider>
   );
 }
 

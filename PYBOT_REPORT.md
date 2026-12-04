@@ -100,6 +100,8 @@ All facts come from the CV or the README/description of each repo.
 
 ## Remaining limits / suggestions
 - The blind score shows roughly 1 in 10 brand-new phrasings can still miss. Logging real visitor queries that hit the fallback (kept local, or opt-in) would be the best source for the next round.
-- Splandesk Canvas points to `penecho`, which is a fork; check whether you want it presented as your own project.
-- The KB shows both "Molecular Connections, July 2021 – Present" and "Founder & CTO, Present". Confirm this overlap is intended.
-- antd adds 805 kB to the bundle (Vite warns about it). Lazy-loading it or switching to lighter components would speed up mobile first load.
+
+## Follow-up (2026-12-04)
+- Splandesk Canvas stays in the KB with no repository link and no fork/penecho reference (a test enforces this).
+- Overlap of the two roles is now explained: he is full-time ML Engineer at Molecular Connections and, for now, manages Eminent AI Labs' operations on the side as Founder & CTO (new `dual-role-qa`, updated current-role and Eminent answers).
+- **Performance**: antd is no longer loaded on first visit. The first page used Tag, Progress, Timeline, Space, Popover, Select, Switch and @ant-design/icons; these are replaced by small Tailwind components (`src/components/lite.tsx`), a Radix popover, a native select and lucide/inline-SVG icons. antd now loads only when the owner opens KB Studio. First-load JS went from ~1,030 kB (331 kB gzipped) to ~516 kB (168 kB gzipped).

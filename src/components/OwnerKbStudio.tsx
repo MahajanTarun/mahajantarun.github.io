@@ -12,6 +12,7 @@ import {
 import {
   Alert as AntAlert,
   Button as AntButton,
+  ConfigProvider,
   Divider,
   Input as AntInput,
   Modal,
@@ -21,6 +22,7 @@ import {
   Tabs as AntTabs,
   Tag,
   message,
+  theme as antTheme,
 } from "antd";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,11 +39,12 @@ interface OwnerKbStudioProps {
   onClose: () => void;
   kb: TarunKnowledgeBase;
   onApplyKb: (nextKb: TarunKnowledgeBase) => void;
+  darkMode?: boolean;
 }
 
 const SESSION_TOKEN_KEY = "tarun_kb_gh_token";
 
-export function OwnerKbStudio({ open, onClose, kb, onApplyKb }: OwnerKbStudioProps) {
+export function OwnerKbStudio({ open, onClose, kb, onApplyKb, darkMode = false }: OwnerKbStudioProps) {
   const [token, setToken] = useState<string>(() => sessionStorage.getItem(SESSION_TOKEN_KEY) ?? "");
   const [verifying, setVerifying] = useState(false);
   const [publishing, setPublishing] = useState(false);
@@ -254,6 +257,7 @@ export function OwnerKbStudio({ open, onClose, kb, onApplyKb }: OwnerKbStudioPro
   };
 
   return (
+    <ConfigProvider theme={{ algorithm: darkMode ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm }}>
     <Modal
       open={open}
       onCancel={onClose}
@@ -682,5 +686,6 @@ export function OwnerKbStudio({ open, onClose, kb, onApplyKb }: OwnerKbStudioPro
         </div>
       )}
     </Modal>
+    </ConfigProvider>
   );
 }

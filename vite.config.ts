@@ -16,10 +16,9 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("node_modules/antd") || id.includes("node_modules/@ant-design")) {
-            return "antd";
-          }
-          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom")) {
+          // antd is intentionally not chunked here: it is only used by the lazy-loaded
+          // KB Studio, so the bundler keeps it out of the first page load.
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) {
             return "react-vendor";
           }
         },
