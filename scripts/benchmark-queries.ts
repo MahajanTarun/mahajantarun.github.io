@@ -70,7 +70,7 @@ const testCases: TestCase[] = [
   { id: 48, category: "Projects", query: "Tell me about SMART HOUSE IoT project", expectedKeywords: ["SMART HOUSE", "Arduino", "NodeMCU", "ESP8266"] },
   { id: 49, category: "Projects", query: "What is the 3D Rubik's Cube JavaFX project?", expectedKeywords: ["Rubik", "JavaFX", "3D"] },
   { id: 50, category: "Projects", query: "Tell me about your computer vision projects", expectedKeywords: ["Tokyo", "MediaPipe", "Face-Swap", "DragGAN"] },
-  { id: 51, category: "Projects", query: "Do you have open source repositories on GitHub?", expectedKeywords: ["48+", "github.com/MahajanTarun"] },
+  { id: 51, category: "Projects", query: "Do you have open source repositories on GitHub?", expectedKeywords: ["55+", "github.com/MahajanTarun"] },
 
   // 5. Technical Skills
   { id: 52, category: "Skills", query: "What skills do you have?", expectedKeywords: ["Generative AI", "Databricks", "Python", "PyTorch"] },
@@ -172,7 +172,7 @@ const testCases: TestCase[] = [
   { id: 130, category: "Deep Dive", query: "Why Databricks for ML?", expectedKeywords: ["unified lakehouse", "PySpark", "Delta Lake", "MLflow"] },
   { id: 131, category: "Deep Dive", query: "What are your consulting engagement models?", expectedKeywords: ["Eminent AI Labs", "AI Architecture", "Fractional CTO"] },
   { id: 132, category: "Deep Dive", query: "Can Tarun be our fractional CTO?", expectedKeywords: ["Fractional CTO", "Eminent AI Labs", "AI roadmap"] },
-  { id: 133, category: "Deep Dive", query: "Where can I see your code?", expectedKeywords: ["github.com/MahajanTarun", "48+ public repositories"] },
+  { id: 133, category: "Deep Dive", query: "Where can I see your code?", expectedKeywords: ["github.com/MahajanTarun", "55+ public repositories"] },
   { id: 134, category: "Deep Dive", query: "What is your engineering philosophy?", expectedKeywords: ["Addicted to challenges", "simplest", "rigorous evaluation"] },
 
   // 15. Typo Tolerance & Chat-speak

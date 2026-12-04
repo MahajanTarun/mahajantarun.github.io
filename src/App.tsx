@@ -55,17 +55,45 @@ interface ChatMessage {
   timestamp: string;
 }
 
+const LINK_RE = /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)|(https?:\/\/[^\s)*,]+[^\s)*,.])|\b([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})\b/gi;
+
+function linkify(text: string, keyPrefix: string) {
+  const out: React.ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  LINK_RE.lastIndex = 0;
+  while ((m = LINK_RE.exec(text)) !== null) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const [, label, mdUrl, bareUrl, email] = m;
+    const href = mdUrl ?? bareUrl ?? `mailto:${email}`;
+    const external = /^https?:/.test(href);
+    out.push(
+      <a
+        key={`${keyPrefix}-${m.index}`}
+        href={href}
+        className="underline underline-offset-2 hover:opacity-80 break-all"
+        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      >
+        {label ?? bareUrl ?? email}
+      </a>
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
 function renderFormattedText(text: string) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={i} className="font-semibold text-foreground">
-          {part.slice(2, -2)}
+          {linkify(part.slice(2, -2), `b${i}`)}
         </strong>
       );
     }
-    return <span key={i}>{part}</span>;
+    return <span key={i}>{linkify(part, `t${i}`)}</span>;
   });
 }
 

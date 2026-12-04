@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0",
-  "lastUpdated": "2026-11-29",
+  "version": "2.1.0",
+  "lastUpdated": "2026-12-04",
   "profile": {
     "name": "Tarun Mahajan",
     "handle": "MahajanTarun",
@@ -23,7 +23,7 @@
       "Founder & CTO at Eminent AI Labs Private Limited (eminentailabs.com)",
       "6+ years building production AI/ML across RAG LLMs, NLP, Computer Vision, Forecasting, and Semantic Search",
       "Deep expertise in Databricks (PySpark, MLflow, Delta Lake), AzureML, AWS, FastAPI, and CI/CD MLOps",
-      "48+ public GitHub repositories including PyBot, RDP-Link, Splandesk Canvas, Voice-Bot-App, and Orbit Habit Tracker"
+      "55+ public GitHub repositories including SplitTrack AI, PyBot, RDP-Link, Voice-Bot-App, and Orbit Habit Tracker"
     ]
   },
   "education": [
@@ -52,7 +52,15 @@
         "Spearheading AI/ML strategy, agentic systems, RAG architectures, and scalable production AI solutions.",
         "Building and delivering end-to-end applied AI products and consulting engagements."
       ],
-      "tech": ["Generative AI", "Agentic AI", "RAG", "LLMs", "MLOps", "Python", "Cloud Architecture"],
+      "tech": [
+        "Generative AI",
+        "Agentic AI",
+        "RAG",
+        "LLMs",
+        "MLOps",
+        "Python",
+        "Cloud Architecture"
+      ],
       "website": "https://www.eminentailabs.com",
       "linkedin": "https://www.linkedin.com/company/eminent-ai-labs"
     },
@@ -72,7 +80,22 @@
         "Implemented AI-Generated Text Detection, LLM passive/active sentence conversion tools with rule-based validation, and patent infringement detection & sensitive info masking.",
         "Managed end-to-end MLOps on Databricks (MLflow tracking/registry, Databricks Jobs & Workflows, CI/CD) and large-scale PDF parsing."
       ],
-      "tech": ["Databricks", "PySpark", "MLflow", "Delta Lake", "RAG", "LLMs", "SpaCy", "Transformers", "Vector DBs", "ARIMA", "Prophet", "XGBoost", "LSTM", "Computer Vision"]
+      "tech": [
+        "Databricks",
+        "PySpark",
+        "MLflow",
+        "Delta Lake",
+        "RAG",
+        "LLMs",
+        "SpaCy",
+        "Transformers",
+        "Vector DBs",
+        "ARIMA",
+        "Prophet",
+        "XGBoost",
+        "LSTM",
+        "Computer Vision"
+      ]
     },
     {
       "id": "infomize-hubbroker",
@@ -89,7 +112,20 @@
         "Set up production-grade web servers using Nginx, Gunicorn, and Uvicorn with FastAPI and Flask backends.",
         "Led large-scale annotation efforts (LabelImg, VoTT, SuperAnnotate), mentored junior engineers, and participated in AI recruitment."
       ],
-      "tech": ["PyTorch", "MMDetection", "SpaCy", "Databricks", "PySpark", "AzureML", "AWS", "FastAPI", "Flask", "Nginx", "Gunicorn", "Uvicorn"]
+      "tech": [
+        "PyTorch",
+        "MMDetection",
+        "SpaCy",
+        "Databricks",
+        "PySpark",
+        "AzureML",
+        "AWS",
+        "FastAPI",
+        "Flask",
+        "Nginx",
+        "Gunicorn",
+        "Uvicorn"
+      ]
     },
     {
       "id": "geeky-bee-ai",
@@ -104,7 +140,17 @@
         "Created Snapchat-like facial landmark detection application using Google Mobile Vision APIs.",
         "Developed Android application for real-time body pose detection using MobileNet V2-CPM via TensorFlow Lite with audio guidance."
       ],
-      "tech": ["Python", "TensorFlow", "TensorFlow Lite", "MobileNet SSD", "MobileNet V2-CPM", "OpenCV", "OCR", "Google Mobile Vision", "Android"]
+      "tech": [
+        "Python",
+        "TensorFlow",
+        "TensorFlow Lite",
+        "MobileNet SSD",
+        "MobileNet V2-CPM",
+        "OpenCV",
+        "OCR",
+        "Google Mobile Vision",
+        "Android"
+      ]
     },
     {
       "id": "hupp-technologies",
@@ -116,7 +162,13 @@
       "highlights": [
         "Developed web and mobile applications using JavaScript, Angular 4, Node.js, Ionic, and Firebase for clients across the globe."
       ],
-      "tech": ["JavaScript", "Angular 4", "Node.js", "Ionic", "Firebase"]
+      "tech": [
+        "JavaScript",
+        "Angular 4",
+        "Node.js",
+        "Ionic",
+        "Firebase"
+      ]
     }
   ],
   "skills": [
@@ -124,42 +176,139 @@
       "id": "genai-llms",
       "category": "Generative AI, LLMs & Agentic Systems",
       "proficiency": 95,
-      "items": ["RAG Applications", "Agentic AI Systems", "LLM Fine-tuning", "Prompt Engineering", "Chatbots & QnA Systems", "Summarization", "Document Generation", "LLM Evaluation", "Rule-based Bots (PyBot)"],
+      "items": [
+        "RAG Applications",
+        "Agentic AI Systems",
+        "LLM Fine-tuning",
+        "Prompt Engineering",
+        "Chatbots & QnA Systems",
+        "Summarization",
+        "Document Generation",
+        "LLM Evaluation",
+        "Rule-based Bots (PyBot)"
+      ],
       "description": "Production RAG pipelines, multi-agent workflows, evaluation, and deterministic rule-based assistants."
     },
     {
       "id": "ml-ai",
       "category": "Machine Learning & Forecasting",
       "proficiency": 92,
-      "items": ["Scikit-Learn", "TensorFlow", "PyTorch", "Keras", "ARIMA", "Prophet", "LSTM", "XGBoost", "LightGBM", "Time-Series Analysis", "Backtesting", "Feature Engineering"],
+      "items": [
+        "NumPy",
+        "Pandas",
+        "Scikit-Learn",
+        "TensorFlow",
+        "PyTorch",
+        "Keras",
+        "ARIMA",
+        "Prophet",
+        "LSTM",
+        "XGBoost",
+        "LightGBM",
+        "Time-Series Analysis",
+        "Backtesting",
+        "Feature Engineering"
+      ],
       "description": "Classical ML, deep learning, and large-scale demand & supply forecasting."
     },
     {
       "id": "nlp-cv",
       "category": "NLP & Computer Vision",
       "proficiency": 90,
-      "items": ["SpaCy", "NLTK", "Transformers", "NER & Span Categorization", "Semantic Search", "Vector Databases", "OpenCV", "MMDetection (FasterRCNN, RetinaNet, CascadedRCNN)", "MediaPipe", "OCR", "Pose Estimation"],
+      "items": [
+        "SpaCy",
+        "NLTK",
+        "Transformers",
+        "NER & Span Categorization",
+        "Semantic Search",
+        "Vector Databases",
+        "OpenCV",
+        "MMDetection (FasterRCNN, RetinaNet, CascadedRCNN)",
+        "MediaPipe",
+        "OCR",
+        "Pose Estimation"
+      ],
       "description": "Scientific & pharmaceutical NER, semantic search, document layout detection, and real-time mobile CV."
     },
     {
       "id": "databricks-mlops",
       "category": "Databricks, Big Data & Cloud MLOps",
       "proficiency": 90,
-      "items": ["Databricks", "PySpark", "MLflow", "Delta Lake", "AzureML", "Azure", "AWS", "CI/CD (CT/CD)", "ZenML", "Docker", "Model Serving"],
+      "items": [
+        "Databricks",
+        "PySpark",
+        "MLflow",
+        "Delta Lake",
+        "AzureML",
+        "Azure",
+        "AWS",
+        "CI/CD (CT/CD)",
+        "ZenML",
+        "Docker",
+        "Model Serving"
+      ],
       "description": "End-to-end MLOps, distributed batch ingestion across millions of documents, and cloud deployments."
+    },
+    {
+      "id": "audio-speech",
+      "category": "Audio, Speech & Music AI",
+      "items": [
+        "Whisper (faster-whisper)",
+        "IndicConformer ASR",
+        "Demucs Source Separation",
+        "librosa",
+        "basic-pitch (MIDI)",
+        "Beat This! (beat tracking)",
+        "Voice Bots"
+      ],
+      "description": "Speech-to-text across Indian languages, instrument stem separation, and music analysis (SplitTrack AI, Voice-Bot-App)."
     },
     {
       "id": "web-backend-mobile",
       "category": "Languages, Web, Backend & Edge/Mobile",
       "proficiency": 88,
-      "items": ["Python", "SQL", "JavaScript", "TypeScript", "Java", "C++", "FastAPI", "Flask", "Node.js", "React", "Angular (JS/2/4)", "Nginx", "Gunicorn", "Uvicorn", "Android", "TensorFlow Lite", "Ionic", "React Native"],
+      "items": [
+        "Python",
+        "SQL",
+        "JavaScript",
+        "TypeScript",
+        "Java",
+        "C++",
+        "FastAPI",
+        "Flask",
+        "Node.js",
+        "React",
+        "Angular (JS/2/4)",
+        "Nginx",
+        "Gunicorn",
+        "Uvicorn",
+        "Android",
+        "TensorFlow Lite",
+        "Ionic",
+        "React Native",
+        "Next.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Firebase"
+      ],
       "description": "Production AI APIs, full-stack web apps, and on-device mobile AI."
     },
     {
       "id": "data-hardware",
       "category": "Data Annotation, Systems & Hardware/IoT",
       "proficiency": 80,
-      "items": ["LabelImg", "VoTT", "SuperAnnotate", "Arduino", "NodeMCU-ESP8266", "Raspberry Pi", "RepRap & Marlin", "Autodesk Fusion 360", "macOS CUPS Drivers", "Self-hosted RDP Relays"],
+      "items": [
+        "LabelImg",
+        "VoTT",
+        "SuperAnnotate",
+        "Arduino",
+        "NodeMCU-ESP8266",
+        "Raspberry Pi",
+        "RepRap & Marlin",
+        "Autodesk Fusion 360",
+        "macOS CUPS Drivers",
+        "Self-hosted RDP Relays"
+      ],
       "description": "Large-scale dataset curation, systems tooling, and DIY robotics/IoT."
     }
   ],
@@ -176,9 +325,74 @@
         "LinkedIn: https://www.linkedin.com/company/eminent-ai-labs",
         "For consulting, partnerships, and engineering collaborations, contact Tarun at: tarunm201412@gmail.com"
       ],
-      "tech": ["Generative AI", "RAG", "Agentic AI", "MLOps", "Enterprise AI"],
+      "tech": [
+        "Generative AI",
+        "RAG",
+        "Agentic AI",
+        "MLOps",
+        "Enterprise AI"
+      ],
       "demoUrl": "https://www.eminentailabs.com",
-      "aliases": ["eminent", "eminent ai", "eminent ai labs", "startup", "company"]
+      "aliases": [
+        "eminent",
+        "eminent ai",
+        "eminent ai labs",
+        "startup",
+        "his startup"
+      ]
+    },
+    {
+      "id": "splittrack-ai",
+      "name": "SplitTrack AI (LearnMusicWithAI)",
+      "year": "2026",
+      "category": "AI & Agents",
+      "featured": true,
+      "summary": "An AI-powered, self-learning music rehearsal studio: upload any song or paste a YouTube link and it isolates each instrument, detects chords, BPM, key, time signature and sections, extracts playable MIDI notes, and writes synced multilingual lyrics, so you can practise any instrument at your own pace without a teacher.",
+      "details": [
+        "Stem separation with Demucs (htdemucs_6s): vocals, drums, bass, guitar, piano and other instruments, plus extra drum and percussion parts.",
+        "Lyrics: IndicConformer for 11 Indian languages (Gujarati, Hindi, Punjabi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Odia, Assamese) and Whisper large-v3-turbo for English and Hinglish, with multi-pass consensus transcription.",
+        "Music analysis: Beat This! for beats and tempo, chord and key detection, song sections, and basic-pitch for playable notes.",
+        "Architecture: Next.js 16 + React 19 + Tailwind + shadcn/ui web app, a Python 3.12 AI worker, and PostgreSQL 16, all in Docker, with live job progress and automatic retries."
+      ],
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Python",
+        "Demucs",
+        "Whisper",
+        "IndicConformer",
+        "librosa",
+        "basic-pitch",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/LearnMusicWithAI",
+      "aliases": [
+        "splittrack",
+        "splittrack ai",
+        "split track",
+        "learnmusicwithai",
+        "learn music with ai",
+        "learn music",
+        "music app",
+        "music",
+        "audio",
+        "stem separation",
+        "lyrics",
+        "chords",
+        "demucs",
+        "rehearsal",
+        "nextjs project",
+        "next.js project",
+        "whisper project",
+        "guitar",
+        "practise",
+        "practice music",
+        "play along",
+        "youtube song",
+        "instruments"
+      ]
     },
     {
       "id": "pybot",
@@ -191,9 +405,19 @@
         "Inspired this very profile website's zero-LLM chat engine!",
         "Uses a multi-phase turn pipeline: observe (memory), respond (candidate modules), and arbiter (candidate selection)."
       ],
-      "tech": ["Python", "Rule Engine", "Knowledge Base", "Multi-Agent Swarm"],
+      "tech": [
+        "Python",
+        "Rule Engine",
+        "Knowledge Base",
+        "Multi-Agent Swarm"
+      ],
       "repoUrl": "https://github.com/MahajanTarun/pybot",
-      "aliases": ["pybot", "py bot", "rule based bot", "no llm bot", "chatbot"]
+      "aliases": [
+        "pybot",
+        "py bot",
+        "rule based bot",
+        "no llm bot"
+      ]
     },
     {
       "id": "rdp-link",
@@ -206,9 +430,20 @@
         "Designed for fast, seamless, ultralight remote access without heavy third-party cloud lock-in.",
         "Companion repo: RDP-Link-Singular-App."
       ],
-      "tech": ["Cross-Platform", "Networking", "Relay", "Remote Desktop"],
+      "tech": [
+        "Python",
+        "Cross-Platform",
+        "Networking",
+        "Relay",
+        "Remote Desktop"
+      ],
       "repoUrl": "https://github.com/MahajanTarun/RDP-Link",
-      "aliases": ["rdp-link", "rdp link", "remote desktop", "rdp"]
+      "aliases": [
+        "rdp-link",
+        "rdp link",
+        "remote desktop",
+        "rdp"
+      ]
     },
     {
       "id": "splandesk-canvas",
@@ -220,8 +455,18 @@
       "details": [
         "Explores multimodal spatial thinking where users sketch equations and diagrams alongside AI."
       ],
-      "tech": ["AI", "Canvas", "Handwriting", "Spatial Reasoning"],
-      "aliases": ["splandesk", "splandesk canvas", "shared canvas", "spatial reasoning"]
+      "tech": [
+        "AI",
+        "Canvas",
+        "Handwriting",
+        "Spatial Reasoning"
+      ],
+      "aliases": [
+        "splandesk",
+        "splandesk canvas",
+        "shared canvas",
+        "spatial reasoning"
+      ]
     },
     {
       "id": "orbit-habit-tracker",
@@ -233,9 +478,18 @@
       "details": [
         "Built with service worker support and web app manifest for fast daily tracking."
       ],
-      "tech": ["HTML/CSS/JS", "PWA", "Service Worker"],
+      "tech": [
+        "HTML/CSS/JS",
+        "PWA",
+        "Service Worker"
+      ],
       "repoUrl": "https://github.com/MahajanTarun/orbit-habit-tracker",
-      "aliases": ["orbit", "habit tracker", "task tracker", "orbit-habit-tracker"]
+      "aliases": [
+        "orbit",
+        "habit tracker",
+        "task tracker",
+        "orbit-habit-tracker"
+      ]
     },
     {
       "id": "voice-bot-app",
@@ -247,9 +501,18 @@
       "details": [
         "Automates conversational lead qualification and loan eligibility screening over voice."
       ],
-      "tech": ["Voice AI", "Conversational Flow", "Python/Web"],
+      "tech": [
+        "Voice AI",
+        "Conversational Flow",
+        "Python/Web"
+      ],
       "repoUrl": "https://github.com/MahajanTarun/Voice-Bot-App",
-      "aliases": ["voice bot", "voice-bot-app", "lead qualifier", "loan eligibility"]
+      "aliases": [
+        "voice bot",
+        "voice-bot-app",
+        "lead qualifier",
+        "loan eligibility"
+      ]
     },
     {
       "id": "hp-1020-mac",
@@ -261,9 +524,20 @@
       "details": [
         "Includes both HP-LaserJet-1020-series-Mac-2026-App-CUPS and hp1020-driver-mac."
       ],
-      "tech": ["macOS", "CUPS", "Printer Driver"],
+      "tech": [
+        "Python",
+        "macOS",
+        "CUPS",
+        "Printer Driver"
+      ],
       "repoUrl": "https://github.com/MahajanTarun/HP-LaserJet-1020-series-Mac-2026-App-CUPS",
-      "aliases": ["hp 1020", "laserjet", "printer driver", "cups", "hp1020"]
+      "aliases": [
+        "hp 1020",
+        "laserjet",
+        "printer driver",
+        "cups",
+        "hp1020"
+      ]
     },
     {
       "id": "pdf-unlocker",
@@ -275,9 +549,17 @@
       "details": [
         "Built for privacy-first local PDF decryption."
       ],
-      "tech": ["Python", "PDF Processing", "Desktop App"],
+      "tech": [
+        "Python",
+        "PDF Processing",
+        "Desktop App"
+      ],
       "repoUrl": "https://github.com/MahajanTarun/PDF_Unlocker_App",
-      "aliases": ["pdf unlocker", "pdf password", "pdf_unlocker_app"]
+      "aliases": [
+        "pdf unlocker",
+        "pdf password",
+        "pdf_unlocker_app"
+      ]
     },
     {
       "id": "no-2-hinglish",
@@ -289,9 +571,18 @@
       "details": [
         "Useful for Indian-language voice bots, TTS normalization, and Hinglish NLP pipelines."
       ],
-      "tech": ["Python", "NLP", "Hinglish"],
+      "tech": [
+        "Python",
+        "NLP",
+        "Hinglish"
+      ],
       "repoUrl": "https://github.com/MahajanTarun/No_2_Hinglish",
-      "aliases": ["hinglish", "no_2_hinglish", "no 2 hinglish", "number to hinglish"]
+      "aliases": [
+        "hinglish",
+        "no_2_hinglish",
+        "no 2 hinglish",
+        "number to hinglish"
+      ]
     },
     {
       "id": "3d-printer-robotic-arm",
@@ -303,8 +594,20 @@
       "details": [
         "Built custom 3D slicing and rendering tools alongside mechanical fabrication."
       ],
-      "tech": ["RepRap", "Marlin", "Autodesk Fusion 360", "3D Slicing", "Robotics"],
-      "aliases": ["3d printer", "robotic arm", "reprap", "marlin", "slicing"]
+      "tech": [
+        "RepRap",
+        "Marlin",
+        "Autodesk Fusion 360",
+        "3D Slicing",
+        "Robotics"
+      ],
+      "aliases": [
+        "3d printer",
+        "robotic arm",
+        "reprap",
+        "marlin",
+        "slicing"
+      ]
     },
     {
       "id": "smart-house-iot",
@@ -316,8 +619,20 @@
       "details": [
         "Connected physical home electrical boards and appliances to a computer and mobile dashboard."
       ],
-      "tech": ["Arduino", "NodeMCU-ESP8266", "Raspberry Pi 2", "IoT", "Mobile App"],
-      "aliases": ["smart house", "iot", "home automation", "esp8266", "arduino"]
+      "tech": [
+        "Arduino",
+        "NodeMCU-ESP8266",
+        "Raspberry Pi 2",
+        "IoT",
+        "Mobile App"
+      ],
+      "aliases": [
+        "smart house",
+        "iot",
+        "home automation",
+        "esp8266",
+        "arduino"
+      ]
     },
     {
       "id": "rubiks-cube-javafx",
@@ -327,10 +642,21 @@
       "featured": false,
       "summary": "Android & desktop 3D Rubik's Cube game rendered using JavaFX with interactive pattern manipulation.",
       "details": [
-        "Implemented full 3D cube rendering and rotation mechanics."
+        "Implemented full 3D cube rendering and rotation mechanics.",
+        "RubiksCubeFX also loads and renders 3D model files (.stl, .mtl, .obj) in a JavaFX 3D view."
       ],
-      "tech": ["Java", "JavaFX", "3D Graphics", "Android"],
-      "aliases": ["rubik", "rubiks cube", "javafx"]
+      "tech": [
+        "Java",
+        "JavaFX",
+        "3D Graphics",
+        "Android"
+      ],
+      "aliases": [
+        "rubik",
+        "rubiks cube",
+        "javafx"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/RubiksCubeFX"
     },
     {
       "id": "cv-mini-projects",
@@ -342,9 +668,273 @@
       "details": [
         "Includes open-source repos like Tokyo2020-Pictogram-using-MediaPipe, Table_extraction, imannotate, Face-Swap, and DragGAN."
       ],
-      "tech": ["OpenCV", "MediaPipe", "FaceNet", "TensorFlow", "Ionic"],
+      "tech": [
+        "OpenCV",
+        "MediaPipe",
+        "FaceNet",
+        "TensorFlow",
+        "Ionic"
+      ],
       "repoUrl": "https://github.com/MahajanTarun?tab=repositories",
-      "aliases": ["computer vision projects", "cv projects", "cv mini projects", "opencv", "mediapipe", "face swap", "draggan", "table extraction", "imannotate", "facenet"]
+      "aliases": [
+        "computer vision projects",
+        "cv projects",
+        "cv mini projects",
+        "mediapipe",
+        "face swap",
+        "draggan",
+        "table extraction",
+        "imannotate",
+        "facenet"
+      ]
+    },
+    {
+      "id": "codewriter",
+      "name": "CodeWriter",
+      "year": "2025",
+      "category": "AI & Agents",
+      "summary": "An LLM-powered web app generator that writes HTML, CSS and JavaScript from a plain-language description, with a live code editor and preview. It builds on a modified version of the open-source DeepSite project and uses OpenAI models.",
+      "details": [
+        "Generates complete web pages from natural-language prompts, with real-time preview and editing."
+      ],
+      "tech": [
+        "OpenAI API",
+        "LLMs",
+        "JavaScript",
+        "React",
+        "Vite"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/CodeWriter",
+      "aliases": [
+        "codewriter",
+        "code writer",
+        "ai website generator",
+        "website generator",
+        "code generator",
+        "deepsite"
+      ]
+    },
+    {
+      "id": "map-finder",
+      "name": "Map Finder",
+      "year": "2023",
+      "category": "Computer Vision",
+      "summary": "Detects the maps of all Indian states from a live camera feed using OpenCV pattern and colour-blob detection on Android.",
+      "details": [
+        "Frame-by-frame detection runs in the camera callback of an OpenCV Android activity."
+      ],
+      "tech": [
+        "OpenCV",
+        "Android",
+        "Java",
+        "C++",
+        "Pattern Detection"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Map_Finder",
+      "aliases": [
+        "map finder",
+        "map_finder",
+        "india map",
+        "map detection",
+        "state maps"
+      ]
+    },
+    {
+      "id": "slicer-algorithm",
+      "name": "Slicer Algorithm for 3D Printing",
+      "year": "2018",
+      "category": "Hardware & IoT",
+      "summary": "A Java implementation of a 3D-printing slicer for ASCII STL files, written to learn and explain how CAD and 3D printing software turn a model into printable layers.",
+      "details": [
+        "Companion to his 3D Printer & Robotic Arm build."
+      ],
+      "tech": [
+        "Java",
+        "STL",
+        "3D Slicing",
+        "Computational Geometry"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Slicer-Algorithm-for-3D-printing",
+      "aliases": [
+        "slicer",
+        "slicer algorithm",
+        "stl slicer",
+        "slicing algorithm"
+      ]
+    },
+    {
+      "id": "hindi-english-transliteration",
+      "name": "Hindi to English Transliteration (Seq2Seq)",
+      "year": "2019",
+      "category": "AI & Agents",
+      "summary": "A sequence-to-sequence encoder-decoder with an attention mechanism that transliterates Hindi (Devanagari) text into English (Roman) script.",
+      "details": [
+        "Built in the style of TensorFlow NMT; attention lets the decoder focus on the relevant input characters instead of one fixed-length vector."
+      ],
+      "tech": [
+        "Python",
+        "TensorFlow",
+        "Seq2Seq",
+        "Attention",
+        "RNN"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Hindi-to-English-Transliteration-using-Seq2Seq-encoding",
+      "aliases": [
+        "transliteration",
+        "hindi to english",
+        "seq2seq",
+        "attention mechanism",
+        "nmt"
+      ]
+    },
+    {
+      "id": "android-face-filter",
+      "name": "Instagram-like Face Filter (Android)",
+      "year": "2019",
+      "category": "Computer Vision",
+      "summary": "An Android face filter, similar to Instagram and Snapchat, that renders images and emojis over facial points predicted by a deep learning model on the device.",
+      "details": [
+        "Related to the Snapchat-like facial landmark app he built at Geeky Bee AI."
+      ],
+      "tech": [
+        "Java",
+        "Android",
+        "Deep Learning",
+        "Facial Landmarks"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Instagram_like_Face_filter",
+      "aliases": [
+        "face filter",
+        "snapchat filter",
+        "instagram filter",
+        "face filter app"
+      ]
+    },
+    {
+      "id": "pose-estimation-android",
+      "name": "Pose Estimation Android App",
+      "year": "2019",
+      "category": "Computer Vision",
+      "summary": "A deep learning pose estimation app for Android built with TensorFlow Lite, tracking body keypoints in real time on the phone.",
+      "details": [
+        "Open-source counterpart of the posture-correction work he did at Geeky Bee AI."
+      ],
+      "tech": [
+        "Java",
+        "Android",
+        "TensorFlow Lite",
+        "Pose Estimation"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Pose-Estimation-Android-app-using-Deep-Learning",
+      "aliases": [
+        "pose estimation app",
+        "pose estimation android",
+        "pose estimation android app",
+        "body pose app"
+      ]
+    },
+    {
+      "id": "ionic-opencv-plugin",
+      "name": "Ionic Plugin for OpenCV",
+      "year": "2018",
+      "category": "Web & Mobile",
+      "summary": "An example of integrating OpenCV computer vision into a hybrid Ionic mobile app.",
+      "details": [],
+      "tech": [
+        "Ionic",
+        "TypeScript",
+        "OpenCV",
+        "Cordova"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Ionic-Plugin-for-OpenCV",
+      "aliases": [
+        "ionic opencv",
+        "ionic plugin",
+        "opencv plugin",
+        "ionic opencv plugin"
+      ]
+    },
+    {
+      "id": "pedestrian-detection",
+      "name": "Pedestrian Detection (TensorFlow Object Detection API)",
+      "year": "2019",
+      "category": "Computer Vision",
+      "summary": "Detects pedestrians in images with the TensorFlow Object Detection API, designed to run on a Raspberry Pi with a camera as a home security module.",
+      "details": [],
+      "tech": [
+        "Python",
+        "TensorFlow",
+        "Object Detection API",
+        "Raspberry Pi"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Pedestrian-detection-using-Tensorflow-Object-Detection-API",
+      "aliases": [
+        "pedestrian",
+        "pedestrian detection"
+      ]
+    },
+    {
+      "id": "siamese-face-recognition",
+      "name": "Siamese Network Face Recognition",
+      "year": "2019",
+      "category": "Computer Vision",
+      "summary": "Face detection with the TensorFlow Object Detection API followed by a Siamese network for face recognition.",
+      "details": [],
+      "tech": [
+        "Python",
+        "TensorFlow",
+        "Siamese Network",
+        "Face Recognition"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Siamese-network-for-face-detection-using-Object-Detection-Tensorflow",
+      "aliases": [
+        "siamese",
+        "siamese network",
+        "face recognition"
+      ]
+    },
+    {
+      "id": "savvy-apps",
+      "name": "Savvy & Car-Savvy (Ionic apps)",
+      "year": "2019",
+      "category": "Web & Mobile",
+      "summary": "Ionic 4 mobile apps for the Savvy business project: the Savvy 2020 business app and Car-Savvy, the launch app for an automotive services company.",
+      "details": [],
+      "tech": [
+        "Ionic 4",
+        "Angular",
+        "TypeScript",
+        "HTML"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/Car-Savvy",
+      "aliases": [
+        "savvy",
+        "car savvy",
+        "car-savvy"
+      ]
+    },
+    {
+      "id": "eazypal",
+      "name": "eazyPal (Document AI)",
+      "year": "2020",
+      "category": "AI & Agents",
+      "summary": "A document AI tool that extracts text from documents and classifies them to your requirements with a single click.",
+      "details": [],
+      "tech": [
+        "Python",
+        "OCR",
+        "NLP",
+        "Document Classification"
+      ],
+      "repoUrl": "https://github.com/MahajanTarun/eazyPal",
+      "aliases": [
+        "eazypal",
+        "eazy pal",
+        "document classifier",
+        "classifies documents",
+        "document classification",
+        "one click document"
+      ]
     }
   ],
   "certifications": [
@@ -384,11 +974,38 @@
         "are you chatgpt",
         "what powers this chat",
         "how does pybot work",
-        "is this chatbot running an llm"
+        "is this chatbot running an llm",
+        "are you an ai",
+        "which model are you",
+        "do you use openai",
+        "are you a bot",
+        "are you a real person"
       ],
-      "keywords": ["how does this bot work", "are you using an llm", "is this chatgpt", "what powers this chat", "how does pybot work", "is this chatbot running an llm", "zero llm", "deterministic bot"],
+      "keywords": [
+        "how does this bot work",
+        "are you using an llm",
+        "is this chatgpt",
+        "what powers this chat",
+        "how does pybot work",
+        "is this chatbot running an llm",
+        "zero llm",
+        "deterministic bot",
+        "are you an ai",
+        "which model",
+        "what model",
+        "use openai",
+        "are you a bot",
+        "real person",
+        "are you human",
+        "gpt",
+        "openai"
+      ],
       "answer": "Zero LLMs, zero API keys, and zero neural weights! This chat interface runs 100% locally in your browser using a deterministic, rule-and-KB engine inspired by Tarun's PyBot repository. Every message goes through four stages: (1) Understanding & Normalization, (2) Turn Memory, (3) Specialized Responder Modules, and (4) an Arbiter that scores and picks the best response.",
-      "followUps": ["Tell me about PyBot", "Show recent 2026 projects", "Who is Tarun?"]
+      "followUps": [
+        "Tell me about PyBot",
+        "Show recent 2026 projects",
+        "Who is Tarun?"
+      ]
     },
     {
       "id": "years-of-experience",
@@ -397,11 +1014,35 @@
         "how many years of experience do you have",
         "total experience",
         "how long have you been working",
-        "years of experience"
+        "years of experience",
+        "is he senior",
+        "how experienced is he",
+        "since when has he been working",
+        "when did he start his career",
+        "when did he start working"
       ],
-      "keywords": ["how many years", "years of experience", "total experience", "how long working", "duration of experience"],
-      "answer": "Tarun has **6+ years** of hands-on industry experience (since graduating in 2018) architecting and deploying production AI/ML, Generative AI & RAG, Computer Vision, Demand Forecasting, and Cloud MLOps across life sciences, document automation, and enterprise AI.",
-      "followUps": ["What is your work experience?", "Show featured projects", "What skills do you have?"]
+      "keywords": [
+        "how many years",
+        "years of experience",
+        "total experience",
+        "how long working",
+        "duration of experience",
+        "seniority",
+        "senior",
+        "how experienced",
+        "since when",
+        "started working",
+        "start his career",
+        "start working",
+        "working professionally",
+        "professionally since"
+      ],
+      "answer": "Tarun has **6+ years** of hands-on industry experience: he started professionally in **2017** as a full-stack JavaScript developer at HUPP Technologies, moved into machine learning at Geeky Bee AI in **2018**, and has since architected and deployed production AI/ML, Generative AI & RAG, Computer Vision, Demand Forecasting, and Cloud MLOps across life sciences, document automation, and enterprise AI.",
+      "followUps": [
+        "What is your work experience?",
+        "Show featured projects",
+        "What skills do you have?"
+      ]
     },
     {
       "id": "current-role-qa",
@@ -412,11 +1053,39 @@
         "what is your current position",
         "where do you work currently",
         "what do you do currently",
-        "what is your current company"
+        "what is your current company",
+        "what does tarun do",
+        "what does he do",
+        "what does he do for a living",
+        "what is his job title",
+        "where does he work now",
+        "is he a data scientist",
+        "is he a machine learning engineer"
       ],
-      "keywords": ["current role", "current job", "current position", "where do you work currently", "what do you do currently", "current company"],
-      "answer": "Tarun is currently **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com), leading applied AI and RAG/agent architectures, and consults as a Senior AI/ML Consultant.",
-      "followUps": ["What is Eminent AI Labs?", "Show work experience", "How can I contact Tarun?"]
+      "keywords": [
+        "current role",
+        "current job",
+        "current position",
+        "where do you work currently",
+        "what do you do currently",
+        "current company",
+        "job title",
+        "for a living",
+        "work now",
+        "data scientist",
+        "designation",
+        "machine learning engineer",
+        "ml engineer",
+        "ai/ml consultant",
+        "ai consultant",
+        "current gig"
+      ],
+      "answer": "Tarun is currently **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com), leading applied AI and RAG/agent architectures. He also works as an **AI/ML Consultant, Data Scientist and Machine Learning Engineer**.",
+      "followUps": [
+        "What is Eminent AI Labs?",
+        "Show work experience",
+        "How can I contact Tarun?"
+      ]
     },
     {
       "id": "headline-tagline-qa",
@@ -428,9 +1097,18 @@
         "headline",
         "motto"
       ],
-      "keywords": ["tagline", "headline", "motto", "slogan"],
+      "keywords": [
+        "tagline",
+        "headline",
+        "motto",
+        "slogan"
+      ],
       "answer": "• **Headline:** Founder & CTO at Eminent AI Labs | AI/ML Consultant | Data Scientist | Machine Learning Engineer\n• **Tagline:** \"Addicted to challenges, discovering and experiencing new technologies. Always looking for the best way to solve a problem.\"",
-      "followUps": ["Who is Tarun Mahajan?", "What is your work experience?", "Show featured projects"]
+      "followUps": [
+        "Who is Tarun Mahajan?",
+        "What is your work experience?",
+        "Show featured projects"
+      ]
     },
     {
       "id": "location-qa",
@@ -440,11 +1118,26 @@
         "where do you live",
         "what is your location",
         "which city do you live in",
-        "where is tarun located"
+        "where is tarun located",
+        "where is he from"
       ],
-      "keywords": ["where are you based", "where do you live", "what is your location", "which city", "where is tarun located", "located in", "based in"],
+      "keywords": [
+        "where are you based",
+        "where do you live",
+        "what is your location",
+        "which city",
+        "where is tarun located",
+        "located in",
+        "based in",
+        "where is he from",
+        "hometown"
+      ],
       "answer": "Tarun is based in **India (Bengaluru / Ahmedabad)**, and collaborates remotely with clients and engineering teams worldwide.",
-      "followUps": ["How can I contact Tarun?", "Can I hire Tarun?", "What is your work experience?"]
+      "followUps": [
+        "How can I contact Tarun?",
+        "Can I hire Tarun?",
+        "What is your work experience?"
+      ]
     },
     {
       "id": "genai-experience-qa",
@@ -454,11 +1147,39 @@
         "what llm models and tools do you use",
         "tell me about your rag applications",
         "have you built agentic ai systems",
-        "what is your approach to prompt engineering"
+        "what is your approach to prompt engineering",
+        "generative ai",
+        "genai",
+        "llm fine tuning",
+        "has he fine tuned llms",
+        "agents",
+        "ai agents"
       ],
-      "keywords": ["experience in genai", "experience with genai", "llm models and tools", "rag applications", "agentic ai systems", "prompt engineering", "generative ai experience"],
-      "answer": "Tarun has deep hands-on expertise in **Generative AI, LLMs & Agentic Systems**:\n• **RAG LLM Applications**: Built end-to-end production RAG on Databricks for pharmaceutical journals, clinical research papers, and patent databases.\n• **Agentic AI**: Architected multi-agent workflows and autonomous agent swarms (at Eminent AI Labs and open-source PyBot).\n• **Transformers & Prompt Engineering**: Rigorous evaluation pipelines with transformers, passive/active conversions, and domain-tuned guardrails.\n• **Semantic Search & Vector DBs**: Designed transformer embeddings and vector search pipelines indexing millions of documents.",
-      "followUps": ["Tell me about Eminent AI Labs", "Show featured projects", "What is your tech stack?"]
+      "keywords": [
+        "experience in genai",
+        "experience with genai",
+        "llm models and tools",
+        "rag applications",
+        "agentic ai systems",
+        "prompt engineering",
+        "generative ai experience",
+        "fine tuning",
+        "fine tune",
+        "fine tuned",
+        "fine-tuning",
+        "generative ai",
+        "genai",
+        "agentic",
+        "ai agents",
+        "llm experience",
+        "openai api"
+      ],
+      "answer": "Tarun has deep hands-on expertise in **Generative AI, LLMs & Agentic Systems**:\n• **RAG LLM Applications**: Built end-to-end production RAG on Databricks for pharmaceutical journals, clinical research papers, and patent databases (QnA, summarization, report generation).\n• **Agentic AI**: Architected agent-based workflows at Molecular Connections and Eminent AI Labs, and the multi-agent PyBot project.\n• **LLM fine-tuning, Prompt Engineering & Evaluation**: Hugging Face transformers, passive/active sentence conversion with rule-based validation, and LLM evaluation pipelines.\n• **Semantic Search & Vector DBs**: transformer embeddings and vector search pipelines indexing millions of documents.\n• **LLM apps**: CodeWriter (OpenAI-powered web page generator) and Voice-Bot-App.",
+      "followUps": [
+        "Tell me about Eminent AI Labs",
+        "Show featured projects",
+        "What is your tech stack?"
+      ]
     },
     {
       "id": "leadership-qa",
@@ -467,11 +1188,29 @@
         "have you led a team before",
         "team leader",
         "leadership experience",
-        "did you mentor engineers"
+        "did you mentor engineers",
+        "has he managed people",
+        "did he mentor juniors",
+        "leadership"
       ],
-      "keywords": ["led a team", "team leader", "leadership experience", "mentor engineers", "mentored"],
+      "keywords": [
+        "led a team",
+        "team leader",
+        "leadership experience",
+        "mentor engineers",
+        "mentored",
+        "managed people",
+        "manage a team",
+        "mentor juniors",
+        "leadership",
+        "people management"
+      ],
       "answer": "Yes! At Infomize Technologies – HubBroker ApS, Tarun served as **ML Engineer & Team Leader**, where he led ML engineering initiatives, mentored junior engineers, coordinated large-scale dataset annotation efforts, and participated in technical recruitment.",
-      "followUps": ["What did you do at HubBroker?", "What is your work experience?", "Show skills"]
+      "followUps": [
+        "What did you do at HubBroker?",
+        "What is your work experience?",
+        "Show skills"
+      ]
     },
     {
       "id": "life-sciences-qa",
@@ -480,11 +1219,30 @@
         "what life sciences experience do you have",
         "pharmaceutical ai",
         "healthcare ai",
-        "clinical research ai"
+        "clinical research ai",
+        "pharma experience",
+        "has he worked in healthcare",
+        "domain experience",
+        "what industries has he worked in"
       ],
-      "keywords": ["life sciences experience", "pharmaceutical", "clinical research", "pharma ai"],
+      "keywords": [
+        "life sciences experience",
+        "pharmaceutical",
+        "clinical research",
+        "pharma ai",
+        "healthcare",
+        "life sciences",
+        "domain experience",
+        "industries",
+        "industry experience",
+        "biotech"
+      ],
       "answer": "At **Molecular Connections PVT LTD**, Tarun spent years applying AI/ML to the life sciences domain: building RAG LLM apps for pharmaceutical journals and clinical papers, custom SpaCy & transformer NER pipelines for drug names and chemical compounds, and computer vision for compound image analysis and figure extraction.",
-      "followUps": ["What did you do at Molecular Connections?", "Tell me about RAG applications", "Show skills"]
+      "followUps": [
+        "What did you do at Molecular Connections?",
+        "Tell me about RAG applications",
+        "Show skills"
+      ]
     },
     {
       "id": "demand-forecasting-qa",
@@ -495,9 +1253,20 @@
         "supply forecasting",
         "forecasting models"
       ],
-      "keywords": ["demand forecasting", "supply forecasting", "time series forecasting", "forecasting models", "arima", "prophet"],
+      "keywords": [
+        "demand forecasting",
+        "supply forecasting",
+        "time series forecasting",
+        "forecasting models",
+        "arima",
+        "prophet"
+      ],
       "answer": "Tarun has extensive experience in large-scale **Demand Forecasting** (and demand & supply forecasting): designing time-series forecasting pipelines using **ARIMA, Prophet, XGBoost, and LSTM** on Databricks with PySpark, Delta Lake, and MLflow, evaluated rigorously with RMSE, MAPE, and WAPE metrics.",
-      "followUps": ["Show work experience", "What experience do you have with PySpark?", "What skills do you have?"]
+      "followUps": [
+        "Show work experience",
+        "What experience do you have with PySpark?",
+        "What skills do you have?"
+      ]
     },
     {
       "id": "open-source-qa",
@@ -506,11 +1275,26 @@
         "do you have open source repositories on github",
         "github repos",
         "public projects",
-        "open source repositories"
+        "open source repositories",
+        "how many github repos does he have",
+        "open source contributions"
       ],
-      "keywords": ["open source repositories", "github repos", "public projects", "open source repos"],
-      "answer": "Yes! Tarun has **48+ public repositories** on GitHub at **https://github.com/MahajanTarun** spanning AI agents (PyBot, Voice-Bot-App), systems tools (RDP-Link, PDF Unlocker, HP 1020 CUPS driver), and web apps (Orbit Habit Tracker, Splandesk Canvas).",
-      "followUps": ["Show me your projects", "Tell me about PyBot", "Tell me about RDP-Link"]
+      "keywords": [
+        "open source repositories",
+        "github repos",
+        "public projects",
+        "open source repos",
+        "open source contributions",
+        "how many repos",
+        "how many github repos",
+        "number of repositories"
+      ],
+      "answer": "Yes! Tarun has **55+ public repositories** on GitHub at **https://github.com/MahajanTarun** spanning AI agents (PyBot, Voice-Bot-App), systems tools (RDP-Link, PDF Unlocker, HP 1020 CUPS driver), and web apps (Orbit Habit Tracker, Splandesk Canvas).",
+      "followUps": [
+        "Show me your projects",
+        "Tell me about PyBot",
+        "Tell me about RDP-Link"
+      ]
     },
     {
       "id": "eminent-ai-labs-qa",
@@ -522,11 +1306,31 @@
         "is tarun cto",
         "what does eminent ai labs do",
         "what is the website for eminent ai labs",
-        "eminent ai linkedin"
+        "eminent ai linkedin",
+        "who founded eminent ai labs",
+        "what services does eminent offer",
+        "does he run a company",
+        "what does his company do",
+        "tell me about his startup"
       ],
-      "keywords": ["eminent", "eminent ai labs", "eminentailabs", "founder", "cto", "startup", "company"],
+      "keywords": [
+        "eminent",
+        "eminent ai labs",
+        "eminentailabs",
+        "founder",
+        "cto",
+        "startup",
+        "his company",
+        "run a company",
+        "own company",
+        "founded"
+      ],
       "answer": "Tarun Mahajan is the **Founder & CTO at Eminent AI Labs Private Limited** (https://www.eminentailabs.com | LinkedIn: https://www.linkedin.com/company/eminent-ai-labs). Eminent AI Labs focuses on applied AI, RAG architectures, agentic workflows, and delivering scalable enterprise AI products.",
-      "followUps": ["Show work experience", "How can I contact Tarun?", "Show featured projects"]
+      "followUps": [
+        "Show work experience",
+        "How can I contact Tarun?",
+        "Show featured projects"
+      ]
     },
     {
       "id": "why-hire-tarun",
@@ -537,11 +1341,36 @@
         "what makes tarun unique",
         "what are your core strengths",
         "what is tarun good at",
-        "strengths"
+        "strengths",
+        "why should we hire him",
+        "what makes him different",
+        "what is his strongest skill"
       ],
-      "keywords": ["why hire tarun", "why should someone hire tarun", "what makes tarun unique", "core strengths", "strengths", "good at"],
+      "keywords": [
+        "why hire tarun",
+        "why should someone hire tarun",
+        "what makes tarun unique",
+        "core strengths",
+        "strengths",
+        "good at",
+        "hire him",
+        "makes him different",
+        "stand out",
+        "unique",
+        "strongest skill",
+        "best at",
+        "superpower",
+        "convince me",
+        "why hire",
+        "hire this guy",
+        "worth hiring"
+      ],
       "answer": "Tarun is a Founder & CTO and 6+ year AI/ML Engineer who delivers end-to-end production AI: RAG & Agentic LLM apps on Databricks, large-scale PySpark demand forecasting, Semantic Search, custom SpaCy/Transformer NER, PyTorch/MMDetection Computer Vision, and full CI/CD MLOps on Azure & AWS — plus full-stack systems engineering (FastAPI, React, RDP-Link, macOS drivers, and hardware/IoT).",
-      "followUps": ["Show work experience", "Show featured projects", "How to contact Tarun?"]
+      "followUps": [
+        "Show work experience",
+        "Show featured projects",
+        "How to contact Tarun?"
+      ]
     },
     {
       "id": "freelance-consulting-qa",
@@ -550,11 +1379,37 @@
         "can i hire tarun",
         "are you available for consulting or freelance",
         "how can we collaborate with eminent ai labs",
-        "open for consulting"
+        "open for consulting",
+        "is he available for hire",
+        "is he looking for a job",
+        "can he work on my project",
+        "does he do contract work",
+        "freelance",
+        "is he open to work"
       ],
-      "keywords": ["can i hire tarun", "available for consulting", "freelance", "collaborate with eminent", "open to consulting"],
+      "keywords": [
+        "can i hire tarun",
+        "available for consulting",
+        "freelance",
+        "collaborate with eminent",
+        "open to consulting",
+        "available for hire",
+        "for hire",
+        "looking for a job",
+        "job opportunities",
+        "open to work",
+        "contract work",
+        "work on my project",
+        "hire",
+        "hiring",
+        "consultant"
+      ],
       "answer": "Yes! Tarun is Founder & CTO at Eminent AI Labs Private Limited and his current availability is: **open to AI/ML consulting, architecture leadership, and challenging engineering collaborations**. You can reach him directly at **tarunm201412@gmail.com** or via **https://www.eminentailabs.com**.",
-      "followUps": ["What is your work experience?", "Show featured projects", "What is your email address?"]
+      "followUps": [
+        "What is your work experience?",
+        "Show featured projects",
+        "What is your email address?"
+      ]
     },
     {
       "id": "hobbies",
@@ -566,11 +1421,31 @@
         "do you build hardware or diy electronics",
         "diy",
         "hardware",
-        "outside work"
+        "outside work",
+        "what does he do in his free time",
+        "what does he do for fun"
       ],
-      "keywords": ["hobby", "hobbies", "diy", "tinker", "outside work", "free time", "interests", "maker", "hardware electronics", "diy electronics"],
+      "keywords": [
+        "hobby",
+        "hobbies",
+        "diy",
+        "tinker",
+        "outside work",
+        "free time",
+        "interests",
+        "maker",
+        "hardware electronics",
+        "diy electronics",
+        "passion",
+        "weekend",
+        "for fun",
+        "fun"
+      ],
       "answer": "Tarun describes himself as 'half programmer, half hobbyist.' Outside of production AI/ML, he loves building hardware, machines, and systems tools — from 3D printers (RepRap/Marlin) and Fusion 360 robotic arms to Arduino/ESP8266 smart home IoT, macOS CUPS printer drivers, and self-hosted remote desktop software.",
-      "followUps": ["Tell me about 3D Printer & Robotic Arm", "Tell me about RDP-Link"]
+      "followUps": [
+        "Tell me about 3D Printer & Robotic Arm",
+        "Tell me about RDP-Link"
+      ]
     },
     {
       "id": "rag-evaluation-qa",
@@ -579,11 +1454,35 @@
         "how do you evaluate rag applications",
         "rag metrics",
         "rag evaluation",
-        "how do you benchmark rag"
+        "how do you benchmark rag",
+        "how does he measure rag quality",
+        "rag hallucination",
+        "how do you evaluate a rag pipeline"
       ],
-      "keywords": ["evaluate rag", "rag metrics", "rag evaluation", "benchmark rag", "faithfulness", "context precision", "mrr", "ndcg"],
+      "keywords": [
+        "evaluate rag",
+        "rag metrics",
+        "rag evaluation",
+        "benchmark rag",
+        "faithfulness",
+        "context precision",
+        "mrr",
+        "ndcg",
+        "rag quality",
+        "measure rag",
+        "hallucination",
+        "hallucinations",
+        "groundedness",
+        "evaluate a rag",
+        "rag pipeline evaluation",
+        "evaluating rag"
+      ],
       "answer": "Tarun evaluates RAG pipelines across two key dimensions: (1) **Retrieval Quality**: using Mean Reciprocal Rank (MRR), NDCG@k, and context precision over domain-specific benchmark test sets; and (2) **Generation Faithfulness**: evaluating answer relevance, hallucination rate, and factuality against verified ground-truth annotations from domain experts (especially in pharmaceutical and patent domains).",
-      "followUps": ["Tell me about your RAG applications", "What LLM models and tools do you use?", "Show work experience"]
+      "followUps": [
+        "Tell me about your RAG applications",
+        "What LLM models and tools do you use?",
+        "Show work experience"
+      ]
     },
     {
       "id": "databricks-mlops-qa",
@@ -594,9 +1493,19 @@
         "delta lake workflow",
         "databricks jobs workflows"
       ],
-      "keywords": ["mlops on databricks", "databricks mlops", "delta lake workflow", "databricks jobs workflows", "model registry"],
+      "keywords": [
+        "mlops on databricks",
+        "databricks mlops",
+        "delta lake workflow",
+        "databricks jobs workflows",
+        "model registry"
+      ],
       "answer": "Tarun's Databricks MLOps architecture leverages: (1) **Delta Lake** for ACID transactions, data versioning, and time-travel reproducibility; (2) **MLflow** for hyperparameter tracking, metric logging, model artifacts, and Model Registry staging; and (3) **Databricks Jobs & Workflows** with automated CI/CD for continuous training (CT) and scheduled distributed inference across millions of documents.",
-      "followUps": ["What experience do you have with PySpark?", "Do you know Databricks?", "Show skills"]
+      "followUps": [
+        "What experience do you have with PySpark?",
+        "Do you know Databricks?",
+        "Show skills"
+      ]
     },
     {
       "id": "pdf-automation-qa",
@@ -605,11 +1514,30 @@
         "how does pdf 3.0 work",
         "tell me about pdf 3.0",
         "digital document process automation",
-        "intelligent document processing"
+        "intelligent document processing",
+        "document ai",
+        "pdf extraction",
+        "pdf parsing",
+        "hubbroker pdf 3.0 repo"
       ],
-      "keywords": ["pdf 3.0", "digital document process automation", "intelligent document processing", "document extraction", "mmdetection pdf"],
-      "answer": "At Infomize – HubBroker, Tarun developed **PDF 3.0 (Digital Document Process Automation)**: combining deep learning object detection (MMDetection FasterRCNN/RetinaNet across 30,000+ document images) with SpaCy NLP pipelines to extract structured entities and tables from multilingual, multi-format PDFs with high precision.",
-      "followUps": ["What did you do at HubBroker?", "Do you know PyTorch?", "Show work experience"]
+      "keywords": [
+        "pdf 3.0",
+        "digital document process automation",
+        "intelligent document processing",
+        "document extraction",
+        "mmdetection pdf",
+        "document ai",
+        "pdf extraction",
+        "pdf parsing",
+        "pdf 3.0 repo",
+        "idp"
+      ],
+      "answer": "At Infomize – HubBroker, Tarun developed **PDF 3.0 (Digital Document Process Automation)**: combining deep learning object detection (MMDetection FasterRCNN/RetinaNet across 30,000+ document images) with SpaCy NLP pipelines to extract structured entities and tables from multilingual, multi-format PDFs with high precision. Code: https://github.com/MahajanTarun/HubBroker_PDF3.0",
+      "followUps": [
+        "What did you do at HubBroker?",
+        "Do you know PyTorch?",
+        "Show work experience"
+      ]
     },
     {
       "id": "compound-image-qa",
@@ -618,11 +1546,25 @@
         "how does compound image analysis work",
         "tell me about compound image analysis",
         "figure extraction in research papers",
-        "image splitting"
+        "image splitting",
+        "chemical structure image analysis"
       ],
-      "keywords": ["compound image analysis", "figure extraction", "image splitting", "caption mapping", "chemical compound images"],
+      "keywords": [
+        "compound image analysis",
+        "figure extraction",
+        "image splitting",
+        "caption mapping",
+        "chemical compound images",
+        "chemical structure",
+        "molecular structures",
+        "research paper figures"
+      ],
       "answer": "At Molecular Connections, Tarun built **Compound Image Analysis & Figure Extraction**: a computer vision pipeline using OpenCV and deep contour analysis that automatically splits multi-panel research figures, isolates molecular structures and charts, and binds each sub-image to its corresponding caption text in scientific publications.",
-      "followUps": ["What did you do at Molecular Connections?", "Do you know OpenCV?", "Show skills"]
+      "followUps": [
+        "What did you do at Molecular Connections?",
+        "Do you know OpenCV?",
+        "Show skills"
+      ]
     },
     {
       "id": "forecasting-methodology-qa",
@@ -630,11 +1572,27 @@
       "questions": [
         "what is your demand forecasting methodology",
         "how do you forecast pharma publication volumes",
-        "forecasting evaluation methodology"
+        "forecasting evaluation methodology",
+        "forecast accuracy metrics",
+        "how did he do forecasting at molecular"
       ],
-      "keywords": ["demand forecasting methodology", "forecast pharma volumes", "forecasting evaluation", "arima prophet xgboost lstm methodology"],
+      "keywords": [
+        "demand forecasting methodology",
+        "forecast pharma volumes",
+        "forecasting evaluation",
+        "arima prophet xgboost lstm methodology",
+        "forecast accuracy",
+        "forecasting metrics",
+        "rmse",
+        "mape",
+        "wape"
+      ],
       "answer": "Tarun combines classical statistical models (**ARIMA**), additive decomposition (**Prophet**), gradient boosted trees (**XGBoost/LightGBM**), and sequence deep learning (**LSTM**) on Databricks with PySpark. Models are backtested using expanding rolling windows and evaluated with **RMSE, MAPE, and WAPE** metrics to ensure resilience against seasonality and demand shocks.",
-      "followUps": ["What experience do you have with demand forecasting?", "Do you know Databricks?", "Show skills"]
+      "followUps": [
+        "What experience do you have with demand forecasting?",
+        "Do you know Databricks?",
+        "Show skills"
+      ]
     },
     {
       "id": "ai-text-detection-qa",
@@ -642,11 +1600,32 @@
       "questions": [
         "tell me about ai generated text detection",
         "how did you build ai text detection",
-        "detecting ai text"
+        "detecting ai text",
+        "gpt text detection",
+        "chatgpt text detection",
+        "how did he detect ai written text"
       ],
-      "keywords": ["ai generated text detection", "detecting ai text", "ai text detector", "perplexity burstiness"],
+      "keywords": [
+        "ai generated text detection",
+        "detecting ai text",
+        "ai text detector",
+        "perplexity burstiness",
+        "gpt text detection",
+        "ai text detection",
+        "ai content detection",
+        "ai detector",
+        "chatgpt detection",
+        "ai written",
+        "ai-written",
+        "detect ai",
+        "machine generated text"
+      ],
       "answer": "Tarun engineered AI-generated text detection systems at Molecular Connections by analyzing statistical token distribution, perplexity, burstiness, and fine-tuned transformer classification layers, achieving detection performance on par with leading commercial detection platforms.",
-      "followUps": ["What life sciences experience do you have?", "Tell me about Eminent AI Labs", "Show skills"]
+      "followUps": [
+        "What life sciences experience do you have?",
+        "Tell me about Eminent AI Labs",
+        "Show skills"
+      ]
     },
     {
       "id": "sentence-conversion-qa",
@@ -654,11 +1633,24 @@
       "questions": [
         "tell me about sentence conversion",
         "passive to active conversion",
-        "active to passive llm"
+        "active to passive llm",
+        "active passive voice conversion"
       ],
-      "keywords": ["sentence conversion", "passive to active", "active to passive", "sentence transformation"],
+      "keywords": [
+        "sentence conversion",
+        "passive to active",
+        "active to passive",
+        "sentence transformation",
+        "active passive",
+        "passive voice",
+        "active voice"
+      ],
       "answer": "Tarun developed an automated sentence transformation system using LLMs paired with deterministic dependency parsing (SpaCy) and rule-based validation to convert sentences between active and passive voice while strictly preserving tense, domain vocabulary, and scientific accuracy.",
-      "followUps": ["What is your experience in GenAI?", "What did you do at Molecular Connections?", "Show skills"]
+      "followUps": [
+        "What is your experience in GenAI?",
+        "What did you do at Molecular Connections?",
+        "Show skills"
+      ]
     },
     {
       "id": "patent-analysis-qa",
@@ -666,11 +1658,24 @@
       "questions": [
         "how do you analyze patents with ai",
         "patent infringement detection",
-        "sensitive data masking in patents"
+        "sensitive data masking in patents",
+        "patent work",
+        "patents"
       ],
-      "keywords": ["analyze patents", "patent infringement detection", "sensitive data masking", "patent analysis"],
+      "keywords": [
+        "analyze patents",
+        "patent infringement detection",
+        "sensitive data masking",
+        "patent analysis",
+        "patent",
+        "patents"
+      ],
       "answer": "Tarun designed patent intelligence systems that perform semantic claim matching for **infringement detection**, automated prior-art retrieval over vector databases, and automated NER-based **masking of confidential and sensitive proprietary information** before ingestion.",
-      "followUps": ["What did you do at Molecular Connections?", "Show featured projects", "Contact Tarun"]
+      "followUps": [
+        "What did you do at Molecular Connections?",
+        "Show featured projects",
+        "Contact Tarun"
+      ]
     },
     {
       "id": "license-plate-ocr-qa",
@@ -678,11 +1683,26 @@
       "questions": [
         "tell me about vehicle license plate detection",
         "license plate ocr",
-        "vehicle symbol recognition"
+        "vehicle symbol recognition",
+        "number plate recognition",
+        "anpr"
       ],
-      "keywords": ["license plate detection", "license plate ocr", "vehicle license plate", "symbol recognition"],
+      "keywords": [
+        "license plate detection",
+        "license plate ocr",
+        "vehicle license plate",
+        "symbol recognition",
+        "number plate",
+        "anpr",
+        "alpr",
+        "plate recognition"
+      ],
       "answer": "At Geeky Bee AI, Tarun built a real-time computer vision system using OpenCV and deep convolutional networks that localizes vehicle license plates from live camera feeds, segments character glyphs, and runs high-accuracy OCR even under challenging lighting and angle conditions.",
-      "followUps": ["What did you do at Geeky Bee AI?", "Do you know OpenCV?", "Show projects"]
+      "followUps": [
+        "What did you do at Geeky Bee AI?",
+        "Do you know OpenCV?",
+        "Show projects"
+      ]
     },
     {
       "id": "pose-estimation-audio-qa",
@@ -692,9 +1712,20 @@
         "exercise posture correction",
         "mobilenet pose estimation"
       ],
-      "keywords": ["pose estimation with audio guidance", "posture correction", "mobilenet v2-cpm", "exercise classification"],
+      "keywords": [
+        "pose estimation with audio guidance",
+        "posture correction",
+        "mobilenet v2-cpm",
+        "exercise classification",
+        "posture correction app",
+        "audio guidance"
+      ],
       "answer": "At Geeky Bee AI, Tarun developed an Android on-device application for **real-time body pose detection** using MobileNet V2-CPM via **TensorFlow Lite**. The app tracks user skeletal keypoints during exercises and provides real-time posture correction with spoken audio guidance.",
-      "followUps": ["What did you do at Geeky Bee AI?", "Do you know TensorFlow?", "Show skills"]
+      "followUps": [
+        "What did you do at Geeky Bee AI?",
+        "Do you know TensorFlow?",
+        "Show skills"
+      ]
     },
     {
       "id": "rdp-link-deepdive",
@@ -704,9 +1735,18 @@
         "tell me about rdp link architecture",
         "why rdp link"
       ],
-      "keywords": ["rdp link architecture", "how does rdp link work", "rdp-link deep dive", "self hosted remote desktop"],
+      "keywords": [
+        "rdp link architecture",
+        "how does rdp link work",
+        "rdp-link deep dive",
+        "self hosted remote desktop"
+      ],
       "answer": "**RDP-Link** is a lightweight, cross-platform remote desktop solution created by Tarun for macOS, Linux, Windows, and Android. It enables screen sharing, remote mouse/keyboard control, device forwarding, and file transfers over local LAN or a lightweight self-hosted relay without paying for third-party cloud tools like TeamViewer or AnyDesk (GitHub: https://github.com/MahajanTarun/RDP-Link).",
-      "followUps": ["Tell me about RDP-Link", "Show featured projects", "Tell me about PyBot"]
+      "followUps": [
+        "Tell me about RDP-Link",
+        "Show featured projects",
+        "Tell me about PyBot"
+      ]
     },
     {
       "id": "splandesk-canvas-deepdive",
@@ -716,9 +1756,18 @@
         "tell me about splandesk canvas",
         "spatial reasoning ai"
       ],
-      "keywords": ["splandesk canvas", "spatial reasoning", "multimodal canvas", "handwriting equations diagrams"],
+      "keywords": [
+        "splandesk canvas",
+        "spatial reasoning",
+        "multimodal canvas",
+        "handwriting equations diagrams"
+      ],
       "answer": "**Splandesk Canvas** is Tarun's vision for interacting with AI beyond the traditional rectangular text chat box. It provides a shared infinite canvas where users can sketch diagrams, write mathematical equations by hand, and reason spatially alongside AI models.",
-      "followUps": ["Tell me about Splandesk Canvas", "Show recent 2026 projects", "Who is Tarun?"]
+      "followUps": [
+        "Tell me about Splandesk Canvas",
+        "Show recent 2026 projects",
+        "Who is Tarun?"
+      ]
     },
     {
       "id": "hp1020-cups-qa",
@@ -728,9 +1777,17 @@
         "why did you build hp 1020 driver",
         "laserjet cups driver"
       ],
-      "keywords": ["hp 1020 mac driver", "hp laserjet 1020 cups", "cups printer driver"],
+      "keywords": [
+        "hp 1020 mac driver",
+        "hp laserjet 1020 cups",
+        "cups printer driver"
+      ],
       "answer": "The classic HP LaserJet 1020 printer was abandoned by HP on newer macOS versions. Tarun created a clean, modern macOS 2026 App and minimal CUPS driver that restores full plug-and-play printing support for LaserJet 1020 series on modern Apple Silicon and Intel macOS systems (GitHub: https://github.com/MahajanTarun/HP-LaserJet-1020-series-Mac-2026-App-CUPS).",
-      "followUps": ["Show systems projects", "What are your hobbies?", "Contact Tarun"]
+      "followUps": [
+        "Show systems projects",
+        "What are your hobbies?",
+        "Contact Tarun"
+      ]
     },
     {
       "id": "pdf-unlocker-deepdive",
@@ -740,9 +1797,18 @@
         "how does pdf unlocker work",
         "offline pdf decrypt"
       ],
-      "keywords": ["pdf unlocker", "offline pdf password", "pdf password remover", "pdf_unlocker_app"],
+      "keywords": [
+        "pdf unlocker",
+        "offline pdf password",
+        "pdf password remover",
+        "pdf_unlocker_app"
+      ],
       "answer": "**PDF Unlocker App** is a free, 100% offline desktop tool created in Python by Tarun to decrypt password-protected PDF files and remove passwords locally, ensuring sensitive financial or legal documents are never uploaded to risky third-party cloud converter websites (GitHub: https://github.com/MahajanTarun/PDF_Unlocker_App).",
-      "followUps": ["Tell me about PDF Unlocker", "Show featured projects", "Download CV"]
+      "followUps": [
+        "Tell me about PDF Unlocker",
+        "Show featured projects",
+        "Download CV"
+      ]
     },
     {
       "id": "no-2-hinglish-deepdive",
@@ -752,9 +1818,18 @@
         "what is no 2 hinglish",
         "number to hinglish"
       ],
-      "keywords": ["no 2 hinglish", "number to hinglish", "hinglish nlp", "hinglish representation"],
+      "keywords": [
+        "no 2 hinglish",
+        "number to hinglish",
+        "hinglish nlp",
+        "hinglish representation"
+      ],
       "answer": "**No_2_Hinglish** is an open-source NLP utility developed by Tarun that translates Arabic numerals into phonetically accurate Hinglish spoken text (e.g. converting 1,500 into 'Pandrah Sau'). It is widely useful for Indian-language conversational voice bots, IVR, and TTS pipelines (GitHub: https://github.com/MahajanTarun/No_2_Hinglish).",
-      "followUps": ["Tell me about Voice-Bot-App", "Show featured projects", "What skills do you have?"]
+      "followUps": [
+        "Tell me about Voice-Bot-App",
+        "Show featured projects",
+        "What skills do you have?"
+      ]
     },
     {
       "id": "pybot-vs-llm-qa",
@@ -765,9 +1840,19 @@
         "what are the benefits of zero llm",
         "why not use chatgpt for this site"
       ],
-      "keywords": ["pybot vs llm", "why rule based", "zero llm benefits", "deterministic vs llm", "why not chatgpt"],
+      "keywords": [
+        "pybot vs llm",
+        "why rule based",
+        "zero llm benefits",
+        "deterministic vs llm",
+        "why not chatgpt"
+      ],
       "answer": "While LLMs are powerful for open-ended text, **PyBot** demonstrates the power of deterministic systems for structured domains: (1) **Zero Cost & Zero API Keys**: runs 100% locally in your browser; (2) **Zero Latency**: instantaneous responses (<5ms); (3) **Zero Hallucinations**: answers are strictly grounded in verified Knowledge Base data; and (4) **100% Privacy**: no user message ever leaves the browser.",
-      "followUps": ["Tell me about PyBot", "How does this bot work?", "Who is Tarun?"]
+      "followUps": [
+        "Tell me about PyBot",
+        "How does this bot work?",
+        "Who is Tarun?"
+      ]
     },
     {
       "id": "pytorch-vs-tensorflow-qa",
@@ -777,9 +1862,17 @@
         "which deep learning framework do you prefer",
         "do you prefer pytorch or tensorflow"
       ],
-      "keywords": ["pytorch vs tensorflow", "prefer pytorch or tensorflow", "pytorch or tensorflow"],
+      "keywords": [
+        "pytorch vs tensorflow",
+        "prefer pytorch or tensorflow",
+        "pytorch or tensorflow"
+      ],
       "answer": "Tarun has production experience with both: he uses **PyTorch** (with MMDetection and Hugging Face Transformers) for research, custom model development, and computer vision pipelines; and **TensorFlow / TensorFlow Lite** for on-device mobile inference (MobileNet SSD, Android edge AI) where lightweight mobile runtimes excel.",
-      "followUps": ["Do you know PyTorch?", "Do you know TensorFlow?", "What skills do you have?"]
+      "followUps": [
+        "Do you know PyTorch?",
+        "Do you know TensorFlow?",
+        "What skills do you have?"
+      ]
     },
     {
       "id": "databricks-vs-aws-qa",
@@ -789,9 +1882,18 @@
         "databricks vs cloud native",
         "databricks benefits"
       ],
-      "keywords": ["why databricks", "databricks benefits", "databricks vs aws", "why use databricks"],
+      "keywords": [
+        "why databricks",
+        "databricks benefits",
+        "databricks vs aws",
+        "why use databricks"
+      ],
       "answer": "Tarun leverages **Databricks** as a unified lakehouse: combining PySpark distributed computation, Delta Lake ACID versioning, and MLflow experiment/model management in one environment. This eliminates data silos between data engineering, feature stores, model training, and automated workflow scheduling.",
-      "followUps": ["Do you know Databricks?", "What experience do you have with PySpark?", "Show work experience"]
+      "followUps": [
+        "Do you know Databricks?",
+        "What experience do you have with PySpark?",
+        "Show work experience"
+      ]
     },
     {
       "id": "consulting-engagement-models-qa",
@@ -801,9 +1903,19 @@
         "how do you work with clients",
         "consulting process"
       ],
-      "keywords": ["consulting engagement models", "how do you work with clients", "consulting process", "advisory retainer", "engagement models"],
+      "keywords": [
+        "consulting engagement models",
+        "how do you work with clients",
+        "consulting process",
+        "advisory retainer",
+        "engagement models"
+      ],
       "answer": "Through **Eminent AI Labs Private Limited**, Tarun offers flexible collaboration models:\n1. **AI Architecture & Strategy Sprint**: 1–2 week deep-dive to design production-ready RAG, forecasting, or computer vision architectures.\n2. **End-to-End Build & Deployment**: Full delivery from POC to production-grade cloud deployment.\n3. **Fractional CTO / AI Advisory**: Ongoing technical leadership, code reviews, and MLOps guidance for growing startups.\n\nContact: **tarunm201412@gmail.com** | Website: **https://www.eminentailabs.com**",
-      "followUps": ["Can I hire Tarun?", "How can I contact Tarun?", "What is Eminent AI Labs?"]
+      "followUps": [
+        "Can I hire Tarun?",
+        "How can I contact Tarun?",
+        "What is Eminent AI Labs?"
+      ]
     },
     {
       "id": "fractional-cto-qa",
@@ -814,9 +1926,18 @@
         "startup advisory",
         "can tarun be our fractional cto"
       ],
-      "keywords": ["fractional cto", "ai advisory", "startup advisory", "fractional cto services"],
+      "keywords": [
+        "fractional cto",
+        "ai advisory",
+        "startup advisory",
+        "fractional cto services"
+      ],
       "answer": "Yes! Tarun acts as a **Fractional CTO and AI Advisor** for high-growth startups and tech teams through Eminent AI Labs. He helps founders define AI roadmaps, select the right tech stack (Databricks, RAG, PyTorch, Cloud MLOps), hire and mentor engineering talent, and avoid costly architectural mistakes.",
-      "followUps": ["Tell me about Eminent AI Labs", "Can I hire Tarun?", "What is your work experience?"]
+      "followUps": [
+        "Tell me about Eminent AI Labs",
+        "Can I hire Tarun?",
+        "What is your work experience?"
+      ]
     },
     {
       "id": "code-samples-qa",
@@ -827,9 +1948,19 @@
         "github repositories",
         "show me code"
       ],
-      "keywords": ["where can i see your code", "code samples", "show me code", "github repositories code"],
-      "answer": "You can inspect Tarun's code directly on GitHub at **https://github.com/MahajanTarun** with **48+ public repositories**, including pure Python rule engines (PyBot), cross-platform remote desktop systems (RDP-Link), and PWA tools (Orbit Habit Tracker).",
-      "followUps": ["Show featured projects", "Tell me about PyBot", "Contact Tarun"]
+      "keywords": [
+        "where can i see your code",
+        "code samples",
+        "show me code",
+        "github repositories code",
+        "source code"
+      ],
+      "answer": "You can inspect Tarun's code directly on GitHub at **https://github.com/MahajanTarun** with **55+ public repositories**, including pure Python rule engines (PyBot), cross-platform remote desktop systems (RDP-Link), and PWA tools (Orbit Habit Tracker).",
+      "followUps": [
+        "Show featured projects",
+        "Tell me about PyBot",
+        "Contact Tarun"
+      ]
     },
     {
       "id": "engineering-philosophy-qa",
@@ -840,19 +1971,459 @@
         "problem solving approach",
         "what is your mindset"
       ],
-      "keywords": ["engineering philosophy", "approach problems", "problem solving approach", "mindset", "engineering principles"],
+      "keywords": [
+        "engineering philosophy",
+        "approach problems",
+        "problem solving approach",
+        "mindset",
+        "engineering principles"
+      ],
       "answer": "Tarun's philosophy is: **'Addicted to challenges, discovering and experiencing new technologies. Always looking for the best way to solve a problem.'** He believes in finding the simplest, most reliable architecture that solves the root problem — validating with rigorous evaluation metrics rather than chasing hype.",
-      "followUps": ["Who is Tarun Mahajan?", "Why hire Tarun?", "Show featured projects"]
+      "followUps": [
+        "Who is Tarun Mahajan?",
+        "Why hire Tarun?",
+        "Show featured projects"
+      ]
+    },
+    {
+      "id": "spoken-languages-qa",
+      "topic": "bio",
+      "questions": [
+        "what languages does he speak",
+        "which languages does tarun speak",
+        "spoken languages"
+      ],
+      "keywords": [
+        "languages does he speak",
+        "languages does tarun speak",
+        "spoken languages",
+        "speak hindi",
+        "speak english",
+        "mother tongue"
+      ],
+      "answer": "Tarun's knowledge base doesn't list his spoken languages, so I won't guess. He's based in India and has worked with international clients and teams, so the quickest way to check is to ask him at **tarunm201412@gmail.com**.",
+      "followUps": [
+        "Where is Tarun based?",
+        "How can I contact Tarun?"
+      ]
+    },
+    {
+      "id": "timezone-qa",
+      "topic": "contact",
+      "questions": [
+        "what timezone is he in",
+        "what time zone is tarun in",
+        "working hours"
+      ],
+      "keywords": [
+        "timezone",
+        "time zone",
+        "ist",
+        "working hours",
+        "overlap"
+      ],
+      "answer": "Tarun is in **India Standard Time (IST, UTC+5:30)** and collaborates remotely with clients and engineering teams worldwide.",
+      "followUps": [
+        "How can I contact Tarun?",
+        "Can I hire Tarun?"
+      ]
+    },
+    {
+      "id": "remote-relocation-qa",
+      "topic": "hiring",
+      "questions": [
+        "is he open to remote work",
+        "is he open to relocation",
+        "can he work remotely",
+        "will he relocate"
+      ],
+      "keywords": [
+        "remote work",
+        "work remotely",
+        "relocation",
+        "relocate",
+        "onsite",
+        "on-site",
+        "hybrid"
+      ],
+      "answer": "Tarun already **collaborates remotely** with clients and engineering teams worldwide from India. Relocation or on-site arrangements aren't covered in his knowledge base, so please discuss them with him directly at **tarunm201412@gmail.com**.",
+      "followUps": [
+        "Can I hire Tarun?",
+        "What timezone is he in?"
+      ]
+    },
+    {
+      "id": "commercials-qa",
+      "topic": "hiring",
+      "questions": [
+        "what is his rate",
+        "what is his salary expectation",
+        "hourly rate",
+        "notice period",
+        "how much does he charge",
+        "pricing"
+      ],
+      "keywords": [
+        "rate",
+        "rates",
+        "salary",
+        "ctc",
+        "compensation",
+        "hourly",
+        "charge",
+        "charges",
+        "pricing",
+        "price",
+        "cost",
+        "budget",
+        "fees",
+        "notice period"
+      ],
+      "answer": "Rates, compensation and notice period depend on the scope and engagement model, so they aren't published here. Please email Tarun at **tarunm201412@gmail.com** (or reach Eminent AI Labs at https://www.eminentailabs.com) with a short brief and he'll reply with options.",
+      "followUps": [
+        "What are your consulting engagement models?",
+        "Can I hire Tarun?"
+      ]
+    },
+    {
+      "id": "capability-fit-qa",
+      "topic": "hiring",
+      "questions": [
+        "can he build a rag chatbot for my company",
+        "can he help with mlops",
+        "can tarun build an ai product for us",
+        "can he help my startup with ai"
+      ],
+      "keywords": [
+        "can he build",
+        "can tarun build",
+        "can he help",
+        "can tarun help",
+        "for my company",
+        "for our company",
+        "for my startup",
+        "help us",
+        "we need",
+        "we'd need",
+        "looking for someone",
+        "no ml team",
+        "our team",
+        "hiring manager",
+        "need someone",
+        "could he build",
+        "could tarun build",
+        "can he make",
+        "can he develop",
+        "could he develop"
+      ],
+      "answer": "Very likely, yes. Through **Eminent AI Labs**, Tarun takes on end-to-end applied AI work, including:\n• **RAG chatbots & LLM apps** over your documents (built in production for pharma, clinical and patent content at Molecular Connections)\n• **MLOps** on Databricks, Azure and AWS (MLflow, Delta Lake, CI/CD, Docker)\n• **Demand forecasting**, **semantic search**, **NER / document AI** and **computer vision**\n• Full-stack delivery: FastAPI/Flask backends, React/Next.js frontends, voice bots\n\nShare your use case at **tarunm201412@gmail.com** to discuss scope.",
+      "followUps": [
+        "What are your consulting engagement models?",
+        "How do you evaluate RAG applications?",
+        "How do you do MLOps on Databricks?"
+      ]
+    },
+    {
+      "id": "langchain-qa",
+      "topic": "skills",
+      "questions": [
+        "does he know langchain",
+        "langchain",
+        "llamaindex"
+      ],
+      "keywords": [
+        "langchain",
+        "llamaindex",
+        "llama index",
+        "langgraph"
+      ],
+      "answer": "LangChain / LlamaIndex are **not listed** in Tarun's knowledge base by name. What is listed: he built production **RAG** applications on Databricks (retrieval, QnA, summarization, agent-based workflows), semantic search with transformer embeddings and vector databases, and agentic systems. Ask him directly about specific frameworks at **tarunm201412@gmail.com**.",
+      "followUps": [
+        "Tell me about your RAG applications",
+        "How do you evaluate RAG applications?"
+      ]
+    },
+    {
+      "id": "are-you-tarun-qa",
+      "topic": "architecture",
+      "questions": [
+        "are you tarun",
+        "am i talking to tarun",
+        "is this tarun"
+      ],
+      "keywords": [
+        "are you tarun",
+        "talking to tarun",
+        "is this tarun",
+        "who made you",
+        "who built you",
+        "who created you",
+        "real tarun",
+        "chatting with tarun",
+        "talking to the real"
+      ],
+      "answer": "I'm **PyBot**, Tarun's knowledge base assistant, not Tarun himself. Tarun built me as a deterministic rule engine (inspired by his PyBot repo) that runs **100% locally in your browser** with zero LLMs. To talk to Tarun directly, email **tarunm201412@gmail.com**.",
+      "followUps": [
+        "How does this bot work?",
+        "How can I contact Tarun?"
+      ]
+    },
+    {
+      "id": "site-tech-qa",
+      "topic": "architecture",
+      "questions": [
+        "how was this website built",
+        "what is this website made with",
+        "tech stack of this website",
+        "how did you build this site"
+      ],
+      "keywords": [
+        "this website",
+        "this site",
+        "this page",
+        "website built",
+        "site built",
+        "website made"
+      ],
+      "answer": "This site is a **React 19 + TypeScript** single-page app built with **Vite**, styled with **Tailwind CSS** and **Ant Design**, and deployed to **GitHub Pages** via GitHub Actions. The animated pixel-art landscape is drawn on an HTML canvas, and this chat is **PyBot**: a deterministic rule engine reading a JSON knowledge base, running entirely in your browser with zero LLMs.",
+      "followUps": [
+        "How does this bot work?",
+        "What is the pixel art?",
+        "Tell me about PyBot"
+      ]
+    },
+    {
+      "id": "pixel-art-qa",
+      "topic": "architecture",
+      "questions": [
+        "what is the pixel art",
+        "what is the landscape",
+        "what are the scenes"
+      ],
+      "keywords": [
+        "pixel art",
+        "landscape",
+        "background animation",
+        "scenes",
+        "gateway of india",
+        "pixel avatar"
+      ],
+      "answer": "The background is an animated **pixel-art canvas** with Tarun's pixel avatar. It rotates through **30 scenes**, mostly Indian landmarks (Gateway of India, Kedarnath, Hawa Mahal, Statue of Unity, Hampi and more) plus world landmarks (Eiffel Tower, Giza Pyramids, Big Ben) and themed scenes like an AI lab and an IT office. Use **Hide Chat** to see the full landscape.",
+      "followUps": [
+        "How was this website built?",
+        "How does this bot work?"
+      ]
+    },
+    {
+      "id": "har-sensor-qa",
+      "topic": "experience",
+      "questions": [
+        "human activity recognition sensors",
+        "activity classification with accelerometer",
+        "sensor data classification"
+      ],
+      "keywords": [
+        "activity recognition",
+        "activity classification",
+        "accelerometer",
+        "gyroscope",
+        "sensor data",
+        "imu"
+      ],
+      "answer": "At **Geeky Bee AI**, Tarun designed **human activity classification** from smartphone **accelerometer and gyroscope** sensor data, alongside computer vision-based exercise classification and on-device pose estimation.",
+      "followUps": [
+        "What did you do at Geeky Bee AI?",
+        "Tell me about pose estimation with audio guidance"
+      ]
+    },
+    {
+      "id": "facial-landmark-qa",
+      "topic": "experience",
+      "questions": [
+        "facial landmark detection",
+        "face landmarks",
+        "snapchat like app"
+      ],
+      "keywords": [
+        "facial landmark",
+        "facial landmarks",
+        "face landmarks",
+        "google mobile vision"
+      ],
+      "answer": "At **Geeky Bee AI**, Tarun created a Snapchat-like **facial landmark detection** app with the Google Mobile Vision APIs. He also open-sourced an **Instagram-like Face Filter** for Android that renders images and emojis over facial points predicted by a deep learning model.",
+      "followUps": [
+        "Tell me about the face filter app",
+        "What did you do at Geeky Bee AI?"
+      ]
+    },
+    {
+      "id": "social-media-qa",
+      "topic": "contact",
+      "questions": [
+        "social media",
+        "socials",
+        "twitter",
+        "instagram",
+        "is he on twitter"
+      ],
+      "keywords": [
+        "social media",
+        "socials",
+        "twitter",
+        "instagram",
+        "facebook",
+        "x handle"
+      ],
+      "answer": "Tarun's public professional profiles are **LinkedIn** (https://www.linkedin.com/in/tarunmahajan2017) and **GitHub** (https://github.com/MahajanTarun). No other social accounts are listed in his knowledge base.",
+      "followUps": [
+        "What is your email address?",
+        "How can I contact Tarun?"
+      ]
+    },
+    {
+      "id": "personal-life-qa",
+      "topic": "bio",
+      "questions": [
+        "is tarun married",
+        "how old is tarun",
+        "what is his age",
+        "what is his favourite food"
+      ],
+      "keywords": [
+        "married",
+        "wife",
+        "girlfriend",
+        "kids",
+        "children",
+        "how old",
+        "his age",
+        "birthday",
+        "date of birth",
+        "religion",
+        "favourite food",
+        "favorite food",
+        "salary of tarun"
+      ],
+      "answer": "That's personal, and Tarun's knowledge base only covers his professional profile: work, projects, skills, education, and how to reach him. Anything else is best asked to him directly at **tarunm201412@gmail.com**.",
+      "followUps": [
+        "Who is Tarun Mahajan?",
+        "What are his hobbies?"
+      ]
     }
   ],
   "synonyms": {
-    "experience": ["experience", "experiences", "work", "job", "jobs", "career", "history", "company", "companies", "employment", "intern", "internship", "worked", "molecular", "infomize", "hubbroker", "eminent", "geeky", "hupp"],
-    "projects": ["project", "projects", "built", "build", "portfolio", "repos", "repositories", "github", "apps", "created", "made"],
-    "skills": ["skill", "skills", "tech", "stack", "technologies", "languages", "frameworks", "tools", "know", "expertise", "databricks", "python", "pytorch", "fastapi"],
-    "education": ["education", "study", "studied", "college", "university", "degree", "gtu", "cgpa", "school", "graduated", "academics", "qualification"],
-    "certifications": ["certification", "certifications", "cert", "certs", "certificate", "certificates", "coursera", "stanford", "award", "awards", "andrew ng", "codevita"],
-    "contact": ["contact", "reach", "email", "mail", "phone", "call", "number", "mobile", "linkedin", "github", "website", "resume", "cv", "pdf", "location", "address", "city", "where"],
-    "bio": ["who", "about", "tarun", "intro", "introduction", "yourself", "summary", "profile", "background", "bio"]
+    "experience": [
+      "experience",
+      "experiences",
+      "work",
+      "job",
+      "jobs",
+      "career",
+      "history",
+      "company",
+      "companies",
+      "employment",
+      "intern",
+      "internship",
+      "worked",
+      "molecular",
+      "infomize",
+      "hubbroker",
+      "geeky",
+      "hupp",
+      "employer",
+      "employers",
+      "worked at"
+    ],
+    "projects": [
+      "project",
+      "projects",
+      "built",
+      "build",
+      "portfolio",
+      "repos",
+      "repositories",
+      "github",
+      "apps",
+      "created",
+      "made"
+    ],
+    "skills": [
+      "skill",
+      "skills",
+      "tech",
+      "stack",
+      "technologies",
+      "languages",
+      "frameworks",
+      "tools",
+      "know",
+      "expertise",
+      "databricks",
+      "python",
+      "pytorch",
+      "fastapi"
+    ],
+    "education": [
+      "education",
+      "study",
+      "studied",
+      "college",
+      "university",
+      "degree",
+      "gtu",
+      "cgpa",
+      "school",
+      "graduated",
+      "academics",
+      "qualification"
+    ],
+    "certifications": [
+      "certification",
+      "certifications",
+      "cert",
+      "certs",
+      "certificate",
+      "certificates",
+      "coursera",
+      "stanford",
+      "award",
+      "awards",
+      "andrew ng",
+      "codevita"
+    ],
+    "contact": [
+      "contact",
+      "reach",
+      "email",
+      "mail",
+      "phone",
+      "call",
+      "number",
+      "mobile",
+      "linkedin",
+      "github",
+      "website",
+      "resume",
+      "cv",
+      "pdf",
+      "location",
+      "address",
+      "city",
+      "where"
+    ],
+    "bio": [
+      "who",
+      "about",
+      "tarun",
+      "intro",
+      "introduction",
+      "yourself",
+      "summary",
+      "profile",
+      "background",
+      "bio"
+    ]
   },
   "suggestedPrompts": [
     "Who is Tarun Mahajan?",

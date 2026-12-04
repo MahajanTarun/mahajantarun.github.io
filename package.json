@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "npx tsx scripts/benchmark-queries.ts"
+    "test": "npx tsx scripts/benchmark-queries.ts && npx tsx scripts/stress-queries.ts && npx tsx scripts/run-holdout.ts"
   },
   "repository": {
     "type": "git",
