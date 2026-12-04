@@ -232,6 +232,12 @@ function buildLexicon(kb: TarunKnowledgeBase): Lexicon {
   return lex;
 }
 
+function isAdjacentSwap(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  const diff = [...a].map((c, i) => (c !== b[i] ? i : -1)).filter((i) => i >= 0);
+  return diff.length === 2 && diff[1] === diff[0] + 1 && a[diff[0]] === b[diff[1]] && a[diff[1]] === b[diff[0]];
+}
+
 function correctToken(tok: string, lex: Lexicon): string {
   if (tok.length < 5 || !/^[a-z]+$/.test(tok) || lex.known.has(tok)) return tok;
   // Inflections of known words ("removes", "worked", "building") are not typos.
@@ -241,6 +247,9 @@ function correctToken(tok: string, lex: Lexicon): string {
   let bestDist = 99;
   for (const v of lex.vocab) {
     if (v[0] !== tok[0] || Math.abs(v.length - tok.length) > 2) continue;
+    // Everyday-word targets only for dropped/doubled letters ("studdy", "availble"), never a swapped letter ("prime" ≠ "price").
+    if (COMMON_WORDS.has(v) && v.length === tok.length) continue;
+    if (v.length === tok.length && tok.length < 6 && !isAdjacentSwap(tok, v)) continue; // short letter substitutions are usually real words (stock ≠ stack); swaps are typos (emial)
     const limit = Math.min(tok.length, v.length) >= 8 ? 2 : 1;
     const d = levenshtein(tok, v, limit);
     if (d <= limit && d < bestDist) {
@@ -298,7 +307,7 @@ const termReCache = new Map<string, RegExp>();
 function hasTerm(ctx: Ctx, term: string): boolean {
   const t = term.toLowerCase().trim();
   if (!t) return false;
-  if (/^[a-z0-9]+$/.test(t)) return ctx.tokenSet.has(t) || ctx.stems.has(stem(t));
+  if (/^[a-z0-9]+$/.test(t)) return ctx.tokenSet.has(t) || (t.length >= 5 && ctx.stems.has(stem(t)));
   let re = termReCache.get(t);
   if (!re) {
     re = new RegExp(`(?<![a-z0-9])${escapeRe(t)}(?![a-z0-9+])`);
@@ -757,7 +766,7 @@ function runModules(ctx: Ctx, memory: BotMemory, kb: TarunKnowledgeBase, introdu
     });
   }
 
-  if (/\b(bye+|goodbye|good bye|see you|see ya|cya|later|good night|take care)\b/.test(n) && tokens.length <= 6) {
+  if (/\b(bye+|goodbye|good bye|see you|see ya|cya|later|good night|take care)\b/.test(n) && tokens.length <= 6 && !/\btranslate\b/.test(n)) {
     push({
       module: "smalltalk_bye", priority: 90, score: 0.94,
       reply: `Bye${memory.userName ? `, ${memory.userName}` : ""}! Feel free to reach out to Tarun at **${kb.profile.email}** or on GitHub anytime.`,
@@ -849,7 +858,7 @@ function runModules(ctx: Ctx, memory: BotMemory, kb: TarunKnowledgeBase, introdu
   // -------------------------------------------------------------
   // 5. Specific project & follow-up module
   // -------------------------------------------------------------
-  const asksTechOf = /\b(tech|stack|built with|written in|language|languages|framework|frameworks|use|uses|used|made with|technologies)\b/.test(n);
+  const asksTechOf = /\b(tech|stack|built with|written in|framework|frameworks|made with|technologies|what (language|languages)|which (language|languages)|does it use|did (he|you) use)\b/.test(n);
   if (topProject) {
     const strongOnes = scoredProjects.filter((x) => x.score >= topProject.score - 0.02);
     const named = scoredProjects.filter((x) => x.score >= 0.88);

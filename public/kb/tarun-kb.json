@@ -2073,11 +2073,12 @@
         "charge",
         "charges",
         "pricing",
-        "price",
-        "cost",
         "budget",
         "fees",
-        "notice period"
+        "notice period",
+        "how much does he charge",
+        "his price",
+        "cost of hiring"
       ],
       "answer": "Rates, compensation and notice period depend on the scope and engagement model, so they aren't published here. Please email Tarun at **tarunm201412@gmail.com** (or reach Eminent AI Labs at https://www.eminentailabs.com) with a short brief and he'll reply with options.",
       "followUps": [

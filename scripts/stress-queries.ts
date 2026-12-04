@@ -347,6 +347,13 @@ for (const q of ["what's the weather today", "who won the world cup", "write me 
   t("Out of scope", q, ["Tarun"], ["Yes! Tarun", "**PyBot** (2026"]);
 }
 
+// Regression guards: real misfires found on the live KB (spell-correction / stemming false positives)
+for (const q of ["who is the prime minister of india", "who won the cricket world cup", "what's the stock price of apple", "translate 'good night' into spanish", "what time is it", "tell me about cricket"]) {
+  t("Out of scope", q, ["Tarun"], ["Rates, compensation", "HP LaserJet", "Bye", "polyglot"]);
+}
+t("Projects", "how does splittrack transcribe lyrics in indian languages", ["IndicConformer", "Whisper"]);
+t("Typos", "whats his emial adress", ["tarunm201412@gmail.com"]);
+
 // ---------------------------------------------------------------- Typos & chat-speak
 t("Typos", "wat r his skillz", ["Generative AI"]);
 t("Typos", "experiance", ["Molecular Connections"]);

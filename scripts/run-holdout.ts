@@ -14,6 +14,7 @@ for (const c of holdout) {
   const miss = c.exp.filter((k) => !r.includes(k.toLowerCase()));
   const bad = (c.not ?? []).filter((k) => r.includes(k.toLowerCase()));
   if (res.module === "fallback" && c.cat !== "oos") bad.push("<fallback on in-scope query>");
+  if (c.cat === "oos" && /^custom_qa:(commercials|capability|freelance|why-hire)/.test(res.module)) bad.push(`<off-topic answered by ${res.module}>`);
   byCat[c.cat] ??= [0, 0];
   byCat[c.cat][1]++;
   if (!miss.length && !bad.length) { pass++; byCat[c.cat][0]++; }
